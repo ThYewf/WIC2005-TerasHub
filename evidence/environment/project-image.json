@@ -1,0 +1,68 @@
+[
+    {
+        "Id": "sha256:05348506901d605abd862f3ca0cf49da5bc58e0597081e5efa437a1820441d17",
+        "RepoTags": [
+            "terashub-lab:0.1"
+        ],
+        "RepoDigests": [
+            "terashub-lab@sha256:05348506901d605abd862f3ca0cf49da5bc58e0597081e5efa437a1820441d17"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-05T07:50:10.768929791Z",
+        "Config": {
+            "User": "root",
+            "Env": [
+                "PATH=/opt/terashub-venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "DEBIAN_FRONTEND=noninteractive",
+                "PYTHONUNBUFFERED=1",
+                "PYTHONDONTWRITEBYTECODE=1"
+            ],
+            "Entrypoint": [
+                "/usr/local/bin/netlab-start"
+            ],
+            "Cmd": [
+                "bash"
+            ],
+            "WorkingDir": "/workspace",
+            "Labels": {
+                "com.docker.compose.project": "wic2005-terashub",
+                "com.docker.compose.service": "lab",
+                "com.docker.compose.version": "5.6.0",
+                "org.opencontainers.image.version": "24.04"
+            },
+            "ArgsEscaped": true
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 533791477,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:d81fb2a7c6ee3be05fdefaa7fd223be219c1ab172083ec1b994c3ecda33ac0a8",
+                "sha256:5db533080de9fdf31475e7a23abdd9a5de5516883550df08e8e3a2897469774e",
+                "sha256:d88d3bc83d02f9a850c2eff04ac9de5292a770d0c136f617fb8566077fe564ff",
+                "sha256:4fabe366cfd1fe5f2a946ae698c2e8c2f0598cf71847e3bfdb0f4064db200309",
+                "sha256:76bcd27ba27abd0d43596c456ab45e161ce228269a6fc809b8539f187379edb6",
+                "sha256:fa22e1ef784302eafd8773b455c5bb1a08fe1c569676b36ae14736bd5b69ed81",
+                "sha256:8bc25a6460574a876bec7adecfd1d46088fade934daf23d6150f86774f35798b",
+                "sha256:5286e189ce3884c2b2c5d07236e2a46d42b7c484e9b0689f3ca28d7f8c12eee5"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-05T07:50:16.455849576Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:05348506901d605abd862f3ca0cf49da5bc58e0597081e5efa437a1820441d17",
+            "size": 856
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "ke3g103hefsrlofx4s2gl0fym",
+                    "CreatedAt": "2026-12-05T07:50:18.647999732Z"
+                }
+            ]
+        }
+    }
+]

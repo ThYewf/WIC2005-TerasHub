@@ -1,0 +1,27 @@
+services:
+  lab:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: terashub-lab:0.1
+
+    hostname: terashub-lab
+
+    privileged: true
+
+    working_dir: /workspace
+
+    volumes:
+      - .:/workspace
+
+    command: ["bash", "-c", "exec sleep infinity"]
+
+    stdin_open: true
+    tty: true
+
+    environment:
+      TERASHUB_ENV: development
+      PYTHONUNBUFFERED: "1"
+
+    stop_grace_period: 15s

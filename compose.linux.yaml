@@ -1,0 +1,4 @@
+services:
+  lab:
+    volumes:
+      - /lib/modules:/lib/modules:ro
