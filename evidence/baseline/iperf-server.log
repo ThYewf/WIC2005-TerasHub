@@ -1,0 +1,188 @@
+-----------------------------------------------------------
+Server listening on 5201 (test #1)
+-----------------------------------------------------------
+Accepted connection from 10.40.100.11, port 39070
+[  5] local 10.40.100.12 port 5201 connected to 10.40.100.11 port 39078
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  3.30 GBytes  28.4 Gbits/sec                  
+[  5]   1.00-1.00   sec  3.62 MBytes  24.0 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  3.31 GBytes  28.4 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #2)
+-----------------------------------------------------------
+Accepted connection from fd00:3540:100::11, port 43226
+[  5] local fd00:3540:100::12 port 5201 connected to fd00:3540:100::11 port 43238
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  3.33 GBytes  28.5 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  3.33 GBytes  28.5 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #3)
+-----------------------------------------------------------
+Accepted connection from 10.40.100.11, port 43402
+[  5] local 10.40.100.12 port 5201 connected to 10.40.100.11 port 43416
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  3.49 GBytes  29.9 Gbits/sec                  
+[  5]   1.00-1.00   sec  4.50 MBytes  29.1 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  3.49 GBytes  29.9 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #4)
+-----------------------------------------------------------
+Accepted connection from fd00:3540:100::11, port 39776
+[  5] local fd00:3540:100::12 port 5201 connected to fd00:3540:100::11 port 39778
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  3.42 GBytes  29.3 Gbits/sec                  
+[  5]   1.00-1.00   sec  7.00 MBytes  35.8 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  3.42 GBytes  29.3 Gbits/sec                  receiver
+iperf3: interrupt - the server has terminated
+-----------------------------------------------------------
+Server listening on 5201 (test #5)
+-----------------------------------------------------------
+-----------------------------------------------------------
+Server listening on 5201 (test #1)
+-----------------------------------------------------------
+Accepted connection from 10.40.100.11, port 35554
+[  5] local 10.40.100.12 port 5201 connected to 10.40.100.11 port 35560
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  3.42 GBytes  29.4 Gbits/sec                  
+[  5]   1.00-1.00   sec  8.25 MBytes  30.5 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  3.43 GBytes  29.4 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #2)
+-----------------------------------------------------------
+Accepted connection from fd00:3540:100::11, port 43146
+[  5] local fd00:3540:100::12 port 5201 connected to fd00:3540:100::11 port 43152
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  3.40 GBytes  29.2 Gbits/sec                  
+[  5]   1.00-1.00   sec  3.25 MBytes  21.2 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  3.40 GBytes  29.2 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #3)
+-----------------------------------------------------------
+Accepted connection from 10.40.100.11, port 59454
+[  5] local 10.40.100.12 port 5201 connected to 10.40.100.11 port 59468
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  3.53 GBytes  30.3 Gbits/sec                  
+[  5]   1.00-1.00   sec  5.25 MBytes  28.4 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  3.53 GBytes  30.3 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #4)
+-----------------------------------------------------------
+Accepted connection from fd00:3540:100::11, port 39206
+[  5] local fd00:3540:100::12 port 5201 connected to fd00:3540:100::11 port 39220
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  3.37 GBytes  28.8 Gbits/sec                  
+[  5]   1.00-1.00   sec   640 KBytes  22.2 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  3.37 GBytes  28.8 Gbits/sec                  receiver
+iperf3: interrupt - the server has terminated
+-----------------------------------------------------------
+Server listening on 5201 (test #5)
+-----------------------------------------------------------
+-----------------------------------------------------------
+Server listening on 5201 (test #1)
+-----------------------------------------------------------
+Accepted connection from 10.40.100.11, port 52712
+[  5] local 10.40.100.12 port 5201 connected to 10.40.100.11 port 52720
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  3.30 GBytes  28.3 Gbits/sec                  
+[  5]   1.00-1.00   sec  6.50 MBytes  23.7 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  3.30 GBytes  28.3 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #2)
+-----------------------------------------------------------
+Accepted connection from fd00:3540:100::11, port 33798
+[  5] local fd00:3540:100::12 port 5201 connected to fd00:3540:100::11 port 33814
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  3.30 GBytes  28.3 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  3.30 GBytes  28.3 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #3)
+-----------------------------------------------------------
+Accepted connection from 10.40.100.11, port 49812
+[  5] local 10.40.100.12 port 5201 connected to 10.40.100.11 port 49822
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  3.48 GBytes  29.8 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  3.48 GBytes  29.8 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #4)
+-----------------------------------------------------------
+Accepted connection from fd00:3540:100::11, port 34112
+[  5] local fd00:3540:100::12 port 5201 connected to fd00:3540:100::11 port 34120
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  3.52 GBytes  30.2 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  3.52 GBytes  30.2 Gbits/sec                  receiver
+iperf3: interrupt - the server has terminated
+-----------------------------------------------------------
+Server listening on 5201 (test #5)
+-----------------------------------------------------------
+-----------------------------------------------------------
+Server listening on 5201 (test #1)
+-----------------------------------------------------------
+Accepted connection from 10.40.100.11, port 34040
+[  5] local 10.40.100.12 port 5201 connected to 10.40.100.11 port 34054
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  3.32 GBytes  28.5 Gbits/sec                  
+[  5]   1.00-1.00   sec  4.50 MBytes  26.8 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  3.32 GBytes  28.5 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #2)
+-----------------------------------------------------------
+Accepted connection from fd00:3540:100::11, port 47908
+[  5] local fd00:3540:100::12 port 5201 connected to fd00:3540:100::11 port 47920
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  3.30 GBytes  28.4 Gbits/sec                  
+[  5]   1.00-1.00   sec  3.50 MBytes  22.6 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  3.31 GBytes  28.4 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #3)
+-----------------------------------------------------------
+Accepted connection from 10.40.100.11, port 33410
+[  5] local 10.40.100.12 port 5201 connected to 10.40.100.11 port 33424
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  3.55 GBytes  30.4 Gbits/sec                  
+[  5]   1.00-1.00   sec   128 KBytes  3.04 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  3.55 GBytes  30.4 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #4)
+-----------------------------------------------------------
+Accepted connection from fd00:3540:100::11, port 47898
+[  5] local fd00:3540:100::12 port 5201 connected to fd00:3540:100::11 port 47914
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  3.40 GBytes  29.2 Gbits/sec                  
+[  5]   1.00-1.00   sec  4.00 MBytes  25.4 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  3.41 GBytes  29.2 Gbits/sec                  receiver
+iperf3: interrupt - the server has terminated
+-----------------------------------------------------------
+Server listening on 5201 (test #5)
+-----------------------------------------------------------

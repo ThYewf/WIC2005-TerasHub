@@ -33,7 +33,7 @@ def build(c):
     for ns in namespaces(c):
         cmd('ip','netns','add','th-'+ns)
         ip(ns,'link','set','lo','up')
-        cmd('sysctl','-qw','net.ipv4.conf.all.rp_filter=0','net.ipv4.conf.default.rp_filter=0',ns=ns)
+        cmd('sysctl','-qw','net.ipv4.conf.all.rp_filter=0','net.ipv4.conf.default.rp_filter=0','net.ipv6.conf.all.keep_addr_on_down=1','net.ipv6.conf.default.keep_addr_on_down=1',ns=ns)
     for r in c['underlay']['routers']:
         for value in [r['ipv4'],r['ipv6']]: address(r['name'],'lo',value)
         cmd('sysctl','-qw','net.ipv4.ip_forward=1','net.ipv6.conf.all.forwarding=1',ns=r['name'])
@@ -82,6 +82,15 @@ def route_specs(c,path):
                 hop=dest['name'] if dest['name'].startswith('edge') else 'edge1'
             l,s=link_between(c,router,hop)
             for f in ('4','6'): result.append((router,dest['ipv'+f],addr(l[s+f]),l['name']))
+    # Make transit interface sources routable too, for ordinary underlay diagnostics.
+    for router in ROUTERS:
+        neighbours={l['b'] if l['a']==router else l['a'] for l in c['underlay']['links'] if router in (l['a'],l['b'])}
+        for remote in c['underlay']['links']:
+            if router in (remote['a'],remote['b']):continue
+            hop=next(n for n in (remote['a'],remote['b']) if n in neighbours)
+            l,s=link_between(c,router,hop)
+            for f in ('4','6'):
+                result.append((router,str(ipaddress.ip_interface(remote['a'+f]).network),addr(l[s+f]),l['name']))
     for path,(p1,p2) in PROBES.items():
         core='core1' if path=='primary' else 'core2'
         for edge,remote in [('edge1',p2),('edge2',p1)]:
@@ -100,9 +109,17 @@ def tunnel_guard(c):
         remote=addr(next(r['ipv4'] for r in c['underlay']['routers'] if r['name']==peer))
         local=addr(next(r['ipv4'] for r in c['underlay']['routers'] if r['name']==edge))
         cmd('nft','delete','table','inet','th_tunnel',ns=edge,check=False)
-        rules=f'''table inet th_tunnel {{ chain input {{ type filter hook input priority 0; policy accept;
- udp dport {c['overlay']['port']} ip saddr {remote} ip daddr {local} counter accept
+        transits=[l['name'] for l in c['underlay']['links'] if edge in (l['a'],l['b'])]
+        ports=', '.join('"'+d+'"' for d in transits)
+        allowed='"lo", '+ports
+        rules=f'''table inet th_tunnel {{
+ chain input {{ type filter hook input priority -100; policy accept;
+ iifname != {{ {allowed} }} counter drop
+ udp dport {c['overlay']['port']} iifname {{ {ports} }} ip saddr {remote} ip daddr {local} counter accept
  udp dport {c['overlay']['port']} counter drop
+ }}
+ chain forward {{ type filter hook forward priority -100; policy drop;
+ iifname {{ {ports} }} oifname {{ {ports} }} counter accept
  }}
  }}'''
         cmd('nft','-f','-',ns=edge,data=rules)

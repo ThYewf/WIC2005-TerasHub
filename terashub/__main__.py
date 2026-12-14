@@ -57,7 +57,6 @@ def main():
             while True:
                 start=time.monotonic()
                 print(json.dumps(request('POST','/remediate',{'action':'tick'})),flush=True)
-                print(json.dumps(request('GET','/telemetry')),flush=True)
                 time.sleep(max(0,c['monitoring']['interval']-(time.monotonic()-start)))
         except KeyboardInterrupt:return
     else:result=request('GET','/state' if a.command=='status' else '/'+a.command)

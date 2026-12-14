@@ -1,0 +1,42 @@
+{
+  "results": [
+    {
+      "success": true,
+      "changes": [
+        {
+          "kind": "policy",
+          "backend": "nft"
+        }
+      ],
+      "verification": {
+        "startup-ipv4": true,
+        "startup-ipv6": true,
+        "research-ipv4": true,
+        "research-ipv6": true,
+        "building-ipv4": true,
+        "building-ipv6": true
+      },
+      "effective_path": "primary"
+    },
+    {
+      "success": true,
+      "changes": [
+        {
+          "kind": "policy",
+          "backend": "ovs"
+        }
+      ],
+      "verification": {
+        "startup-ipv4": true,
+        "startup-ipv6": true,
+        "research-ipv4": true,
+        "research-ipv6": true,
+        "building-ipv4": true,
+        "building-ipv6": true
+      },
+      "effective_path": "primary"
+    }
+  ],
+  "last_accepted_backend": "ovs",
+  "final_state_matches_accepted_intent": true
+}

@@ -1,7 +1,7 @@
 """Independent path probes and a persisted, bounded incident state machine."""
 import time
 from . import network as net, controller as ctl
-from .system import RUN, save
+from .system import RUN, save, js
 
 MON=RUN/'monitor.json'
 
@@ -21,8 +21,11 @@ def decision(state,primary,backup,settings,now):
     s['attempts']+=1;s['last_attempt']=now
     return s,'switch_backup'
 
+def counters():
+    return {x['ifname']:x.get('stats64',x.get('stats',{})) for x in js('ip','-j','-s','link',ns='edge1') if x['ifname'] in ('l1','l3')}
+
 def telemetry(c):
-    return {'time':time.time(),'paths':{p:net.probe(p) for p in net.PROBES},'tenant_connectivity':net.connectivity(c),'monitor':ctl.read(MON,{}),'override':ctl.read(ctl.OVERRIDE,{})}
+    return {'time':time.time(),'paths':{p:net.probe(p) for p in net.PROBES},'interface_counters':counters(),'monitor':ctl.read(MON,{}),'override':ctl.read(ctl.OVERRIDE,{})}
 
 def tick(c,manual=False):
     with ctl.locked():
@@ -34,7 +37,7 @@ def tick(c,manual=False):
         s.update(time=now,paths=paths,action=action)
         # Persist consumed attempt before applying, including on verification error.
         save(MON,s)
-        result={'action':action,'paths':paths}
+        result={'action':action,'paths':paths,'interface_counters':counters(),'sample_started_at':now,'decision_at':time.time()}
         if action=='switch_backup':
             try:
                 result['result']=ctl._apply(c,override={'path':'backup','reason':'primary failure','time':now})

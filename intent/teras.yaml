@@ -1,150 +1,102 @@
-{
-  "underlay": {
-    "mtu": 1500,
-    "active_path": "primary",
-    "routers": [
-      {
-        "name": "edge1",
-        "ipv4": "10.40.0.11/32",
-        "ipv6": "fd00:3540:0::11/128"
-      },
-      {
-        "name": "edge2",
-        "ipv4": "10.40.0.12/32",
-        "ipv6": "fd00:3540:0::12/128"
-      },
-      {
-        "name": "core1",
-        "ipv4": "10.40.0.21/32",
-        "ipv6": "fd00:3540:0::21/128"
-      },
-      {
-        "name": "core2",
-        "ipv4": "10.40.0.22/32",
-        "ipv6": "fd00:3540:0::22/128"
-      }
-    ],
-    "links": [
-      {
-        "name": "l1",
-        "a": "edge1",
-        "b": "core1",
-        "a4": "10.40.20.1/30",
-        "b4": "10.40.20.2/30",
-        "a6": "fd00:3540:20:1::1/64",
-        "b6": "fd00:3540:20:1::2/64"
-      },
-      {
-        "name": "l2",
-        "a": "core1",
-        "b": "edge2",
-        "a4": "10.40.20.5/30",
-        "b4": "10.40.20.6/30",
-        "a6": "fd00:3540:20:2::1/64",
-        "b6": "fd00:3540:20:2::2/64"
-      },
-      {
-        "name": "l3",
-        "a": "edge1",
-        "b": "core2",
-        "a4": "10.40.20.9/30",
-        "b4": "10.40.20.10/30",
-        "a6": "fd00:3540:20:3::1/64",
-        "b6": "fd00:3540:20:3::2/64"
-      },
-      {
-        "name": "l4",
-        "a": "core2",
-        "b": "edge2",
-        "a4": "10.40.20.13/30",
-        "b4": "10.40.20.14/30",
-        "a6": "fd00:3540:20:4::1/64",
-        "b6": "fd00:3540:20:4::2/64"
-      }
-    ]
-  },
-  "overlay": {
-    "mtu": 1450,
-    "port": 4789
-  },
-  "tenants": [
-    {
-      "name": "startup",
-      "vni": 40100,
-      "subnet4": "10.40.100.0/24",
-      "subnet6": "fd00:3540:100::/64",
-      "endpoints": [
-        {
-          "name": "st1",
-          "floor": 1,
-          "ipv4": "10.40.100.11/24",
-          "ipv6": "fd00:3540:100::11/64"
-        },
-        {
-          "name": "st2",
-          "floor": 2,
-          "ipv4": "10.40.100.12/24",
-          "ipv6": "fd00:3540:100::12/64"
-        }
-      ]
-    },
-    {
-      "name": "research",
-      "vni": 40200,
-      "subnet4": "10.40.100.0/24",
-      "subnet6": "fd00:3540:100::/64",
-      "endpoints": [
-        {
-          "name": "rs1",
-          "floor": 1,
-          "ipv4": "10.40.100.11/24",
-          "ipv6": "fd00:3540:100::11/64"
-        },
-        {
-          "name": "rs2",
-          "floor": 2,
-          "ipv4": "10.40.100.12/24",
-          "ipv6": "fd00:3540:100::12/64"
-        }
-      ]
-    },
-    {
-      "name": "building",
-      "vni": 40300,
-      "subnet4": "10.40.200.0/24",
-      "subnet6": "fd00:3540:200::/64",
-      "endpoints": [
-        {
-          "name": "iot1",
-          "floor": 1,
-          "ipv4": "10.40.200.11/24",
-          "ipv6": "fd00:3540:200::11/64"
-        },
-        {
-          "name": "iot2",
-          "floor": 2,
-          "ipv4": "10.40.200.12/24",
-          "ipv6": "fd00:3540:200::12/64"
-        }
-      ]
-    }
-  ],
-  "policy": {
-    "backend": "nft",
-    "permit_tcp": [
-      80,
-      5201
-    ],
-    "deny_tcp": [
-      8080
-    ],
-    "allow_icmp": true
-  },
-  "monitoring": {
-    "interval": 2,
-    "failures": 3,
-    "cooldown": 60,
-    "max_attempts": 1,
-    "automatic": true
-  }
-}
+underlay:
+  mtu: 1500
+  active_path: primary
+  routers:
+  - name: edge1
+    ipv4: 10.40.0.11/32
+    ipv6: fd00:3540:0::11/128
+  - name: edge2
+    ipv4: 10.40.0.12/32
+    ipv6: fd00:3540:0::12/128
+  - name: core1
+    ipv4: 10.40.0.21/32
+    ipv6: fd00:3540:0::21/128
+  - name: core2
+    ipv4: 10.40.0.22/32
+    ipv6: fd00:3540:0::22/128
+  links:
+  - name: l1
+    a: edge1
+    b: core1
+    a4: 10.40.20.1/30
+    b4: 10.40.20.2/30
+    a6: fd00:3540:20:1::1/64
+    b6: fd00:3540:20:1::2/64
+  - name: l2
+    a: core1
+    b: edge2
+    a4: 10.40.20.5/30
+    b4: 10.40.20.6/30
+    a6: fd00:3540:20:2::1/64
+    b6: fd00:3540:20:2::2/64
+  - name: l3
+    a: edge1
+    b: core2
+    a4: 10.40.20.9/30
+    b4: 10.40.20.10/30
+    a6: fd00:3540:20:3::1/64
+    b6: fd00:3540:20:3::2/64
+  - name: l4
+    a: core2
+    b: edge2
+    a4: 10.40.20.13/30
+    b4: 10.40.20.14/30
+    a6: fd00:3540:20:4::1/64
+    b6: fd00:3540:20:4::2/64
+overlay:
+  mtu: 1450
+  port: 4789
+tenants:
+- name: startup
+  vni: 40100
+  subnet4: 10.40.100.0/24
+  subnet6: fd00:3540:100::/64
+  endpoints:
+  - name: st1
+    floor: 1
+    ipv4: 10.40.100.11/24
+    ipv6: fd00:3540:100::11/64
+  - name: st2
+    floor: 2
+    ipv4: 10.40.100.12/24
+    ipv6: fd00:3540:100::12/64
+- name: research
+  vni: 40200
+  subnet4: 10.40.100.0/24
+  subnet6: fd00:3540:100::/64
+  endpoints:
+  - name: rs1
+    floor: 1
+    ipv4: 10.40.100.11/24
+    ipv6: fd00:3540:100::11/64
+  - name: rs2
+    floor: 2
+    ipv4: 10.40.100.12/24
+    ipv6: fd00:3540:100::12/64
+- name: building
+  vni: 40300
+  subnet4: 10.40.200.0/24
+  subnet6: fd00:3540:200::/64
+  endpoints:
+  - name: iot1
+    floor: 1
+    ipv4: 10.40.200.11/24
+    ipv6: fd00:3540:200::11/64
+  - name: iot2
+    floor: 2
+    ipv4: 10.40.200.12/24
+    ipv6: fd00:3540:200::12/64
+policy:
+  backend: nft
+  permit_tcp:
+  - 80
+  - 5201
+  deny_tcp:
+  - 8080
+  allow_icmp: true
+monitoring:
+  interval: 2
+  failures: 3
+  cooldown: 60
+  max_attempts: 1
+  automatic: true

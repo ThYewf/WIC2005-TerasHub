@@ -1,0 +1,219 @@
+{
+  "events": [
+    {
+      "action": "transient",
+      "paths": {
+        "primary": {
+          "available": false,
+          "rtt_ms": null
+        },
+        "backup": {
+          "available": true,
+          "rtt_ms": 0.063
+        }
+      },
+      "interface_counters": {
+        "l1": {
+          "rx": {
+            "bytes": 25536914,
+            "packets": 202537,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 14643098152,
+            "packets": 423867,
+            "errors": 0,
+            "dropped": 17,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        },
+        "l3": {
+          "rx": {
+            "bytes": 7810,
+            "packets": 59,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 7424,
+            "packets": 56,
+            "errors": 0,
+            "dropped": 6,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        }
+      },
+      "sample_started_at": 1797218150.425045,
+      "decision_at": 1797218151.4473958
+    },
+    {
+      "action": "transient",
+      "paths": {
+        "primary": {
+          "available": false,
+          "rtt_ms": null
+        },
+        "backup": {
+          "available": true,
+          "rtt_ms": 0.056
+        }
+      },
+      "interface_counters": {
+        "l1": {
+          "rx": {
+            "bytes": 25536914,
+            "packets": 202537,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 14643098152,
+            "packets": 423867,
+            "errors": 0,
+            "dropped": 18,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        },
+        "l3": {
+          "rx": {
+            "bytes": 7908,
+            "packets": 60,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 7522,
+            "packets": 57,
+            "errors": 0,
+            "dropped": 6,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        }
+      },
+      "sample_started_at": 1797218151.4554636,
+      "decision_at": 1797218152.4753788
+    },
+    {
+      "action": "switch_backup",
+      "paths": {
+        "primary": {
+          "available": false,
+          "rtt_ms": null
+        },
+        "backup": {
+          "available": true,
+          "rtt_ms": 0.053
+        }
+      },
+      "interface_counters": {
+        "l1": {
+          "rx": {
+            "bytes": 25536914,
+            "packets": 202537,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 14643098152,
+            "packets": 423867,
+            "errors": 0,
+            "dropped": 19,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        },
+        "l3": {
+          "rx": {
+            "bytes": 8006,
+            "packets": 61,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 7620,
+            "packets": 58,
+            "errors": 0,
+            "dropped": 6,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        }
+      },
+      "sample_started_at": 1797218152.4825156,
+      "decision_at": 1797218153.5046563,
+      "error": "Verification failed: {'state': [], 'traffic': {'startup-ipv4': False, 'startup-ipv6': False, 'research-ipv4': True, 'research-ipv6': True, 'building-ipv4': True, 'building-ipv6': True}}"
+    }
+  ],
+  "repeated": {
+    "action": "attempt_limit",
+    "paths": {
+      "primary": {
+        "available": false,
+        "rtt_ms": null
+      },
+      "backup": {
+        "available": true,
+        "rtt_ms": 0.11
+      }
+    },
+    "interface_counters": {
+      "l1": {
+        "rx": {
+          "bytes": 25536914,
+          "packets": 202537,
+          "errors": 0,
+          "dropped": 0,
+          "over_errors": 0,
+          "multicast": 0
+        },
+        "tx": {
+          "bytes": 14643098152,
+          "packets": 423867,
+          "errors": 0,
+          "dropped": 24,
+          "carrier_errors": 0,
+          "collisions": 0
+        }
+      },
+      "l3": {
+        "rx": {
+          "bytes": 10400,
+          "packets": 82,
+          "errors": 0,
+          "dropped": 0,
+          "over_errors": 0,
+          "multicast": 0
+        },
+        "tx": {
+          "bytes": 10990,
+          "packets": 87,
+          "errors": 0,
+          "dropped": 6,
+          "carrier_errors": 0,
+          "collisions": 0
+        }
+      }
+    },
+    "sample_started_at": 1797218158.7767522,
+    "decision_at": 1797218159.7979321
+  },
+  "attempt_consumed": true,
+  "override_not_claimed": true
+}

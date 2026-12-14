@@ -1,0 +1,16 @@
+{
+  "plan": {
+    "changes": [],
+    "rebuild_required": [
+      "Structural link difference edge1/vx-startup",
+      "Structural link difference edge2/vx-startup",
+      "Intent topology/addressing/MTU changed; explicit rebuild required"
+    ],
+    "effective_path": "primary",
+    "intent_hash": "51da39c93e72ade3cfc6f65b3045b8a69617f42039e177cb2e27e99039c77bf4",
+    "override": {},
+    "offline_interfaces": []
+  },
+  "apply_rejected": true,
+  "kernel_unchanged": true
+}

@@ -24,6 +24,9 @@ def ip(ns, *args, **kw):
 
 def js(*args, ns=None):
     raw = cmd(*args, ns=ns).stdout
+    if args == ('ip', '-j', 'netns', 'list') and not raw.strip():
+        # iproute2 prints nothing if /run/netns has never been created.
+        return []
     # Ubuntu iproute2 VXLAN fan-map extension emits this token outside JSON.
     if args[:4] == ('ip', '-j', '-d', 'link'):
         raw = raw.replace('fan-map ', '')

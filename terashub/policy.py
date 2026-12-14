@@ -41,7 +41,7 @@ def backend():
     if ip(None,'link','show','th-policy',check=False).returncode==0: return 'nft'
     return None
 
-def install(p):
+def install(p, mtu=1450):
     old=backend()
     if old!=p['backend']:
         cmd('ovs-vsctl','--timeout=5','--if-exists','del-br','th-policy')
@@ -53,6 +53,21 @@ def install(p):
             cmd('ovs-vsctl','--timeout=5','add-br','th-policy','--','set','bridge','th-policy','protocols=OpenFlow13','fail_mode=secure')
             for port,dev in enumerate(('pol-st1','pol-edge1'),1):
                 cmd('ovs-vsctl','--timeout=5','add-port','th-policy',dev,'--','set','Interface',dev,f'ofport_request={port}')
+    # Restore the two-port attachment too; reinstalling rules alone cannot repair a detached access port.
+    if p['backend']=='nft':
+        for item in js('ip','-j','link'):
+            name=item['ifname']
+            if name in ('pol-st1','pol-edge1') and item.get('master')!='th-policy':
+                ip(None,'link','set',name,'master','th-policy')
+            elif item.get('master')=='th-policy' and name not in ('pol-st1','pol-edge1'):
+                ip(None,'link','set',name,'nomaster')
+    else:
+        cmd('ovs-vsctl','--timeout=5','set','bridge','th-policy','protocols=OpenFlow13','fail_mode=secure')
+        actual=cmd('ovs-vsctl','--timeout=5','list-ports','th-policy').stdout.split()
+        for dev in actual:
+            if dev not in ('pol-st1','pol-edge1'):cmd('ovs-vsctl','--timeout=5','del-port','th-policy',dev)
+        for port,dev in enumerate(('pol-st1','pol-edge1'),1):
+            cmd('ovs-vsctl','--timeout=5','--may-exist','add-port','th-policy',dev,'--','set','Interface',dev,f'ofport_request={port}')
     has_table=cmd('nft','list','table','bridge','th_policy',check=False).returncode==0
     if p['backend']=='nft':
         cmd('nft','-f','-',data=('delete table bridge th_policy\n' if has_table else '')+nft_rules(p))
@@ -60,7 +75,7 @@ def install(p):
         if has_table: cmd('nft','delete','table','bridge','th_policy')
         cmd('ovs-ofctl','-O','OpenFlow13','--bundle','replace-flows','th-policy','-',data='\n'.join(flows(p))+'\n')
     ip(None,'link','set','th-policy','up')
-    for dev in ('pol-st1','pol-edge1'): ip(None,'link','set',dev,'mtu','1450','up')
+    for dev in ('pol-st1','pol-edge1'): ip(None,'link','set',dev,'mtu',mtu,'up')
 
 def snapshot():
     b=backend()
@@ -78,6 +93,7 @@ def fingerprint():
         of.append(line.strip())
     # Capture attachment and effective port numbers as well as rule content.
     links=js('ip','-j','link')
-    attachment=[(x['ifname'],x.get('master'),x.get('mtu'), 'UP' in x['flags']) for x in links if x['ifname'] in ('pol-st1','pol-edge1','th-policy')]
+    attachment=[(x['ifname'],x.get('master'),x.get('mtu'), 'UP' in x['flags']) for x in links if x['ifname'] in ('pol-st1','pol-edge1','th-policy') or x.get('master')=='th-policy']
     ovsports=cmd('ovs-vsctl','--timeout=5','--format=json','--columns=name,ofport','list','Interface').stdout if s['backend']=='ovs' else ''
-    return hashlib.sha256(json.dumps([s['backend'],nft,sorted(of),attachment,ovsports],sort_keys=True).encode()).hexdigest()
+    settings=cmd('ovs-vsctl','--timeout=5','get','Bridge','th-policy','protocols','fail_mode').stdout if s['backend']=='ovs' else ''
+    return hashlib.sha256(json.dumps([s['backend'],nft,sorted(of),attachment,ovsports,settings],sort_keys=True).encode()).hexdigest()

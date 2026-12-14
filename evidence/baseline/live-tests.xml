@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="10" time="37.331" timestamp="2026-12-14T03:00:35.323310+00:00" hostname="terashub-lab"><testcase classname="tests.test_live" name="test_live_auth_and_local_binding" time="1.762" /><testcase classname="tests.test_live" name="test_live_plan_invalid_zero_mutations_idempotence" time="2.046" /><testcase classname="tests.test_live" name="test_live_dual_stack_routes_endpoints" time="0.197" /><testcase classname="tests.test_live" name="test_live_policy_parity[nft]" time="8.490" /><testcase classname="tests.test_live" name="test_live_policy_parity[ovs]" time="8.134" /><testcase classname="tests.test_live" name="test_live_overlap_identities_and_no_leakage" time="4.233" /><testcase classname="tests.test_live" name="test_live_vxlan_and_mtu" time="2.354" /><testcase classname="tests.test_live" name="test_live_drift_detection_repair" time="2.151" /><testcase classname="tests.test_live" name="test_live_tunnel_guard" time="0.137" /><testcase classname="tests.test_live" name="test_live_monitor_failover_and_safety" time="7.712"><failure message="RuntimeError: API 409: {&quot;detail&quot;:&quot;Primary path is not healthy&quot;}">live_config = {'underlay': {'mtu': 1500, 'active_path': 'primary', 'routers': [{'name': 'edge1', 'ipv4': '10.40.0.11/32', 'ipv6': 'f...:200::/64', ...}], 'policy': {'backend': 'nft', 'permit_tcp': [80, 5201], 'deny_tcp': [8080], 'allow_icmp': True}, ...}
+
+    def test_live_monitor_failover_and_safety(live_config):
+        # Both independently pinned paths are checked with primary still selected.
+        records=[]
+        fault('core2','l3',False)
+        try:
+            assert net.probe('primary')['available'] and not net.probe('backup')['available']
+            fault('core1','l1',False)
+            for _ in range(3):records.append(request('POST','/remediate',{'action':'tick'}))
+            assert records[-1]['action']=='alert_both_paths_unavailable'
+            assert not ctl.read(ctl.OVERRIDE,{})
+        finally:
+            fault('core1','l1',True);fault('core2','l3',True)
+&gt;       request('POST','/remediate',{'action':'restore-primary'})
+
+tests/test_live.py:163: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+method = 'POST', path = '/remediate', body = {'action': 'restore-primary'}
+timeout = 120
+
+    def request(method,path,body=None,timeout=120):
+        token=(RUN/'api.token').read_text().strip()
+        r=requests.request(method,BASE+path,json=body,headers={'Authorization':'Bearer '+token},timeout=timeout)
+&gt;       if not r.ok:raise RuntimeError(f'API {r.status_code}: {r.text}')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       RuntimeError: API 409: {"detail":"Primary path is not healthy"}
+
+terashub/__main__.py:17: RuntimeError</failure></testcase></testsuite></testsuites>

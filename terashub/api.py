@@ -4,7 +4,7 @@ from typing import Literal
 from fastapi import FastAPI, Header, HTTPException, Depends, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict
-from .system import RUN, runtime, ip
+from .system import RUN, runtime, ip, cmd
 from .intent import load, validate, IntentError
 from . import controller as ctl, network as net, policy, monitor
 
@@ -97,7 +97,9 @@ def fault(f:Fault):
     c=current();validate(c)
     if not any(l['name']==f.link and f.router in (l['a'],l['b']) for l in c['underlay']['links']):raise ValueError('Link is not attached to requested project router')
     with ctl.locked():
+        cmd('sysctl','-qw','net.ipv6.conf.'+f.link+'.keep_addr_on_down=1',ns=f.router)
         ip(f.router,'link','set',f.link,'up' if f.up else 'down')
+        if f.up:ctl._apply(c)
         ctl.audit({'operation':'fault','router':f.router,'link':f.link,'up':f.up})
     return {'success':True}
 

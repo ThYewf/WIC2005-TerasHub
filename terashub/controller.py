@@ -78,13 +78,27 @@ def normalize(raw):
         for l in s['addresses']:
             out[n]['addresses'][l['ifname']]=sorted(a['local']+'/'+str(a['prefixlen']) for a in l['addr_info'] if a['scope']=='global' and a['local'] not in ('127.0.0.1','::1'))
         for r in s['routes4']+s['routes6']:
-            if r.get('protocol')=='kernel': continue
             d=r.get('dst','default')
+            attached={str(ia.ip_interface(a).network) for values in out[n]['addresses'].values() for a in values}
+            canonical=str(ia.ip_network(d if '/' in d else d+('/128' if ':' in d else '/32'))) if d!='default' else d
+            if r.get('protocol')=='kernel' and not r.get('gateway') and canonical in attached:continue
             if d.startswith('fe80:'): continue
             if d!='default' and '/' not in d:d+='/'+('128' if ':' in d else '32')
             out[n]['routes'].append([d,r.get('gateway'),r.get('dev')])
         out[n]['routes'].sort(key=str)
     return out
+
+def available(wanted,actual):
+    # An administratively failed transit interface loses kernel routes. Repair its
+    # configuration when restored, rather than trying to route through a failed device.
+    wanted=copy.deepcopy(wanted)
+    for n,w in wanted.items():
+        a=actual.get(n,{})
+        down={d for d,l in a.get('links',{}).items() if d.startswith('l') and d!='lo' and not l.get('up')}
+        w['routes']=[r for r in w['routes'] if r[2] not in down]
+        for d in down:w['addresses'][d]=a.get('addresses',{}).get(d,[])
+        if n in actual:actual[n]['routes']=[r for r in a['routes'] if r[2] not in down]
+    return wanted
 
 def guard_fingerprint():
     import re
@@ -97,7 +111,7 @@ def guard_fingerprint():
 def plan(c,override=None):
     validate(c)
     e=effective(c,override)
-    wanted=expected(e); actual=normalize(net.discover(e)); state=read(STATE,{})
+    actual=normalize(net.discover(e)); wanted=available(expected(e),actual); state=read(STATE,{})
     changes=[]; rebuild=[]
     if not actual:
         changes.append({'kind':'build','detail':'Create complete lab'})
@@ -117,12 +131,12 @@ def plan(c,override=None):
         if state.get('structural') and state['structural']!=structural(c):rebuild.append('Intent topology/addressing/MTU changed; explicit rebuild required')
         if policy.backend()!=e['policy']['backend'] or state.get('policy_spec')!=digest(e['policy']) or state.get('policy_fingerprint')!=policy.fingerprint():
             changes.append({'kind':'policy','backend':e['policy']['backend']})
-        if state.get('guard')!=guard_fingerprint():changes.append({'kind':'tunnel_guard'})
+        if state.get('guard_version')!=2 or state.get('guard')!=guard_fingerprint():changes.append({'kind':'tunnel_guard'})
         for n in net.ROUTERS:
             if n not in actual:continue
             for setting in ('net.ipv4.ip_forward','net.ipv6.conf.all.forwarding'):
                 if cmd('sysctl','-n',setting,ns=n).stdout.strip()!='1':changes.append({'kind':'forwarding','namespace':n,'setting':setting})
-    return {'changes':changes,'rebuild_required':rebuild,'effective_path':e['underlay']['active_path'],'intent_hash':digest(c),'override':read(OVERRIDE,{}) if override is None else override}
+    return {'changes':changes,'rebuild_required':rebuild,'effective_path':e['underlay']['active_path'],'intent_hash':digest(c),'override':read(OVERRIDE,{}) if override is None else override,'offline_interfaces':[n+'/'+d for n,a in actual.items() for d,l in a['links'].items() if d.startswith('l') and d!='lo' and not l['up']]}
 
 def structural(c):
     c=copy.deepcopy(c);c['underlay'].pop('active_path');c.pop('policy');c.pop('monitoring')
@@ -143,11 +157,11 @@ def _apply(c,rebuild=False,override=None):
         if rebuild:
             old=read(STATE,{}).get('intent',c)
             net.cleanup(old);completed.append({'kind':'cleanup'})
-            net.build(e);policy.install(e['policy']);completed.append({'kind':'build'})
+            net.build(e);policy.install(e['policy'],e['overlay']['mtu']);completed.append({'kind':'build'})
         elif any(x['kind']=='build' for x in p['changes']):
-            net.build(e);policy.install(e['policy']);completed.append({'kind':'build'})
+            net.build(e);policy.install(e['policy'],e['overlay']['mtu']);completed.append({'kind':'build'})
         else:
-            wanted=expected(e)
+            actual=normalize(net.discover(e)); wanted=available(expected(e),actual)
             for x in p['changes']:
                 kind=x['kind'];n=x.get('namespace');w=wanted.get(n,{})
                 if kind=='attributes':
@@ -167,12 +181,12 @@ def _apply(c,rebuild=False,override=None):
                         if [dest,via,dev] not in w['routes'] and not any(r[0]==dest for r in w['routes']):ip(n,'route','del',dest)
                     for dest,via,dev in w['routes']:
                         if [dest,via,dev] not in actual:ip(n,'route','replace',dest,'via',via,'dev',dev)
-                elif kind=='policy':policy.install(e['policy'])
+                elif kind=='policy':policy.install(e['policy'],e['overlay']['mtu'])
                 elif kind=='tunnel_guard':net.tunnel_guard(e)
                 elif kind=='forwarding':cmd('sysctl','-qw',x['setting']+'=1',ns=n)
                 completed.append(x)
         # Verify actual structural/kernel state against intent and effective path.
-        normalized=normalize(net.discover(e)); desired=expected(e)
+        normalized=normalize(net.discover(e)); desired=available(expected(e),normalized)
         faults=[]
         for n,w in desired.items():
             a=normalized.get(n,{})
@@ -184,7 +198,7 @@ def _apply(c,rebuild=False,override=None):
         traffic=net.connectivity(e)
         if faults or not all(traffic.values()):raise RuntimeError('Verification failed: '+str({'state':faults,'traffic':traffic}))
         # Cache only after live verification; failures preserve last accepted state.
-        save(STATE,{'intent':c,'structural':structural(c),'policy_spec':digest(e['policy']),'policy_fingerprint':policy.fingerprint(),'guard':guard_fingerprint()})
+        save(STATE,{'intent':c,'structural':structural(c),'policy_spec':digest(e['policy']),'policy_fingerprint':policy.fingerprint(),'guard':guard_fingerprint(),'guard_version':2})
         if override is not None: save(OVERRIDE,override)
         result={'success':True,'changes':completed,'verification':traffic,'effective_path':e['underlay']['active_path']}
         audit({'operation':'apply','intent_hash':digest(c),'result':result})

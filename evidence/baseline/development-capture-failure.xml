@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="6" time="20.850" timestamp="2026-12-14T02:59:48.167167+00:00" hostname="terashub-lab"><testcase classname="tests.test_live" name="test_live_auth_and_local_binding" time="1.335" /><testcase classname="tests.test_live" name="test_live_plan_invalid_zero_mutations_idempotence" time="1.989" /><testcase classname="tests.test_live" name="test_live_dual_stack_routes_endpoints" time="0.163" /><testcase classname="tests.test_live" name="test_live_policy_parity[nft]" time="8.542" /><testcase classname="tests.test_live" name="test_live_policy_parity[ovs]" time="8.118" /><testcase classname="tests.test_live" name="test_live_overlap_identities_and_no_leakage" time="0.598"><failure message="AssertionError: assert ('' == '' and 'Flags' in '')">live_config = {'underlay': {'mtu': 1500, 'active_path': 'primary', 'routers': [{'name': 'edge1', 'ipv4': '10.40.0.11/32', 'ipv6': 'f...:200::/64', ...}], 'policy': {'backend': 'nft', 'permit_tcp': [80, 5201], 'deny_tcp': [8080], 'allow_icmp': True}, ...}
+services = [&lt;Popen: returncode: None args: ['ip', 'netns', 'exec', 'th-st2', 'python', '...&gt;, &lt;Popen: returncode: None args: ['ip...', 'exec', 'th-iot2', 'python', ...&gt;, &lt;Popen: returncode: None args: ['ip', 'netns', 'exec', 'th-st2', 'iperf3', '...&gt;]
+
+    def test_live_overlap_identities_and_no_leakage(live_config,services):
+        wrong=Capture('rs2','eth0','research-no-startup', ['tcp','port','80'])
+        correct=Capture('st2','eth0','startup-identity',['tcp','port','80'])
+        try:
+            assert http('st1','10.40.100.12').stdout.strip()=='st2'
+            assert http('st1','fd00:3540:100::12').stdout.strip()=='st2'
+        finally:
+            wrong_text=wrong.stop();right_text=correct.stop()
+&gt;       assert wrong_text=='' and 'Flags' in right_text
+E       AssertionError: assert ('' == '' and 'Flags' in '')
+
+tests/test_live.py:97: AssertionError</failure></testcase></testsuite></testsuites>

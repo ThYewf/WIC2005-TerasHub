@@ -1,0 +1,1218 @@
+{
+  "unavailable_backup": [
+    {
+      "action": "transient",
+      "paths": {
+        "primary": {
+          "available": false,
+          "rtt_ms": null
+        },
+        "backup": {
+          "available": false,
+          "rtt_ms": null
+        }
+      },
+      "interface_counters": {
+        "l1": {
+          "rx": {
+            "bytes": 25527622,
+            "packets": 202468,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 14643088906,
+            "packets": 423798,
+            "errors": 0,
+            "dropped": 2,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        },
+        "l3": {
+          "rx": {
+            "bytes": 1076,
+            "packets": 10,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 1076,
+            "packets": 10,
+            "errors": 0,
+            "dropped": 3,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        }
+      },
+      "sample_started_at": 1797218073.1161056,
+      "decision_at": 1797218075.057105
+    },
+    {
+      "action": "transient",
+      "paths": {
+        "primary": {
+          "available": false,
+          "rtt_ms": null
+        },
+        "backup": {
+          "available": false,
+          "rtt_ms": null
+        }
+      },
+      "interface_counters": {
+        "l1": {
+          "rx": {
+            "bytes": 25527622,
+            "packets": 202468,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 14643088906,
+            "packets": 423798,
+            "errors": 0,
+            "dropped": 4,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        },
+        "l3": {
+          "rx": {
+            "bytes": 1076,
+            "packets": 10,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 1076,
+            "packets": 10,
+            "errors": 0,
+            "dropped": 4,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        }
+      },
+      "sample_started_at": 1797218075.0657864,
+      "decision_at": 1797218077.0866146
+    },
+    {
+      "action": "alert_both_paths_unavailable",
+      "paths": {
+        "primary": {
+          "available": false,
+          "rtt_ms": null
+        },
+        "backup": {
+          "available": false,
+          "rtt_ms": null
+        }
+      },
+      "interface_counters": {
+        "l1": {
+          "rx": {
+            "bytes": 25527622,
+            "packets": 202468,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 14643088906,
+            "packets": 423798,
+            "errors": 0,
+            "dropped": 6,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        },
+        "l3": {
+          "rx": {
+            "bytes": 1076,
+            "packets": 10,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 1076,
+            "packets": 10,
+            "errors": 0,
+            "dropped": 6,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        }
+      },
+      "sample_started_at": 1797218077.0979009,
+      "decision_at": 1797218079.1186209
+    }
+  ],
+  "events": [
+    {
+      "elapsed_s": 1.2028007369999614,
+      "action": "transient",
+      "paths": {
+        "primary": {
+          "available": false,
+          "rtt_ms": null
+        },
+        "backup": {
+          "available": true,
+          "rtt_ms": 0.062
+        }
+      },
+      "interface_counters": {
+        "l1": {
+          "rx": {
+            "bytes": 25532986,
+            "packets": 202507,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 14643094016,
+            "packets": 423835,
+            "errors": 0,
+            "dropped": 9,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        },
+        "l3": {
+          "rx": {
+            "bytes": 2140,
+            "packets": 20,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 1754,
+            "packets": 17,
+            "errors": 0,
+            "dropped": 6,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        }
+      },
+      "sample_started_at": 1797218085.2518358,
+      "decision_at": 1797218086.274151
+    },
+    {
+      "elapsed_s": 3.2028150969999842,
+      "action": "transient",
+      "paths": {
+        "primary": {
+          "available": false,
+          "rtt_ms": null
+        },
+        "backup": {
+          "available": true,
+          "rtt_ms": 0.055
+        }
+      },
+      "interface_counters": {
+        "l1": {
+          "rx": {
+            "bytes": 25532986,
+            "packets": 202507,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 14643094016,
+            "packets": 423835,
+            "errors": 0,
+            "dropped": 11,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        },
+        "l3": {
+          "rx": {
+            "bytes": 2238,
+            "packets": 21,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 1852,
+            "packets": 18,
+            "errors": 0,
+            "dropped": 6,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        }
+      },
+      "sample_started_at": 1797218087.253632,
+      "decision_at": 1797218088.2760031
+    },
+    {
+      "elapsed_s": 6.356663172000026,
+      "action": "switch_backup",
+      "paths": {
+        "primary": {
+          "available": false,
+          "rtt_ms": null
+        },
+        "backup": {
+          "available": true,
+          "rtt_ms": 0.035
+        }
+      },
+      "interface_counters": {
+        "l1": {
+          "rx": {
+            "bytes": 25532986,
+            "packets": 202507,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 14643094016,
+            "packets": 423835,
+            "errors": 0,
+            "dropped": 13,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        },
+        "l3": {
+          "rx": {
+            "bytes": 2336,
+            "packets": 22,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 1950,
+            "packets": 19,
+            "errors": 0,
+            "dropped": 6,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        }
+      },
+      "sample_started_at": 1797218089.2570243,
+      "decision_at": 1797218090.2773216,
+      "result": {
+        "success": true,
+        "changes": [
+          {
+            "kind": "routes",
+            "namespace": "edge1"
+          },
+          {
+            "kind": "routes",
+            "namespace": "edge2"
+          }
+        ],
+        "verification": {
+          "startup-ipv4": true,
+          "startup-ipv6": true,
+          "research-ipv4": true,
+          "research-ipv6": true,
+          "building-ipv4": true,
+          "building-ipv6": true
+        },
+        "effective_path": "backup"
+      }
+    }
+  ],
+  "fault_to_verified_recovery_s": 6.356667323000238,
+  "fault_to_detection_s": 5.201195001602173,
+  "post_recovery": {
+    "startup-ipv4": true,
+    "startup-ipv6": true,
+    "research-ipv4": true,
+    "research-ipv6": true,
+    "building-ipv4": true,
+    "building-ipv6": true
+  },
+  "override_survives_apply": {
+    "success": true,
+    "changes": [],
+    "verification": {
+      "startup-ipv4": true,
+      "startup-ipv6": true,
+      "research-ipv4": true,
+      "research-ipv6": true,
+      "building-ipv4": true,
+      "building-ipv6": true
+    },
+    "effective_path": "backup"
+  },
+  "backup_routes": {
+    "edge1": {
+      "routes4": [
+        {
+          "dst": "10.40.0.12",
+          "gateway": "10.40.20.10",
+          "dev": "l3",
+          "flags": []
+        },
+        {
+          "dst": "10.40.0.21",
+          "gateway": "10.40.20.2",
+          "dev": "l1",
+          "flags": [
+            "linkdown"
+          ]
+        },
+        {
+          "dst": "10.40.0.22",
+          "gateway": "10.40.20.10",
+          "dev": "l3",
+          "flags": []
+        },
+        {
+          "dst": "10.40.0.32",
+          "gateway": "10.40.20.2",
+          "dev": "l1",
+          "flags": [
+            "linkdown"
+          ]
+        },
+        {
+          "dst": "10.40.0.42",
+          "gateway": "10.40.20.10",
+          "dev": "l3",
+          "flags": []
+        },
+        {
+          "dst": "10.40.20.0/30",
+          "dev": "l1",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "10.40.20.1",
+          "flags": [
+            "linkdown"
+          ]
+        },
+        {
+          "dst": "10.40.20.4/30",
+          "gateway": "10.40.20.2",
+          "dev": "l1",
+          "flags": [
+            "linkdown"
+          ]
+        },
+        {
+          "dst": "10.40.20.8/30",
+          "dev": "l3",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "10.40.20.9",
+          "flags": []
+        },
+        {
+          "dst": "10.40.20.12/30",
+          "gateway": "10.40.20.10",
+          "dev": "l3",
+          "flags": []
+        }
+      ],
+      "routes6": [
+        {
+          "dst": "fd00:3540::11",
+          "dev": "lo",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fd00:3540::12",
+          "gateway": "fd00:3540:20:3::2",
+          "dev": "l3",
+          "metric": 1024,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fd00:3540::21",
+          "gateway": "fd00:3540:20:1::2",
+          "dev": "l1",
+          "metric": 1024,
+          "flags": [
+            "linkdown"
+          ],
+          "pref": "medium"
+        },
+        {
+          "dst": "fd00:3540::22",
+          "gateway": "fd00:3540:20:3::2",
+          "dev": "l3",
+          "metric": 1024,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fd00:3540:20:1::/64",
+          "dev": "l1",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [
+            "linkdown"
+          ],
+          "pref": "medium"
+        },
+        {
+          "dst": "fd00:3540:20:2::/64",
+          "gateway": "fd00:3540:20:1::2",
+          "dev": "l1",
+          "metric": 1024,
+          "flags": [
+            "linkdown"
+          ],
+          "pref": "medium"
+        },
+        {
+          "dst": "fd00:3540:20:3::/64",
+          "dev": "l3",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fd00:3540:20:4::/64",
+          "gateway": "fd00:3540:20:3::2",
+          "dev": "l3",
+          "metric": 1024,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "l1",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [
+            "linkdown"
+          ],
+          "pref": "medium"
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "l3",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "br-startup",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "vx-startup",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "ac-startup",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "br-research",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "vx-research",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "ac-research",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "br-building",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "vx-building",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "ac-building",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        }
+      ]
+    },
+    "edge2": {
+      "routes4": [
+        {
+          "dst": "10.40.0.11",
+          "gateway": "10.40.20.13",
+          "dev": "l4",
+          "flags": []
+        },
+        {
+          "dst": "10.40.0.21",
+          "gateway": "10.40.20.5",
+          "dev": "l2",
+          "flags": []
+        },
+        {
+          "dst": "10.40.0.22",
+          "gateway": "10.40.20.13",
+          "dev": "l4",
+          "flags": []
+        },
+        {
+          "dst": "10.40.0.31",
+          "gateway": "10.40.20.5",
+          "dev": "l2",
+          "flags": []
+        },
+        {
+          "dst": "10.40.0.41",
+          "gateway": "10.40.20.13",
+          "dev": "l4",
+          "flags": []
+        },
+        {
+          "dst": "10.40.20.0/30",
+          "gateway": "10.40.20.5",
+          "dev": "l2",
+          "flags": []
+        },
+        {
+          "dst": "10.40.20.4/30",
+          "dev": "l2",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "10.40.20.6",
+          "flags": []
+        },
+        {
+          "dst": "10.40.20.8/30",
+          "gateway": "10.40.20.13",
+          "dev": "l4",
+          "flags": []
+        },
+        {
+          "dst": "10.40.20.12/30",
+          "dev": "l4",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "10.40.20.14",
+          "flags": []
+        }
+      ],
+      "routes6": [
+        {
+          "dst": "fd00:3540::11",
+          "gateway": "fd00:3540:20:4::1",
+          "dev": "l4",
+          "metric": 1024,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fd00:3540::12",
+          "dev": "lo",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fd00:3540::21",
+          "gateway": "fd00:3540:20:2::1",
+          "dev": "l2",
+          "metric": 1024,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fd00:3540::22",
+          "gateway": "fd00:3540:20:4::1",
+          "dev": "l4",
+          "metric": 1024,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fd00:3540:20:1::/64",
+          "gateway": "fd00:3540:20:2::1",
+          "dev": "l2",
+          "metric": 1024,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fd00:3540:20:2::/64",
+          "dev": "l2",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fd00:3540:20:3::/64",
+          "gateway": "fd00:3540:20:4::1",
+          "dev": "l4",
+          "metric": 1024,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fd00:3540:20:4::/64",
+          "dev": "l4",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "l2",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "l4",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "br-startup",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "vx-startup",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "ac-startup",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "br-research",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "vx-research",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "ac-research",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "br-building",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "vx-building",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "ac-building",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        }
+      ]
+    },
+    "core1": {
+      "routes4": [
+        {
+          "dst": "10.40.0.12",
+          "gateway": "10.40.20.6",
+          "dev": "l2",
+          "flags": []
+        },
+        {
+          "dst": "10.40.0.32",
+          "gateway": "10.40.20.6",
+          "dev": "l2",
+          "flags": []
+        },
+        {
+          "dst": "10.40.20.4/30",
+          "dev": "l2",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "10.40.20.5",
+          "flags": []
+        },
+        {
+          "dst": "10.40.20.12/30",
+          "gateway": "10.40.20.6",
+          "dev": "l2",
+          "flags": []
+        }
+      ],
+      "routes6": [
+        {
+          "dst": "fd00:3540::12",
+          "gateway": "fd00:3540:20:2::2",
+          "dev": "l2",
+          "metric": 1024,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fd00:3540::21",
+          "dev": "lo",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fd00:3540:20:2::/64",
+          "dev": "l2",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fd00:3540:20:4::/64",
+          "gateway": "fd00:3540:20:2::2",
+          "dev": "l2",
+          "metric": 1024,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "l2",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        }
+      ]
+    },
+    "core2": {
+      "routes4": [
+        {
+          "dst": "10.40.0.11",
+          "gateway": "10.40.20.9",
+          "dev": "l3",
+          "flags": []
+        },
+        {
+          "dst": "10.40.0.12",
+          "gateway": "10.40.20.14",
+          "dev": "l4",
+          "flags": []
+        },
+        {
+          "dst": "10.40.0.21",
+          "gateway": "10.40.20.9",
+          "dev": "l3",
+          "flags": []
+        },
+        {
+          "dst": "10.40.0.41",
+          "gateway": "10.40.20.9",
+          "dev": "l3",
+          "flags": []
+        },
+        {
+          "dst": "10.40.0.42",
+          "gateway": "10.40.20.14",
+          "dev": "l4",
+          "flags": []
+        },
+        {
+          "dst": "10.40.20.0/30",
+          "gateway": "10.40.20.9",
+          "dev": "l3",
+          "flags": []
+        },
+        {
+          "dst": "10.40.20.4/30",
+          "gateway": "10.40.20.14",
+          "dev": "l4",
+          "flags": []
+        },
+        {
+          "dst": "10.40.20.8/30",
+          "dev": "l3",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "10.40.20.10",
+          "flags": []
+        },
+        {
+          "dst": "10.40.20.12/30",
+          "dev": "l4",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "10.40.20.13",
+          "flags": []
+        }
+      ],
+      "routes6": [
+        {
+          "dst": "fd00:3540::11",
+          "gateway": "fd00:3540:20:3::1",
+          "dev": "l3",
+          "metric": 1024,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fd00:3540::12",
+          "gateway": "fd00:3540:20:4::2",
+          "dev": "l4",
+          "metric": 1024,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fd00:3540::21",
+          "gateway": "fd00:3540:20:3::1",
+          "dev": "l3",
+          "metric": 1024,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fd00:3540::22",
+          "dev": "lo",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fd00:3540:20:1::/64",
+          "gateway": "fd00:3540:20:3::1",
+          "dev": "l3",
+          "metric": 1024,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fd00:3540:20:2::/64",
+          "gateway": "fd00:3540:20:4::2",
+          "dev": "l4",
+          "metric": 1024,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fd00:3540:20:3::/64",
+          "dev": "l3",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fd00:3540:20:4::/64",
+          "dev": "l4",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "l4",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "l3",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        }
+      ]
+    },
+    "st1": {
+      "routes4": [
+        {
+          "dst": "10.40.100.0/24",
+          "dev": "eth0",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "10.40.100.11",
+          "flags": []
+        }
+      ],
+      "routes6": [
+        {
+          "dst": "fd00:3540:100::/64",
+          "dev": "eth0",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "eth0",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        }
+      ]
+    },
+    "st2": {
+      "routes4": [
+        {
+          "dst": "10.40.100.0/24",
+          "dev": "eth0",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "10.40.100.12",
+          "flags": []
+        }
+      ],
+      "routes6": [
+        {
+          "dst": "fd00:3540:100::/64",
+          "dev": "eth0",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "eth0",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        }
+      ]
+    },
+    "rs1": {
+      "routes4": [
+        {
+          "dst": "10.40.100.0/24",
+          "dev": "eth0",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "10.40.100.11",
+          "flags": []
+        }
+      ],
+      "routes6": [
+        {
+          "dst": "fd00:3540:100::/64",
+          "dev": "eth0",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "eth0",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        }
+      ]
+    },
+    "rs2": {
+      "routes4": [
+        {
+          "dst": "10.40.100.0/24",
+          "dev": "eth0",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "10.40.100.12",
+          "flags": []
+        }
+      ],
+      "routes6": [
+        {
+          "dst": "fd00:3540:100::/64",
+          "dev": "eth0",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "eth0",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        }
+      ]
+    },
+    "iot1": {
+      "routes4": [
+        {
+          "dst": "10.40.200.0/24",
+          "dev": "eth0",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "10.40.200.11",
+          "flags": []
+        }
+      ],
+      "routes6": [
+        {
+          "dst": "fd00:3540:200::/64",
+          "dev": "eth0",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "eth0",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        }
+      ]
+    },
+    "iot2": {
+      "routes4": [
+        {
+          "dst": "10.40.200.0/24",
+          "dev": "eth0",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "10.40.200.12",
+          "flags": []
+        }
+      ],
+      "routes6": [
+        {
+          "dst": "fd00:3540:200::/64",
+          "dev": "eth0",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "eth0",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        }
+      ]
+    }
+  }
+}
