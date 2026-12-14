@@ -2,5 +2,10 @@
   "cleanup_time": 1797217696.4529927,
   "namespaces_after_cleanup": "",
   "ovs_bridges_after_cleanup": "",
-  "project_resources_absent": true
+  "project_resources_absent": true,
+  "final_clean_build_at": 1797218023.2624884,
+  "final_clean_start_without_preflight": true,
+  "final_acceptance_tests": 80,
+  "final_network_present": true,
+  "final_plan_changes": []
 }

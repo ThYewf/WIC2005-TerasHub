@@ -1,0 +1,77 @@
+{
+  "timestamp": 1797218331.3292603,
+  "environment": "Linux terashub-lab 7.0.0-44-generic #44-Ubuntu SMP PREEMPT_DYNAMIC Fri Nov  6 02:38:04 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+  "method": "5 paired repetitions; alternating backend order; 20 warmed pings per family; TCP iperf3 2 seconds per family; API update time includes validation, discovery, application and traffic verification; default single stream; no concurrent benchmark tasks",
+  "results": {
+    "nft": {
+      "repetitions": 5,
+      "policy_add_api_ms": 1129.584908600009,
+      "policy_remove_api_ms": 1117.2532497999782,
+      "ipv4": {
+        "rtt_avg_ms": {
+          "mean": 0.1506,
+          "stdev": 0.012280065146407003,
+          "min": 0.135,
+          "max": 0.165
+        },
+        "received_bps": {
+          "mean": 28431748076.352394,
+          "stdev": 1360178852.6401544,
+          "min": 26151685905.19172,
+          "max": 29724638990.12961
+        }
+      },
+      "ipv6": {
+        "rtt_avg_ms": {
+          "mean": 0.1806,
+          "stdev": 0.019165072397463054,
+          "min": 0.151,
+          "max": 0.2
+        },
+        "received_bps": {
+          "mean": 28548071150.40601,
+          "stdev": 410356902.77679074,
+          "min": 28107671173.487362,
+          "max": 29054406711.167343
+        }
+      }
+    },
+    "ovs": {
+      "repetitions": 5,
+      "policy_add_api_ms": 1129.7560434000843,
+      "policy_remove_api_ms": 1109.3896326001413,
+      "ipv4": {
+        "rtt_avg_ms": {
+          "mean": 0.15259999999999999,
+          "stdev": 0.014258330898110053,
+          "min": 0.137,
+          "max": 0.175
+        },
+        "received_bps": {
+          "mean": 30559338114.615986,
+          "stdev": 96325830.26195124,
+          "min": 30486430310.842144,
+          "max": 30694387271.4144
+        }
+      },
+      "ipv6": {
+        "rtt_avg_ms": {
+          "mean": 0.1828,
+          "stdev": 0.022365151463828722,
+          "min": 0.153,
+          "max": 0.214
+        },
+        "received_bps": {
+          "mean": 29990294890.573418,
+          "stdev": 447414697.1486173,
+          "min": 29304166764.979355,
+          "max": 30539720990.467056
+        }
+      }
+    }
+  },
+  "rule_counts": {
+    "nft": 12,
+    "openflow": 45
+  }
+}

@@ -31,3 +31,7 @@ The development-capture-failure.xml file deliberately preserves a failed early t
 The development-guard-counter-failure.xml file preserves a later test assertion error: adding an ingress-drop rule changed the order of drop counters, while the test still inspected only the first counter. The corrected test verifies the sum of actual drop counters before/after the injected packet. This is distinct from a failed network protection. Final acceptance uses all-tests.xml.
 
 `tests/test_discovery.py` contains software parser regressions for two real image quirks: empty namespace JSON before /run/netns exists and the Ubuntu VXLAN fan-map token. The final clean-container startup is performed without preflight first, so it cannot hide the empty-directory case.
+
+`development-admin-down-failure.xml` is the historical live run that exposed removed routes after an interface was restored. It is retained under an explicit development name. Only `all-tests.xml` represents the final complete acceptance run; earlier targeted XML files retain their original test counts.
+
+The foreground demonstration (`scripts/monitor-demo.py`, also part of `make demo`) starts the actual monitor CLI as a subprocess. Its driver injects a project link failure and observes the persisted override; it never calls monitoring ticks directly. `foreground-monitor.jsonl` and `foreground-recovery.json` record its real loop output and separate recovery measurement. The script restores primary and stops the monitor afterward.

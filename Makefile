@@ -26,6 +26,7 @@ benchmark: up
 monitor: up
 >$(LAB) python -m terashub monitor
 demo: test
+>$(LAB) python scripts/monitor-demo.py
 >$(LAB) python -m terashub telemetry
 down:
 >$(LAB) python -m terashub down

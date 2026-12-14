@@ -2,7 +2,7 @@
 
 Recorded during implementation and live testing, 14 December 2026. This is not the lecturer's forthcoming curveball ADR.
 
-The six initial component decisions are committed in97b663a. Implementation experiments exposed three practical issues: transit-sourced diagnostics lacked return routes, Linux admin-down removed static routes/IPv6 addresses, and a peer-only tunnel whitelist could accept a tenant forging the peer address.
+The six initial component decisions are committed in 97b663a. Implementation experiments exposed three practical issues: transit-sourced diagnostics lacked return routes, Linux admin-down removed static routes/IPv6 addresses, and a peer-only tunnel whitelist could accept a tenant forging the peer address.
 
 For routing, compare pinning all diagnostic sources to loopbacks against adding complete remote transit-subnet routes. Choose complete routing because normal underlay diagnostics should also work. For admin-down, compare indiscriminately rebuilding/re-enabling failed links against observing offline resources and restoring their configuration through the API on recovery. Choose the latter so failover cannot undo the injected failure or claim the failed path is healthy. IPv6 keep_addr_on_down and scoped route restoration handle kernel behavior directly.
 

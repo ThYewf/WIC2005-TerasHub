@@ -18,7 +18,7 @@ make validate
 make plan
 make apply              # identical intent: zero changes
 make status
-make demo               # real acceptance tests and final telemetry
+make demo               # acceptance tests, automatic monitor recovery, telemetry
 make benchmark          # five paired repetitions; allow a few minutes
 make monitor            # foreground automatic monitoring; Ctrl-C to stop
 make down               # scoped topology cleanup; API remains local
@@ -56,7 +56,7 @@ make up
 make test
 ```
 
-`make test-software` runs actual pyang/yanglint validation and deterministic monitoring cases without live network experiments. `make test` also tests the real network, services, captures, drift, failover and security controls. `make benchmark` stores actual repeated measurements under `evidence/benchmarks/`. `make demo` performs the live C1–C6 acceptance demonstration through this same pipeline, including deliberate scoped faults. All command subprocesses have bounded timeouts; cleanup never uses global Docker pruning or `mn -c`.
+`make test-software` runs actual pyang/yanglint validation and deterministic monitoring cases without live network experiments. `make test` also tests the real network, services, captures, drift, failover and security controls. `make benchmark` stores actual repeated measurements under `evidence/benchmarks/`. `make demo` performs the live C1–C6 acceptance demonstration through this same pipeline, including deliberate scoped faults and a real foreground monitor process that automatically recovers from a primary-link failure. All command subprocesses have bounded timeouts; cleanup never uses global Docker pruning or `mn -c`.
 
 ## Design, evidence and team ownership
 
