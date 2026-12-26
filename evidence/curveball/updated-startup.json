@@ -1,0 +1,13 @@
+{
+  "success": true,
+  "changes": [],
+  "verification": {
+    "startup-ipv4": true,
+    "startup-ipv6": true,
+    "research-ipv4": true,
+    "research-ipv6": true,
+    "building-ipv4": true,
+    "building-ipv6": true
+  },
+  "effective_path": "primary"
+}

@@ -1,6 +1,6 @@
 # Technical handover
 
-The reference implementation is an AI-assisted baseline for the team to inspect and own. No teammate contributions, decisions, reflections or lecturer curveball results are fabricated.
+The reference implementation is an AI-assisted baseline for the team to inspect and own. The AI-assisted curveball implementation and measured results are documented separately. Students supply their own participation accounts and reflections.
 
 ## Operating the lab
 
@@ -69,4 +69,31 @@ The tunnel ingress filter requires peer source/destination and a transit ingress
 
 ## Curveball workflow
 
-Keep the baseline evidence and commits. Reproduce the new problem on project resources and capture its cause. Compare two substantive fixes in a new ADR; do not relabel existing baseline faults as the lecturer's curveball. Extend intent/YANG, compiler, API and validation if needed. Run plan/apply, verify all tenants and both policy backends, then add a regression check and recreate the original fault to demonstrate detection. Keep measured before/after outputs. Team members must write their own report decisions, presentation explanation and reflections.
+Run `make curveball` in isolation to show the unfinished API write, restart, detection, held state, and verified recovery. See the [technical report](curveball.md) and [decision record](adr/08-interrupted-controller-recovery.md).
+
+`make status`, `make plan` and `make telemetry` show the journal phase and fresh edge selections. While the API is available, `make up`, `make apply` and monitoring ticks check for an unfinished record before normal writes. If both paths are unconfirmed, resolve the physical fault. If the controller reports an exhausted continuation or verification failure, diagnose the route and service results and use `make recover`. The authenticated API operation is `POST /remediate` with `{"action":"recover"}`. A held response has `success: false` and the CLI exits nonzero. After verified backup recovery, use `make restore-primary` only when ready for failback.
+
+`runtime/transition.json` retains the latest operation. A verified transition requires a committed journal phase after the state and override replacements. Avoid editing or removing these files. To review a split while the controller is unavailable, read the two namespace route tables and the existing journal, then restart the API through the lab pipeline.
+
+## Live terminal monitoring and security checks
+
+Start the canonical lab with `make up`. In one terminal run `make monitor`, the authoritative foreground poller. In another run `make dashboard`. Only the monitor requests remediation. The dashboard reads the same telemetry, kernel route lookups, runtime state and recent audit records. Its live path probes send diagnostic pings and can increment counters. It does not issue management writes.
+
+For the controlled interruption, stop the standalone monitor and use `make curveball-demo` with the dashboard open. The experiment owns its foreground monitor and test faults. During the interrupted stage, the dashboard can inspect local routes and the journal even while the API is unavailable. After the API restarts, compare the inconsistency and pending operation with the terminal demo. A stale authoritative poll is labeled separately from fresh dashboard observations. The interface counters cover Edge1's two transit links.
+
+- **Healthy** means both probes pass and the observed route selection is consistent.
+- **Degraded** means the selected path or the alternate probe failed.
+- **Interrupted** means an unfinished journal or inconsistent route selection was observed.
+- **Recovered** means the selected verified transition path passes its current probe.
+- **Unavailable** means the API or the route or probe observations needed to classify the state are unavailable.
+
+For a single machine-readable observation from the checkout, run
+
+```sh
+docker compose -f compose.yaml -f compose.linux.yaml exec -T lab \
+  python -m terashub.dashboard --once --json
+```
+
+Run `make security-demo` without a concurrent experiment or monitor. The first check demonstrates the input drop for the unapproved datagram using guard counters. The second checks forged VTEP traffic against those counters and a protected Startup capture. The runner verifies that the capture process exited, that the guard and access rules are unchanged, and that dual-stack tenant connectivity still passes. It keeps pytest output, capture data and a summary under `runtime/security-demo/`.
+
+New verification artifacts are under `evidence/final/`. To repeat the full suite without replacing those artifacts or historical evidence, use `make test TEST_EVIDENCE=runtime/final-acceptance`.

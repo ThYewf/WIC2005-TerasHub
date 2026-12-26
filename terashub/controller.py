@@ -6,12 +6,15 @@ import json
 import time
 import ipaddress as ia
 from contextlib import contextmanager
+from uuid import uuid4
 from .system import ROOT, RUN, runtime, cmd, ip, js, save
 from .intent import load, validate, IntentError
 from . import network as net, policy
 
 STATE=RUN/'state.json'
 OVERRIDE=RUN/'override.json'
+TRANSITION = RUN / 'transition.json'
+MONITOR = RUN / 'monitor.json'
 
 def digest(c): return hashlib.sha256(json.dumps(c,sort_keys=True).encode()).hexdigest()
 
@@ -136,7 +139,7 @@ def plan(c,override=None):
             if n not in actual:continue
             for setting in ('net.ipv4.ip_forward','net.ipv6.conf.all.forwarding'):
                 if cmd('sysctl','-n',setting,ns=n).stdout.strip()!='1':changes.append({'kind':'forwarding','namespace':n,'setting':setting})
-    return {'changes':changes,'rebuild_required':rebuild,'effective_path':e['underlay']['active_path'],'intent_hash':digest(c),'override':read(OVERRIDE,{}) if override is None else override,'offline_interfaces':[n+'/'+d for n,a in actual.items() for d,l in a['links'].items() if d.startswith('l') and d!='lo' and not l['up']]}
+    return {'changes':changes,'rebuild_required':rebuild,'effective_path':e['underlay']['active_path'],'intent_hash':digest(c),'override':read(OVERRIDE,{}) if override is None else override,'transition':transition_status(e),'offline_interfaces':[n+'/'+d for n,a in actual.items() for d,l in a['links'].items() if d.startswith('l') and d!='lo' and not l['up']]}
 
 def structural(c):
     c=copy.deepcopy(c);c['underlay'].pop('active_path');c.pop('policy');c.pop('monitoring')
@@ -146,13 +149,140 @@ def audit(event):
     runtime()
     with (RUN/'audit.jsonl').open('a') as f:f.write(json.dumps({'time':time.time(),**event})+'\n')
 
-def reconcile(c,rebuild=False,override=None):
-    validate(c) # No lock file, discovery or network changes before validation.
-    with locked():return _apply(c,rebuild,override)
+def pending():
+    operation = read(TRANSITION)
+    return operation if operation and operation['phase'] != 'committed' else None
 
-def _apply(c,rebuild=False,override=None):
-    p=plan(c,override);e=effective(c,override); completed=[]
+
+def route_paths(routes):
+    return {row['path'] for edge in routes.values() for row in edge.values()}
+
+
+def transition_status(c):
+    operation = read(TRANSITION)
+    routes = net.path_routes(c)
+    paths = route_paths(routes)
+    return {'unfinished': bool(operation and operation['phase'] != 'committed'),
+            'inconsistent': len(paths) > 1, 'observed_routes': routes,
+            'observed_path': next(iter(paths)) if len(paths) == 1 else None,
+            'operation': operation}
+
+
+def journal(operation, **changes):
+    operation.update(changes, updated_at=time.time())
+    save(TRANSITION, operation)
+
+
+def begin_transition(c, override, previous, previous_override, sample=None):
+    now = time.time()
+    operation_id = uuid4().hex
+    if sample is not None:
+        sample['operation_id'] = operation_id
+    operation = {
+        'id': operation_id, 'created_at': now, 'phase': 'pending',
+        'reason': override.get('reason', 'requested path change'),
+        'previous': {'intent': previous, 'intent_hash': digest(previous),
+                     'override': previous_override,
+                     'path': effective(previous, previous_override)['underlay']['active_path']},
+        'target': {'intent': c, 'intent_hash': digest(c), 'override': override,
+                   'path': effective(c, override)['underlay']['active_path']},
+        'completed_changes': [], 'verification': None, 'recovery': {},
+        'monitor_sample': sample,
+    }
+    journal(operation)
+    consume_monitor_sample(operation)
+    return operation
+
+
+def consume_monitor_sample(operation):
+    sample = operation['monitor_sample']
+    if sample is not None and read(MONITOR, {}).get('operation_id') != operation['id']:
+        save(MONITOR, sample)
+
+
+def recovery_choice(operation, health):
+    if health[operation['target']['path']]['available']:
+        return 'complete_target', operation['target']
+    if health[operation['previous']['path']]['available']:
+        return 'restore_previous', operation['previous']
+    return 'wait_no_healthy_path', None
+
+
+def _recover(operation, explicit=False):
+    consume_monitor_sample(operation)
+    before = net.path_routes(operation['target']['intent'])
+    health = net.path_health()
+    action, selected = recovery_choice(operation, health)
+    recovery = dict(operation['recovery'], action=action, observed_at=time.time(),
+                    observed_routes=before, health=health)
+    if operation['phase'] == 'failed' or recovery.get('automatic_attempted_at'):
+        if not explicit and selected is not None:
+            action, selected = 'attempt_limit', None
+    if explicit and selected is not None:
+        last = recovery.get('operator_attempted_at')
+        cooldown = operation['target']['intent']['monitoring']['cooldown']
+        if last is not None and time.time() - last < cooldown:
+            action, selected = 'recovery_cooldown', None
+    recovery['action'] = action
+    if selected is None:
+        journal(operation, recovery=recovery)
+        return {'success': False, 'action': action, 'alert': True, 'operation_id': operation['id'],
+                'transition': transition_status(operation['target']['intent'])}
+
+    key = 'operator_attempted_at' if explicit else 'automatic_attempted_at'
+    recovery[key] = time.time()
+    journal(operation, recovery=recovery)
     try:
+        result = _apply(selected['intent'], override=selected['override'], operation=operation)
+    except Exception as exc:
+        return {'success': False, 'action': action, 'alert': True, 'error': str(exc),
+                'transition': transition_status(selected['intent'])}
+    return {**result, 'action': action, 'recovery': recovery}
+
+
+def recover():
+    with locked():
+        operation = pending()
+        return _recover(operation, explicit=True) if operation else {'success': True, 'action': 'no_pending_transition'}
+
+
+def reconcile(c, rebuild=False, override=None):
+    validate(c)  # No lock file, discovery or network changes before validation.
+    with locked():
+        operation = pending()
+        if operation:
+            if rebuild or digest(c) not in (operation['target']['intent_hash'], operation['previous']['intent_hash']):
+                raise ValueError('Unfinished path transition; resolve it before applying unrelated intent')
+            return _recover(operation)
+        return change(c, rebuild, override)
+
+
+def change(c, rebuild=False, override=None, sample=None):
+    """Start a new change with the writer lock held and no unfinished transition."""
+    previous = read(STATE, {}).get('intent')
+    previous_override = read(OVERRIDE, {})
+    desired_override = previous_override if override is None else override
+    target = effective(c, desired_override)['underlay']['active_path']
+    operation = None
+    if not rebuild and previous and net.exists('edge1'):
+        old_path = effective(previous, previous_override)['underlay']['active_path']
+        if old_path != target:
+            if plan(c, desired_override)['rebuild_required']:
+                raise ValueError('Explicit rebuild required before switching path')
+            if sample is None and not net.probe(target)['available']:
+                raise ValueError('Requested path is not healthy')
+            operation = begin_transition(c, desired_override, previous, previous_override, sample)
+    return _apply(c, rebuild, override, operation)
+
+
+def _apply(c,rebuild=False,override=None,operation=None):
+    completed = []
+    try:
+        p = plan(c, override)
+        e = effective(c, override)
+        if operation:
+            journal(operation, phase='applying', completed_changes=[], verification=None,
+                    selected_path=e['underlay']['active_path'], error=None)
         if p['rebuild_required'] and not rebuild:raise ValueError('Explicit rebuild required: '+str(p['rebuild_required']))
         if rebuild:
             old=read(STATE,{}).get('intent',c)
@@ -185,6 +315,10 @@ def _apply(c,rebuild=False,override=None):
                 elif kind=='tunnel_guard':net.tunnel_guard(e)
                 elif kind=='forwarding':cmd('sysctl','-qw',x['setting']+'=1',ns=n)
                 completed.append(x)
+                if operation:
+                    journal(operation, completed_changes=completed)
+        if operation:
+            journal(operation, phase='verifying')
         # Verify actual structural/kernel state against intent and effective path.
         normalized=normalize(net.discover(e)); desired=available(expected(e),normalized)
         faults=[]
@@ -195,22 +329,47 @@ def _apply(c,rebuild=False,override=None):
                 if any(a.get('links',{}).get(d,{}).get(k)!=v for k,v in props.items()):faults.append(n+'/'+d+': attributes')
             for section in ('addresses','routes'):
                 if a.get(section)!=w[section]:faults.append(n+': '+section)
-        traffic=net.connectivity(e)
-        if faults or not all(traffic.values()):raise RuntimeError('Verification failed: '+str({'state':faults,'traffic':traffic}))
+        traffic = net.connectivity(e, bidirectional=bool(operation))
+        if operation:
+            chosen = e['underlay']['active_path']
+            routes = net.path_routes(e)
+            health = net.path_health()
+            services = net.service_connectivity(e) if all(traffic.values()) else {}
+            if route_paths(routes) != {chosen}:
+                faults.append('Remote loopback route lookup differs from selected path')
+            if not health[chosen]['available']:
+                faults.append('Selected path failed a fresh pinned probe')
+            if services and not all(services.values()):
+                faults.append('Allowed TCP connection failed')
+            journal(operation, verification={'state_faults': faults, 'traffic': traffic,
+                                             'observed_routes': routes, 'health': health,
+                                             'services': services,
+                                             'passed': not faults and all(traffic.values())})
+        if faults or not all(traffic.values()):
+            raise RuntimeError('Verification failed: '+str({'state':faults,'traffic':traffic}))
         # Cache only after live verification; failures preserve last accepted state.
         save(STATE,{'intent':c,'structural':structural(c),'policy_spec':digest(e['policy']),'policy_fingerprint':policy.fingerprint(),'guard':guard_fingerprint(),'guard_version':2})
         if override is not None: save(OVERRIDE,override)
+        if operation:
+            journal(operation, phase='committed', committed_at=time.time())
         result={'success':True,'changes':completed,'verification':traffic,'effective_path':e['underlay']['active_path']}
+        if operation:
+            result['operation_id'] = operation['id']
+            result['transition_verification'] = operation['verification']
         audit({'operation':'apply','intent_hash':digest(c),'result':result})
         return result
     except Exception as ex:
+        if operation and operation['phase'] != 'committed':
+            journal(operation, phase='failed', failed_phase=operation['phase'], error=str(ex))
         audit({'operation':'apply','intent_hash':digest(c),'success':False,'completed':completed,'error':str(ex)})
         raise
 
 def down(c):
     validate(c)
     with locked():
+        if pending():
+            raise ValueError('Unfinished path transition; resolve it before tearing down the lab')
         net.cleanup(read(STATE,{}).get('intent',c))
-        for path in (STATE,OVERRIDE):path.unlink(missing_ok=True)
+        for path in (STATE,OVERRIDE,TRANSITION):path.unlink(missing_ok=True)
         audit({'operation':'down','success':True})
         return {'success':True}

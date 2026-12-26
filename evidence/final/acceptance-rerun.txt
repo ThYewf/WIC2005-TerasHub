@@ -1,0 +1,26 @@
+docker compose -f compose.yaml -f compose.linux.yaml up -d
+ Container terashub-submission-20261226-lab-1 Running 
+docker compose -f compose.yaml -f compose.linux.yaml exec -T lab python -m terashub up
+{
+  "success": true,
+  "changes": [],
+  "verification": {
+    "startup-ipv4": true,
+    "startup-ipv6": true,
+    "research-ipv4": true,
+    "research-ipv6": true,
+    "building-ipv4": true,
+    "building-ipv6": true
+  },
+  "effective_path": "primary"
+}
+docker compose -f compose.yaml -f compose.linux.yaml exec -T -e TERASHUB_TEST_EVIDENCE=runtime/final-acceptance-rerun lab pytest -q --junitxml=runtime/final-acceptance-rerun/all-tests.xml
+........................................................................ [ 79%]
+...................                                                      [100%]
+=============================== warnings summary ===============================
+tests/test_curveball_live.py::test_live_curveball_interrupted_api
+  /opt/terashub-venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+91 passed, 1 warning in 217.24s (0:03:37)

@@ -1,52 +1,26 @@
-# WIC2005 — Teras Hub
+# WIC2005 · Teras Hub
 
-A working dual-stack, multi-tenant VXLAN lab with YANG-validated intent, interchangeable nftables/OpenFlow ACLs, an authenticated local management API and bounded automatic failover. Runs in the existing `terashub-lab:0.1` image, inside one dedicated Docker Compose service. No host network changes or additional dependencies are required.
+Teras Hub is a programmable network for a co-working building. Startup and university research use the same IP addresses in separate overlays. Building systems have a third, isolated overlay. Four router namespaces form a diamond between two floors, with Core1 as primary and Core2 as backup. Six tenant endpoints use both IP families over three IPv4 VXLAN tunnels. The allocated blocks are IPv4 `10.40.0.0/16` and IPv6 `fd00:3540::/32`. The [architecture](docs/architecture.md) gives the addressing and topology.
 
-Official requirements: [mini-project](https://firdaussahran.github.io/wic2005/mini-project/), [course](https://firdaussahran.github.io/wic2005/). Design review: 11 December 2026; curveball: 18 December 2026; final submission: 1 January 2027.
+[Official WIC2005 brief](https://firdaussahran.github.io/wic2005/mini-project/) · [Requirements and evidence audit](docs/evidence-map.md)
 
-## Start and demonstrate
+## Install and start
 
-Run from `/root/projects/WIC2005-TerasHub` on the reference Ubuntu VM:
+Use the reference Ubuntu VM with Docker Engine, the Docker Compose plugin and Make. The dedicated, privileged Linux Compose service uses `terashub-lab:0.1`, built from the course image `firdaussahran/netlab-mininet:1.0` with the repository's locked dependencies. The Linux Compose overlay is selected by default.
 
 ```sh
-export COMPOSE_FILE=compose.yaml:compose.linux.yaml
+git clone https://github.com/ThYewf/WIC2005-TerasHub.git
+cd WIC2005-TerasHub
+make setup   # Skip if the validated terashub-lab:0.1 image is installed
 make start
-# Only on an EMPTY lab, before make up:
-make doctor
+make doctor  # Run preflight only in an empty lab
 make up
 make validate
 make plan
-make apply              # identical intent: zero changes
 make status
-make demo               # acceptance tests, automatic monitor recovery, telemetry
-make benchmark          # five paired repetitions; allow a few minutes
-make monitor            # foreground automatic monitoring; Ctrl-C to stop
-make down               # scoped topology cleanup; API remains local
-make stop               # stop this dedicated container
 ```
 
-`make setup` builds the existing image if it is missing; the verified reference image is already installed. `make up` starts the container and API itself, so it is also the normal daily startup command. The full Linux Compose overlay is the Makefile default. For Docker Desktop, use `make COMPOSE='docker compose -f compose.yaml' ...`; that platform remains unverified.
-
-Do not run `make doctor` against a populated network: its original Mininet test belongs before topology startup. Do not run benchmark, live tests or a monitor simultaneously; each intentionally changes the same emulated resources. Live tests may wait for the real 60-second cooldown. They clean their temporary services and restore primary/nft operation.
-
-## Change the desired state
-
-Edit `intent/teras.yaml`, then run `make validate`, `make plan`, `make apply`. To compare policy backends, set `policy.backend` to `nft` or `ovs`; permit80/5201 and deny8080 remain baseline invariants. Additional permitted TCP ports are supported. `make routes`, `make policy`, `make telemetry` and `make audit` inspect the actual running lab.
-
-Path, policy and monitoring changes are live. Intent changes to topology, VNI, addresses or MTU require explicit `make rebuild`, which disconnects and reconstructs the project lab. Drift in supported existing resources is repaired without a rebuild. The implementation deliberately supports the specified four routers, three tenants and six endpoint identities. Extending that inventory requires changes to model, validation and compiler together.
-
-Management uses authenticated HTTP on **127.0.0.1:8040 inside the container**. No Docker port is published. The CLI handles a locally generated bearer token in ignored `runtime/api.token` (0600, parent 0700). Never copy it into screenshots, arguments, logs or Git. API routes and component instructions are in [the handover](docs/handover.md). To restart after editing Python source:
-
-```sh
-docker compose -f compose.yaml -f compose.linux.yaml exec -T lab python -m terashub api-stop
-make up
-```
-
-The API revalidates and discovers inside a writer lock, verifies resulting state plus all tenant IP-family checks, and records partial failures honestly. Rule generators use accepted live fingerprints for drift detection; rebuild after modifying generator source. Planning is read-only. A successful failover creates a validated persistent backup override; ordinary apply preserves it. Restore the failed link, then use `make restore-primary` for operator-controlled failback. Do not edit runtime files to bypass remediation limits.
-
-## Reproduce from a clean container
-
-The image and bind-mounted source survive recreation. This sequence removes only project resources, recreates only the dedicated lab container and runs the baseline again:
+To reproduce from scratch in an **existing, running** project checkout, use the following commands. This recreates the dedicated lab container and project topology.
 
 ```sh
 make down
@@ -56,24 +30,56 @@ make up
 make test
 ```
 
-`make test-software` runs actual pyang/yanglint validation and deterministic monitoring cases without live network experiments. `make test` also tests the real network, services, captures, drift, failover and security controls. `make benchmark` stores actual repeated measurements under `evidence/benchmarks/`. `make demo` performs the live C1–C6 acceptance demonstration through this same pipeline, including deliberate scoped faults and a real foreground monitor process that automatically recovers from a primary-link failure. All command subprocesses have bounded timeouts; cleanup never uses global Docker pruning or `mn -c`.
+`make down` removes project network resources. `make stop` stops the lab container. Docker Desktop remains unverified.
 
-## Design, evidence and team ownership
+## C1–C6 implementation
 
-- [Architecture, addressing and diagram](docs/architecture.md)
-- [Technical handover and per-member instructions](docs/handover.md)
-- [Requirement-to-evidence map](docs/evidence-map.md)
-- [Threat assessment and limitations](security/threats.md)
-- [Decision records](docs/adr/)
-- [Baseline report draft](docs/report.md)
-- [Completion results](docs/completion.md)
+| Part | What the lab shows |
+|---|---|
+| C1 · Intent | [Canonical YAML](intent/teras.yaml) and a [YANG 1.1 model](models/teras.yang). Schema and semantic checks reject invalid intent before any network write. |
+| C2 · Underlay and overlays | Dual-stack static routes, a backup path, three VNIs, and verified separation of tenants with overlapping addresses. |
+| C3 · Two implementations | Equivalent dual-stack Startup access policy using Linux bridge/nftables or OVS/OpenFlow 1.3. Both permit TCP 80/5201 and deny TCP 8080. |
+| C4 · Safe pipeline | Validate, discover and plan, apply through the authenticated API, verify the live network and audit the result. Repeat apply is idempotent and the plan detects hand changes. |
+| C5 · Monitoring and remedy | Independent pinned probes, RTT, interface counters, a read-only dashboard, and bounded failover after three failed primary polls when the backup is healthy. |
+| C6 · Security | Tenant isolation, a loopback-only authenticated API, and a tunnel guard that checks VTEP addresses and transit ingress. Live tests exercise unauthorized VXLAN and tenant-forged VTEP traffic. |
 
-Member1 owns C1/C4 and integration; Member2 C2; Member3 C3; Member4 C5/C6. These are future ownership assignments, not claims that those members authored this baseline.
+### Change and verify
 
-Allocated blocks: `10.40.0.0/16` and `fd00:3540::/32`. **Team action required:** name the member whose lowest-student-ID allocation this is. The operator supplied these blocks; personal identity was not supplied. **Team action required:** enter the agreed meeting schedule and disagreement-resolution method. Do not invent these details.
+Edit `intent/teras.yaml`, then run:
 
-The final submission also needs the actual lecturer curveball fix and regression evidence, a report PDF of at most 8 pages (raw-output appendices allowed), a presentation of at most 10 minutes with every member and a curveball pipeline demo, individual one-page reflections, and peer ratings. Those human/future deliverables are not supplied by a baseline implementation. The report draft contains clearly marked sections to complete after the curveball.
+```sh
+make validate
+make plan
+make apply
+make status
+make plan    # Expect zero changes after a verified apply
+```
+
+Path, policy and monitoring changes can be applied live. Topology, address, VNI and MTU changes require the explicit `make rebuild` target. Use `make routes`, `make policy`, `make telemetry` and `make audit` to inspect the result. The API listens on `127.0.0.1:8040` inside the lab. The CLI uses the locally generated bearer token under ignored `runtime/`. [Technical handover](docs/handover.md) · [Threat assessment](security/threats.md)
+
+### Compare the two policy backends
+
+Five paired trials measured RTT, received TCP throughput and end-to-end API update time. OVS measured higher same-VM throughput in both families. RTT ranges overlapped and update times were close. nftables is the lab default for its smaller ruleset, with OVS available for OpenFlow visibility. The [benchmark recommendation](evidence/benchmarks/recommendation.md) includes the measured values, variability and trade-offs. Use `make benchmark` in a disposable checkout if you need to repeat it, because it refreshes files under `evidence/benchmarks/`.
+
+### Monitor, recover and demonstrate
+
+- Run `make monitor` and `make dashboard` in separate terminals after `make up`. The monitor requests remediation. The dashboard displays live observations and journal state. Failover allows one automatic attempt per incident with a 60-second cooldown. After repairing the primary path, use `make restore-primary` for operator-controlled failback.
+- Run `make curveball-demo` for the guided lecturer exercise, `make curveball` for an automatic concise run, or `make curveball-verbose > curveball.json` for full JSON. Stop any standalone monitor before the curveball because it starts its own. The read-only dashboard can stay open. [Demo guide and second-terminal checks](docs/curveball-demo.md)
+- Run `make security-demo` on its own to see guard rules, drop counters, the protected tenant capture and legitimate connectivity. [Recorded security demo](evidence/final/security-demo.txt)
+- Run `make test-software` for software validation or `make test` for full acceptance. Both default to evidence under `runtime/acceptance/`. Set `TEST_EVIDENCE` to a different folder for a separate run. The legacy `make demo` also runs the foreground failover demonstration and refreshes its files under `evidence/baseline/`. Use a disposable checkout to preserve the historical files when repeating it.
+
+The lecturer scenario stops the controller after Edge1 changes path but before Edge2 updates. The pipeline records a persistent journal, detects the split, and uses fresh path evidence to complete, reverse or hold the operation. It verifies both edges, both floors and allowed TCP before commit. If unattended continuation is exhausted or verification fails, inspect the state and use authenticated `make recover` after diagnosis. [Curveball report](docs/curveball.md) · [Decision records](docs/adr/) · [Final acceptance run](evidence/final/acceptance-rerun.txt)
 
 ## Limitations
 
-This is a privileged single-VM educational lab, with stateless ACLs on one comparison path, unencrypted VXLAN, a local bearer token and a foreground monitor. It has no atomic kernel rollback, dynamic routing protocol, TLS, production identity service or per-host anti-spoofing. All tenants are isolated; only startup's st1 attachment has the comparison application policy. See the threat assessment for precise scope and verification limits.
+The single-VM lab shares a kernel and failure domain. VXLAN is unencrypted, ACLs are stateless and the comparison ACL applies to Startup's floor-1 attachment. The privileged container is trusted. Route writes are sequential, and recovery requires the API to be running. The journal covers process interruption. Power-loss durability and zero downtime are outside the verified scope.
+
+Earlier live runs intermittently failed IPv6 verification for Building and Startup during curveball recovery. Nine subsequent targeted live runs passed without reproducing it. The cause remains unconfirmed and verification is unchanged. The [failed acceptance run](evidence/final/acceptance-first.txt) and [successful rerun](evidence/final/acceptance-rerun.txt) are retained.
+
+## Team information and submission
+
+The team leader must confirm the named owner of the address blocks under the lowest-student-ID rule, the meeting schedule, the disagreement procedure, and each member's actual ownership and contributions. The technical draft is available for team review. The final report PDF, recorded presentation link, individual reflections and peer ratings remain team deliverables. [Submission checklist](docs/evidence-map.md#submission-items) · [Technical report draft](docs/report.md)
+
+## AI use
+
+OpenAI Codex assisted with design options, implementation, testing, lab experiments, evidence collection, drafting and the repository audit. The operator independently executed the live curveball demonstration and manually accepted the completed lab, dashboard and security demonstration. The evidence records actual executions. Each member must be able to explain the submitted work, confirm the decisions against the evidence and document their own contributions and reflection.

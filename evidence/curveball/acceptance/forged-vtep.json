@@ -1,0 +1,8 @@
+{
+  "before": "table inet th_tunnel {\n\tchain input {\n\t\ttype filter hook input priority -100; policy accept;\n\t\tiifname != { \"l1\", \"l3\", \"lo\" } counter packets 103 bytes 5812 drop\n\t\tudp dport 4789 iifname { \"l1\", \"l3\" } ip saddr 10.40.0.12 ip daddr 10.40.0.11 counter packets 591494 bytes 66384061 accept\n\t\tudp dport 4789 counter packets 3 bytes 132 drop\n\t}\n\n\tchain forward {\n\t\ttype filter hook forward priority -100; policy drop;\n\t\tiifname { \"l1\", \"l3\" } oifname { \"l1\", \"l3\" } counter packets 0 bytes 0 accept\n\t}\n}\n",
+  "after": "table inet th_tunnel {\n\tchain input {\n\t\ttype filter hook input priority -100; policy accept;\n\t\tiifname != { \"l1\", \"l3\", \"lo\" } counter packets 104 bytes 5890 drop\n\t\tudp dport 4789 iifname { \"l1\", \"l3\" } ip saddr 10.40.0.12 ip daddr 10.40.0.11 counter packets 591494 bytes 66384061 accept\n\t\tudp dport 4789 counter packets 3 bytes 132 drop\n\t}\n\n\tchain forward {\n\t\ttype filter hook forward priority -100; policy drop;\n\t\tiifname { \"l1\", \"l3\" } oifname { \"l1\", \"l3\" } counter packets 0 bytes 0 accept\n\t}\n}\n",
+  "wrong_tenant_capture_empty": true,
+  "source_spoofed_approved_peer": true,
+  "injected_from": "rs1",
+  "target_vni": 40100
+}

@@ -1,0 +1,44 @@
+{
+  "checks": {
+    "10.40.100.12:80": {
+      "rc": 0,
+      "body": "st2\n",
+      "error": ""
+    },
+    "10.40.100.12:8080": {
+      "rc": 28,
+      "body": "",
+      "error": "curl: (28) Failed to connect to 10.40.100.12 port 8080 after 1000 ms: Timeout was reached\n"
+    },
+    "10.40.100.12:9090": {
+      "rc": 28,
+      "body": "",
+      "error": "curl: (28) Failed to connect to 10.40.100.12 port 9090 after 1001 ms: Timeout was reached\n"
+    },
+    "10.40.100.12:5201": "passed",
+    "fd00:3540:100::12:80": {
+      "rc": 0,
+      "body": "st2\n",
+      "error": ""
+    },
+    "fd00:3540:100::12:8080": {
+      "rc": 28,
+      "body": "",
+      "error": "curl: (28) Failed to connect to fd00:3540:100::12 port 8080 after 1001 ms: Timeout was reached\n"
+    },
+    "fd00:3540:100::12:9090": {
+      "rc": 28,
+      "body": "",
+      "error": "curl: (28) Failed to connect to fd00:3540:100::12 port 9090 after 1001 ms: Timeout was reached\n"
+    },
+    "fd00:3540:100::12:5201": "passed",
+    "unlisted_udp_ipv4_ipv6": "blocked; empty destination capture"
+  },
+  "rules": {
+    "backend": "nft",
+    "nft": "table bridge th_policy {\n\tchain scope {\n\t\ttype filter hook forward priority filter; policy accept;\n\t\tiifname { \"pol-st1\", \"pol-edge1\" } jump acl\n\t}\n\n\tchain acl {\n\t\tether type arp counter packets 2 bytes 56 accept\n\t\tip protocol icmp icmp type { echo-reply, destination-unreachable, echo-request, time-exceeded, parameter-problem } counter packets 39 bytes 3276 accept\n\t\ticmpv6 type { destination-unreachable, packet-too-big, time-exceeded, parameter-problem, echo-request, echo-reply, nd-router-solicit, nd-router-advert, nd-neighbor-solicit, nd-neighbor-advert } counter packets 43 bytes 4328 accept\n\t\tether type ip iifname \"pol-st1\" tcp dport 80 counter packets 35 bytes 2172 accept\n\t\tether type ip iifname \"pol-edge1\" tcp sport 80 tcp flags rst,ack counter packets 31 bytes 2128 accept\n\t\tether type ip iifname \"pol-st1\" tcp dport 5201 counter packets 98289 bytes 3391526048 accept\n\t\tether type ip iifname \"pol-edge1\" tcp sport 5201 tcp flags rst,ack counter packets 46501 bytes 2418653 accept\n\t\tether type ip6 iifname \"pol-st1\" tcp dport 80 counter packets 36 bytes 2972 accept\n\t\tether type ip6 iifname \"pol-edge1\" tcp sport 80 tcp flags rst,ack counter packets 30 bytes 2676 accept\n\t\tether type ip6 iifname \"pol-st1\" tcp dport 5201 counter packets 98960 bytes 3512379527 accept\n\t\tether type ip6 iifname \"pol-edge1\" tcp sport 5201 tcp flags rst,ack counter packets 47316 bytes 3407236 accept\n\t\tcounter packets 18 bytes 1226 drop\n\t}\n}\n",
+    "openflow": "",
+    "ports": "8e712d41-1726-44c6-9975-26afee44e94e\n"
+  },
+  "fingerprint": "dfcaebf7c727bc29651116504e772bf926e027940e76ed0ad3a3bcfbac3fa7c4"
+}

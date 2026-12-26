@@ -1,0 +1,190 @@
+docker compose -f compose.yaml -f compose.linux.yaml up -d
+ Container terashub-submission-20261226-lab-1 Running 
+docker compose -f compose.yaml -f compose.linux.yaml exec -T lab python -m terashub up
+{
+  "success": true,
+  "changes": [],
+  "verification": {
+    "startup-ipv4": true,
+    "startup-ipv6": true,
+    "research-ipv4": true,
+    "research-ipv6": true,
+    "building-ipv4": true,
+    "building-ipv6": true
+  },
+  "effective_path": "primary"
+}
+docker compose -f compose.yaml -f compose.linux.yaml exec -T -e TERASHUB_TEST_EVIDENCE=runtime/final-acceptance lab pytest -q --junitxml=runtime/final-acceptance/all-tests.xml
+..........F............................................................. [ 79%]
+...................                                                      [100%]
+=================================== FAILURES ===================================
+_____________________ test_live_curveball_interrupted_api ______________________
+
+live_config = {'underlay': {'mtu': 1500, 'active_path': 'primary', 'routers': [{'name': 'edge1', 'ipv4': '10.40.0.11/32', 'ipv6': 'f...:200::/64', ...}], 'policy': {'backend': 'nft', 'permit_tcp': [80, 5201], 'deny_tcp': [8080], 'allow_icmp': True}, ...}
+
+    @pytest.mark.live
+    def test_live_curveball_interrupted_api(live_config):
+        script = Path(__file__).resolve().parents[1] / 'scripts/curveball.py'
+        spec = importlib.util.spec_from_file_location('curveball_demo', script)
+        demo = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(demo)
+        assert requests.post(BASE + '/remediate', json={'action': 'recover'}, timeout=3).status_code == 401
+>       result = demo.run()
+                 ^^^^^^^^^^
+
+tests/test_curveball_live.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+baseline = False, presenter = None
+
+    def run(baseline=False, presenter=None):
+        c = load()
+        EVIDENCE.mkdir(parents=True, exist_ok=True)
+        evidence = Path(tempfile.mkdtemp(prefix='baseline-' if baseline else 'run-', dir=EVIDENCE)) / 'experiment.json'
+        events = {'evidence_path': str(evidence.relative_to(ROOT)), 'yaml_preferred_path': c['underlay']['active_path'],
+                  'validated_intent_hash': ctl.digest(c), 'presenter_wait_s': {}}
+        processes = []
+        server = None
+        fault_requested = False
+        shutdown_requested = False
+    
+        def show(stage):
+            if presenter:
+                presenter(stage, events)
+    
+        def api_down():
+            import requests
+            try:
+                request('GET', '/health', timeout=.25)
+            except requests.ConnectionError:
+                return True
+            return False
+    
+        try:
+            start_api()
+            startup = request('POST', '/apply', {'intent': c})
+            if not startup['success']:
+                raise RuntimeError('Startup did not finish reconciliation. Inspect make status.')
+            restored = request('POST', '/remediate', {'action': 'restore-primary'})
+            if not restored['success']:
+                raise RuntimeError('Could not establish the primary baseline. Inspect make status.')
+            last = ctl.read(monitor.MON, {}).get('last_attempt')
+            if last is not None:
+                remaining = max(0, c['monitoring']['cooldown'] - (time.time() - last))
+                if remaining and presenter:
+                    print(f'Waiting {remaining:.1f}s for the existing remediation cooldown.', flush=True)
+                time.sleep(remaining)
+            for tenant in c['tenants']:
+                for endpoint in tenant['endpoints']:
+                    name = endpoint['name']
+                    processes.append(subprocess.Popen(
+                        ['ip', 'netns', 'exec', 'th-' + name, sys.executable,
+                         '-m', 'terashub.service', name], start_new_session=True))
+            time.sleep(.35)
+            assert all(p.poll() is None for p in processes)
+            events['normal'] = snapshot(c)
+            assert all(p['available'] for p in events['normal']['health'].values())
+            assert traffic_matches_policy(events['normal']['traffic'])
+            show('baseline')
+            shutdown_requested = True
+            subprocess.run([sys.executable, '-m', 'terashub', 'api-stop'], check=True, timeout=10,
+                           stdout=subprocess.DEVNULL)
+    
+            await_condition(api_down, 10, 'ordinary API shutdown')
+            MARKER.unlink(missing_ok=True)
+            with (RUN / 'curveball-writer.log').open('w') as log:
+                server = subprocess.Popen([sys.executable, __file__, '--writer'], stdout=log, stderr=log,
+                                          start_new_session=True)
+            await_condition(lambda: not api_down(), 10, 'instrumented API startup')
+            poll_log = RUN / 'curveball-monitor.log'
+            with poll_log.open('w') as log:
+                processes.append(subprocess.Popen([sys.executable, '-m', 'terashub', 'monitor'],
+                                                  stdout=log, stderr=log, start_new_session=True))
+            await_condition(lambda: '"action": "healthy"' in poll_log.read_text(), 10, 'healthy monitor sample')
+            fault_start = time.monotonic()
+            events['fault_started_at'] = time.time()
+            fault_requested = True
+            fault(False)
+            await_condition(MARKER.exists, 25, 'writer at first Edge2 backup route')
+            status = Path(f'/proc/{server.pid}/status')
+            await_condition(lambda: '\nState:\tT' in status.read_text(), 5, 'SIGSTOP')
+            events['interruption'] = ctl.read(MARKER)
+            events['writer_stopped'] = next(line for line in status.read_text().splitlines()
+                                           if line.startswith('State:'))
+            events['polls'] = [json.loads(line) for line in poll_log.read_text().splitlines()
+                               if line.startswith('{')]
+            events['threshold_sample'] = ctl.read(monitor.MON, {})
+            if not baseline:
+                events['journal_at_stop'] = ctl.pending()
+                show('intent')
+            events['writer_exit_code'] = stop(server)
+            events['writer_killed_at'] = time.time()
+            await_condition(lambda: processes[-1].poll() is not None, 10, 'monitor disconnect')
+            events['interrupted'] = snapshot(c)
+            audit = [json.loads(line) for line in (RUN / 'audit.jsonl').read_text().splitlines()]
+            events['audit_before_restart'] = [row for row in audit
+                                              if row['time'] >= events['fault_started_at']]
+            routes = events['interrupted']['routes']
+            assert all(routes['edge1'][f][0]['dev'] == 'l3' and routes['edge2'][f][0]['dev'] == 'l2'
+                       for f in ('ipv4', 'ipv6'))
+            assert events['interrupted']['monitor']['failures'] == 3
+            assert events['interrupted']['monitor']['action'] == 'switch_backup'
+            show('interruption')
+            events['restart_requested_at'] = time.time()
+            events['restart'] = start_api()
+            events['restart_ready_at'] = time.time()
+            if baseline:
+                events['first_tick_after_restart'] = request('POST', '/remediate', {'action': 'tick'})
+                try:
+                    events['ordinary_apply'] = request('POST', '/apply', {'intent': c})
+                except RuntimeError as exc:
+                    events['ordinary_apply_error'] = str(exc)
+                events['after_apply'] = snapshot(c)
+            else:
+                events['automatic_check'] = request('GET', '/state')['plan']['transition']
+                assert events['automatic_check']['inconsistent']
+                show('check')
+                # Exercise the safe hold with both pinned paths unavailable.
+                try:
+                    request('POST', '/fault', {'router': 'core2', 'link': 'l3', 'up': False})
+                    events['wait'] = request('POST', '/remediate', {'action': 'tick'})
+                    assert events['wait']['action'] == 'wait_no_healthy_path'
+                    assert route_lookups(c) == routes
+                    show('wait')
+                finally:
+                    request('POST', '/fault', {'router': 'core2', 'link': 'l3', 'up': True})
+                operation = ctl.pending()
+                health = net.path_health()
+                choice, selected = ctl.recovery_choice(operation, health)
+                events['recovery_preview'] = {
+                    'action': choice, 'health': health,
+                    'plan': ctl.plan(selected['intent'], selected['override']) if selected else None,
+                }
+                show('preview')
+                apply_start = time.monotonic()
+                events['recovery_started_at'] = time.time()
+                events['recovery'] = request('POST', '/apply', {'intent': c})
+                events['verified_at'] = time.time()
+                verified = time.monotonic()
+                events['fault_to_verified_s'] = verified - fault_start
+                events['apply_to_verified_s'] = verified - apply_start
+                events['presenter_wait_before_verification_s'] = sum(
+                    duration for stage, duration in events['presenter_wait_s'].items() if stage != 'baseline')
+                events['fault_to_verified_excluding_input_s'] = (
+                    events['fault_to_verified_s'] - events['presenter_wait_before_verification_s'])
+                if not events['recovery']['success']:
+                    detail = events['recovery'].get('error', events['recovery']['action'])
+>                   raise RuntimeError(f'Recovery did not verify: {detail}')
+E                   RuntimeError: Recovery did not verify: Verification failed: {'state': [], 'traffic': {'startup-ipv4': True, 'startup-ipv4-reverse': True, 'startup-ipv6': False, 'startup-ipv6-reverse': False, 'research-ipv4': True, 'research-ipv4-reverse': True, 'research-ipv6': True, 'research-ipv6-reverse': True, 'building-ipv4': True, 'building-ipv4-reverse': True, 'building-ipv6': True, 'building-ipv6-reverse': True}}
+
+scripts/curveball.py:246: RuntimeError
+=============================== warnings summary ===============================
+tests/test_curveball_live.py::test_live_curveball_interrupted_api
+  /opt/terashub-venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_curveball_live.py::test_live_curveball_interrupted_api - Ru...
+1 failed, 90 passed, 1 warning in 225.27s (0:03:45)
+make: *** [Makefile:24: test] Error 1

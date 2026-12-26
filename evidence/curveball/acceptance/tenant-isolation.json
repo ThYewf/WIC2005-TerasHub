@@ -1,0 +1,10 @@
+{
+  "identities": {
+    "st1": "st2",
+    "rs1": "rs2",
+    "iot1": "iot2"
+  },
+  "research_capture_empty": true,
+  "startup_capture_contains_http": true,
+  "forced_building_ipv4_ipv6_unreachable": true
+}

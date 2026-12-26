@@ -35,7 +35,7 @@ def start_api():
 
 def main():
     p=argparse.ArgumentParser(prog='teras-hub')
-    p.add_argument('command',choices=['api-start','api-stop','up','rebuild','down','validate','plan','apply','status','routes','policy','telemetry','audit','monitor','restore-primary'])
+    p.add_argument('command',choices=['api-start','api-stop','up','rebuild','down','validate','plan','apply','status','routes','policy','telemetry','audit','monitor','restore-primary','recover'])
     p.add_argument('--intent',type=__import__('pathlib').Path)
     a=p.parse_args();c=load(a.intent)
     if a.command=='api-stop':
@@ -51,7 +51,8 @@ def main():
         start_api();result=request('POST','/apply',{'intent':c,'rebuild':a.command=='rebuild'})
     elif a.command in ('plan','apply'):result=request('POST','/'+a.command,{'intent':c})
     elif a.command=='down':result=request('POST','/down')
-    elif a.command=='restore-primary':result=request('POST','/remediate',{'action':'restore-primary'})
+    elif a.command in ('restore-primary', 'recover'):
+        result=request('POST','/remediate',{'action':a.command})
     elif a.command=='monitor':
         try:
             while True:
@@ -61,5 +62,7 @@ def main():
         except KeyboardInterrupt:return
     else:result=request('GET','/state' if a.command=='status' else '/'+a.command)
     print(json.dumps(result,indent=2))
+    if isinstance(result, dict) and result.get('success') is False:
+        raise SystemExit(1)
 
 if __name__=='__main__':main()

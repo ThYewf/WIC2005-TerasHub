@@ -1,3 +1,5 @@
+import os
+from pathlib import Path
 import subprocess
 import time
 import pytest
@@ -5,15 +7,18 @@ from terashub.system import ROOT
 from terashub.intent import load
 from terashub.__main__ import start_api,request
 
+EVIDENCE = Path(os.environ.get('TERASHUB_TEST_EVIDENCE', ROOT / 'evidence/baseline'))
+
 @pytest.fixture(scope='session')
 def live_config():
+    EVIDENCE.mkdir(parents=True, exist_ok=True)
     start_api();c=load();request('POST','/apply',{'intent':c})
     return c
 
 @pytest.fixture(scope='session')
 def services(live_config):
     processes=[]
-    folder=ROOT/'evidence/baseline';folder.mkdir(parents=True,exist_ok=True)
+    folder=EVIDENCE;folder.mkdir(parents=True,exist_ok=True)
     try:
         for ns in ('st2','rs2','iot2'):
             log=(folder/(ns+'-services.log')).open('a')

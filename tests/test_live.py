@@ -1,6 +1,8 @@
 """Opt-in real lab acceptance tests. Intentional hand drift is test-only."""
 import copy
 import json
+import os
+from pathlib import Path
 import signal
 import subprocess
 import time
@@ -11,7 +13,7 @@ from terashub import network as net,policy,controller as ctl
 from terashub.__main__ import request,BASE
 
 pytestmark=pytest.mark.live
-E=ROOT/'evidence/baseline'
+E = Path(os.environ.get('TERASHUB_TEST_EVIDENCE', ROOT / 'evidence/baseline'))
 
 def apply(c):return request('POST','/apply',{'intent':c})
 def fault(router,link,up):return request('POST','/fault',{'router':router,'link':link,'up':up})

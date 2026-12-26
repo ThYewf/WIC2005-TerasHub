@@ -1,0 +1,5 @@
+{
+  "unauthenticated": 401,
+  "wrong_token": 401,
+  "authenticated": 200
+}

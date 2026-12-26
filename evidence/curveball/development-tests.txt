@@ -1,0 +1,244 @@
+FFFF.FFF............................................................F... [ 80%]
+.................                                                        [100%]
+=================================== FAILURES ===================================
+__________________________ test_successful_transition __________________________
+
+pipeline = ({'underlay': {'mtu': 1500, 'active_path': 'primary', 'routers': [{'name': 'edge1', 'ipv4': '10.40.0.11/32', 'ipv6': '... True}, ...}, {'primary': {'available': False}, 'backup': {'available': True}}, {'edge1': 'backup', 'edge2': 'backup'})
+
+    def test_successful_transition(pipeline):
+        c, _, actual = pipeline
+>       result = ctl.change(c, override={'path': 'backup'}, sample={'attempts': 1})
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_curveball.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+terashub/controller.py:275: in change
+    return _apply(c, rebuild, override, operation)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+c = {'underlay': {'mtu': 1500, 'active_path': 'primary', 'routers': [{'name': 'edge1', 'ipv4': '10.40.0.11/32', 'ipv6': 'f...:200::/64', ...}], 'policy': {'backend': 'nft', 'permit_tcp': [80, 5201], 'deny_tcp': [8080], 'allow_icmp': True}, ...}
+rebuild = False, override = {'path': 'backup'}
+operation = {'id': 'ff220ae3c2894aa5b0381b331417c9dc', 'created_at': 1798273970.8244464, 'phase': 'failed', 'reason': 'requested path change', ...}
+
+    def _apply(c,rebuild=False,override=None,operation=None):
+        completed = []
+        try:
+            p = plan(c, override)
+            e = effective(c, override)
+            if operation:
+                journal(operation, phase='applying', completed_changes=[], verification=None,
+                        selected_path=e['underlay']['active_path'], error=None)
+            if p['rebuild_required'] and not rebuild:raise ValueError('Explicit rebuild required: '+str(p['rebuild_required']))
+            if rebuild:
+                old=read(STATE,{}).get('intent',c)
+                net.cleanup(old);completed.append({'kind':'cleanup'})
+                net.build(e);policy.install(e['policy'],e['overlay']['mtu']);completed.append({'kind':'build'})
+            elif any(x['kind']=='build' for x in p['changes']):
+                net.build(e);policy.install(e['policy'],e['overlay']['mtu']);completed.append({'kind':'build'})
+            else:
+                actual=normalize(net.discover(e)); wanted=available(expected(e),actual)
+                for x in p['changes']:
+                    kind=x['kind'];n=x.get('namespace');w=wanted.get(n,{})
+                    if kind=='attributes':
+                        d=x['device']; props=w['links'][d]
+                        ip(n,'link','set',d,'mtu',props['mtu'])
+                        ip(n,'link','set',d,'master',props['master']) if props['master'] else ip(n,'link','set',d,'nomaster')
+                        if props.get('up'):ip(n,'link','set',d,'up')
+                    elif kind=='addresses':
+                        actual=normalize(net.discover(e))[n]['addresses']
+                        for d,values in actual.items():
+                            for value in set(values)-set(w['addresses'].get(d,[])):ip(n,'addr','del',value,'dev',d)
+                        for d,values in w['addresses'].items():
+                            for value in set(values)-set(actual.get(d,[])):net.address(n,d,value)
+                    elif kind=='routes':
+>                       actual=normalize(net.discover(e))[n]['routes']
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                       KeyError: 'edge1'
+
+terashub/controller.py:309: KeyError
+__________ test_recovery_decisions[False-True-complete_target-backup] __________
+
+pipeline = ({'underlay': {'mtu': 1500, 'active_path': 'primary', 'routers': [{'name': 'edge1', 'ipv4': '10.40.0.11/32', 'ipv6': '... True}, ...}, {'primary': {'available': False}, 'backup': {'available': True}}, {'edge1': 'backup', 'edge2': 'backup'})
+primary = False, backup = True, action = 'complete_target', selected = 'backup'
+
+    @pytest.mark.parametrize('primary,backup,action,selected', [
+        (False, True, 'complete_target', 'backup'),
+        (True, True, 'complete_target', 'backup'),
+        (True, False, 'restore_previous', 'primary'),
+        (False, False, 'wait_no_healthy_path', None),
+    ])
+    def test_recovery_decisions(pipeline, primary, backup, action, selected):
+        c, health, actual = pipeline
+        operation = begin(c)
+        ctl.journal(operation, phase='applying')
+        actual['edge1'] = 'backup'
+        health['primary']['available'], health['backup']['available'] = primary, backup
+        assert ctl.transition_status(c)['inconsistent']
+        result = ctl._recover(operation)
+        assert result['action'] == action
+        assert ctl.read(ctl.MONITOR)['attempts'] == 1
+        if selected:
+>           assert result['success'] and set(actual.values()) == {selected}
+E           assert (False)
+
+tests/test_curveball.py:81: AssertionError
+__________ test_recovery_decisions[True-True-complete_target-backup] ___________
+
+pipeline = ({'underlay': {'mtu': 1500, 'active_path': 'primary', 'routers': [{'name': 'edge1', 'ipv4': '10.40.0.11/32', 'ipv6': '...: True}, ...}, {'primary': {'available': True}, 'backup': {'available': True}}, {'edge1': 'backup', 'edge2': 'backup'})
+primary = True, backup = True, action = 'complete_target', selected = 'backup'
+
+    @pytest.mark.parametrize('primary,backup,action,selected', [
+        (False, True, 'complete_target', 'backup'),
+        (True, True, 'complete_target', 'backup'),
+        (True, False, 'restore_previous', 'primary'),
+        (False, False, 'wait_no_healthy_path', None),
+    ])
+    def test_recovery_decisions(pipeline, primary, backup, action, selected):
+        c, health, actual = pipeline
+        operation = begin(c)
+        ctl.journal(operation, phase='applying')
+        actual['edge1'] = 'backup'
+        health['primary']['available'], health['backup']['available'] = primary, backup
+        assert ctl.transition_status(c)['inconsistent']
+        result = ctl._recover(operation)
+        assert result['action'] == action
+        assert ctl.read(ctl.MONITOR)['attempts'] == 1
+        if selected:
+>           assert result['success'] and set(actual.values()) == {selected}
+E           assert (False)
+
+tests/test_curveball.py:81: AssertionError
+_________ test_recovery_decisions[True-False-restore_previous-primary] _________
+
+pipeline = ({'underlay': {'mtu': 1500, 'active_path': 'primary', 'routers': [{'name': 'edge1', 'ipv4': '10.40.0.11/32', 'ipv6': '...rue}, ...}, {'primary': {'available': True}, 'backup': {'available': False}}, {'edge1': 'primary', 'edge2': 'primary'})
+primary = True, backup = False, action = 'restore_previous'
+selected = 'primary'
+
+    @pytest.mark.parametrize('primary,backup,action,selected', [
+        (False, True, 'complete_target', 'backup'),
+        (True, True, 'complete_target', 'backup'),
+        (True, False, 'restore_previous', 'primary'),
+        (False, False, 'wait_no_healthy_path', None),
+    ])
+    def test_recovery_decisions(pipeline, primary, backup, action, selected):
+        c, health, actual = pipeline
+        operation = begin(c)
+        ctl.journal(operation, phase='applying')
+        actual['edge1'] = 'backup'
+        health['primary']['available'], health['backup']['available'] = primary, backup
+        assert ctl.transition_status(c)['inconsistent']
+        result = ctl._recover(operation)
+        assert result['action'] == action
+        assert ctl.read(ctl.MONITOR)['attempts'] == 1
+        if selected:
+>           assert result['success'] and set(actual.values()) == {selected}
+E           assert (False)
+
+tests/test_curveball.py:81: AssertionError
+______________________ test_verification_failure_is_held _______________________
+
+pipeline = ({'underlay': {'mtu': 1500, 'active_path': 'primary', 'routers': [{'name': 'edge1', 'ipv4': '10.40.0.11/32', 'ipv6': '... True}, ...}, {'primary': {'available': False}, 'backup': {'available': True}}, {'edge1': 'backup', 'edge2': 'backup'})
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x792c71e53e30>
+
+    def test_verification_failure_is_held(pipeline, monkeypatch):
+        c, _, _ = pipeline
+        operation = begin(c)
+        monkeypatch.setattr(ctl.net, 'service_connectivity', lambda _: {'tcp': False})
+        result = ctl._recover(operation)
+>       assert not result['success'] and 'Verification failed' in result['error']
+E       assert (not False and 'Verification failed' in "'edge1'")
+
+tests/test_curveball.py:94: AssertionError
+______________________ test_crash_between_accepted_files _______________________
+
+pipeline = ({'underlay': {'mtu': 1500, 'active_path': 'primary', 'routers': [{'name': 'edge1', 'ipv4': '10.40.0.11/32', 'ipv6': '...rue}, ...}, {'primary': {'available': False}, 'backup': {'available': True}}, {'edge1': 'primary', 'edge2': 'primary'})
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x792c71e57410>
+
+    def test_crash_between_accepted_files(pipeline, monkeypatch):
+        c, _, actual = pipeline
+        target = copy.deepcopy(c)
+        target['underlay']['active_path'] = 'backup'
+        operation = begin(c, target)
+        pid = os.fork()
+        if pid == 0:
+            def interrupted_save(path, value):
+                if path == ctl.OVERRIDE:
+                    os.kill(os.getpid(), signal.SIGKILL)
+                save(path, value)
+            monkeypatch.setattr(ctl, 'save', interrupted_save)
+            try:
+                ctl._apply(target, override={'path': 'backup'}, operation=operation)
+            finally:
+                os._exit(99)
+        _, status = os.waitpid(pid, 0)
+>       assert os.waitstatus_to_exitcode(status) == -signal.SIGKILL
+E       assert 99 == -<Signals.SIGKILL: 9>
+E        +  where 99 = <built-in function waitstatus_to_exitcode>(25344)
+E        +    where <built-in function waitstatus_to_exitcode> = os.waitstatus_to_exitcode
+E        +  and   <Signals.SIGKILL: 9> = signal.SIGKILL
+
+tests/test_curveball.py:118: AssertionError
+______________ test_interrupted_recovery_spends_automatic_budget _______________
+
+pipeline = ({'underlay': {'mtu': 1500, 'active_path': 'primary', 'routers': [{'name': 'edge1', 'ipv4': '10.40.0.11/32', 'ipv6': '... True}, ...}, {'primary': {'available': False}, 'backup': {'available': True}}, {'edge1': 'backup', 'edge2': 'backup'})
+
+    def test_interrupted_recovery_spends_automatic_budget(pipeline):
+        c, _, _ = pipeline
+        operation = begin(c)
+        ctl.journal(operation, phase='applying', recovery={'automatic_attempted_at': 1})
+        assert ctl._recover(ctl.pending())['action'] == 'attempt_limit'
+>       assert ctl._recover(ctl.pending(), explicit=True)['success']
+E       assert False
+
+tests/test_curveball.py:133: AssertionError
+_______________________ test_live_auth_and_local_binding _______________________
+
+live_config = {'underlay': {'mtu': 1500, 'active_path': 'primary', 'routers': [{'name': 'edge1', 'ipv4': '10.40.0.11/32', 'ipv6': 'f...:200::/64', ...}], 'policy': {'backend': 'nft', 'permit_tcp': [80, 5201], 'deny_tcp': [8080], 'allow_icmp': True}, ...}
+
+    def test_live_auth_and_local_binding(live_config):
+        assert requests.get(BASE+'/health',timeout=3).status_code==401
+        assert requests.get(BASE+'/state',headers={'Authorization':'Bearer invalid'},timeout=3).status_code==401
+        assert request('GET','/health')['status']=='ok'
+>       sockets=cmd('ss','-lntp').stdout;(E/'listening-sockets.txt').write_text(sockets)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_live.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/pathlib.py:1049: in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('evidence/curveball/acceptance/listening-sockets.txt')
+mode = 'w', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'evidence/curveball/acceptance/listening-sockets.txt'
+
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError
+=============================== warnings summary ===============================
+tests/test_curveball_live.py::test_live_curveball_interrupted_api
+  /opt/terashub-venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_curveball.py::test_successful_transition - KeyError: 'edge1'
+FAILED tests/test_curveball.py::test_recovery_decisions[False-True-complete_target-backup]
+FAILED tests/test_curveball.py::test_recovery_decisions[True-True-complete_target-backup]
+FAILED tests/test_curveball.py::test_recovery_decisions[True-False-restore_previous-primary]
+FAILED tests/test_curveball.py::test_verification_failure_is_held - assert (n...
+FAILED tests/test_curveball.py::test_crash_between_accepted_files - assert 99...
+FAILED tests/test_curveball.py::test_interrupted_recovery_spends_automatic_budget
+FAILED tests/test_live.py::test_live_auth_and_local_binding - FileNotFoundErr...
+8 failed, 81 passed, 1 warning in 213.39s (0:03:33)

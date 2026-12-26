@@ -1,0 +1,144 @@
+TERAS HUB  HEALTHY   |   observed 17:29:53 UTC
+API online   |   Monitor running   |   last poll 17:29:53 UTC
+Preferred primary   |   effective primary   |   last accepted primary
+Path probes   primary: UP 0.034 ms   |   backup: UP 0.038 ms
+  edge1 ipv4   primary 10.40.0.12 via 10.40.20.2 dev l1
+  edge1 ipv6   primary fd00:3540::12 via fd00:3540:20:1::2 dev l1
+  edge2 ipv4   primary 10.40.0.11 via 10.40.20.5 dev l2
+  edge2 ipv6   primary fd00:3540::11 via fd00:3540:20:2::1 dev l2
+  edge1/l1   RX 808,140 pkt / 102,020,073 B   |   TX 1,699,225 pkt / 57,524,494,449 B
+  edge1/l3   RX 2,049 pkt / 274,918 B   |   TX 2,311 pkt / 307,553 B
+Failed polls 0/3   |   attempts 0/1   |   cooldown 0s   |   automatic on
+Pending no   |   route inconsistency no   |   journal committed   |   pending target —
+Recent events
+  16:26:26 UTC  fault  core2/l3 up
+  16:26:38 UTC  apply  verified backup
+  16:27:00 UTC  apply  verified backup
+  16:27:00 UTC  fault  core1/l1 up
+  16:27:03 UTC  apply  verified primary
+
+TERAS HUB  DEGRADED   |   observed 17:29:57 UTC
+API online   |   Monitor inactive   |   last poll 17:29:55 UTC
+Preferred primary   |   effective primary   |   last accepted primary
+Path probes   primary: DOWN   |   backup: UP 0.058 ms
+  edge1 ipv4   primary 10.40.0.12 via 10.40.20.2 dev l1
+  edge1 ipv6   primary fd00:3540::12 via fd00:3540:20:1::2 dev l1
+  edge2 ipv4   primary 10.40.0.11 via 10.40.20.5 dev l2
+  edge2 ipv6   primary fd00:3540::11 via fd00:3540:20:2::1 dev l2
+  edge1/l1   RX 808,143 pkt / 102,020,367 B   |   TX 1,699,228 pkt / 57,524,494,743 B
+  edge1/l3   RX 2,053 pkt / 275,310 B   |   TX 2,315 pkt / 307,945 B
+Failed polls 0/3   |   attempts 0/1   |   cooldown 0s   |   automatic on
+Pending no   |   route inconsistency no   |   journal committed   |   pending target —
+! Foreground monitor inactive. Dashboard never requests remediation.
+Recent events
+  16:26:38 UTC  apply  verified backup
+  16:27:00 UTC  apply  verified backup
+  16:27:00 UTC  fault  core1/l1 up
+  16:27:03 UTC  apply  verified primary
+  17:29:56 UTC  fault  core1/l1 down
+
+TERAS HUB  INTERRUPTED   |   observed 17:30:22 UTC
+API unavailable   |   Monitor inactive   |   last poll 17:30:13 UTC
+Preferred primary   |   effective primary   |   last accepted primary
+Path probes   primary: DOWN   |   backup: UP 0.062 ms
+  edge1 ipv4   backup  10.40.0.12 via 10.40.20.10 dev l3
+  edge1 ipv6   backup  fd00:3540::12 via fd00:3540:20:3::2 dev l3
+  edge2 ipv4   primary 10.40.0.11 via 10.40.20.5 dev l2
+  edge2 ipv6   primary fd00:3540::11 via fd00:3540:20:2::1 dev l2
+  edge1/l1   RX 808,247 pkt / 102,035,353 B   |   TX 1,699,326 pkt / 57,524,508,832 B
+  edge1/l3   RX 2,062 pkt / 276,080 B   |   TX 2,342 pkt / 311,271 B
+Failed polls 3/3   |   attempts 1/1   |   cooldown 51s   |   automatic on
+Pending yes   |   route inconsistency yes   |   journal applying   |   pending target backup
+! API unavailable. Local kernel and runtime observations are shown.
+! No recent authoritative monitor poll. Path probes above are dashboard observations.
+! Foreground monitor inactive. Dashboard never requests remediation.
+Recent events
+  17:29:59 UTC  apply  verified primary
+  17:29:59 UTC  fault  core1/l1 up
+  17:30:07 UTC  fault  core1/l1 down
+  17:30:10 UTC  monitor  transient
+  17:30:12 UTC  monitor  transient
+
+TERAS HUB  INTERRUPTED   |   observed 17:30:24 UTC
+API online   |   Monitor inactive   |   last poll 17:30:13 UTC
+Preferred primary   |   effective primary   |   last accepted primary
+Path probes   primary: DOWN   |   backup: UP 0.042 ms
+  edge1 ipv4   backup  10.40.0.12 via 10.40.20.10 dev l3
+  edge1 ipv6   backup  fd00:3540::12 via fd00:3540:20:3::2 dev l3
+  edge2 ipv4   primary 10.40.0.11 via 10.40.20.5 dev l2
+  edge2 ipv6   primary fd00:3540::11 via fd00:3540:20:2::1 dev l2
+  edge1/l1   RX 808,247 pkt / 102,035,353 B   |   TX 1,699,326 pkt / 57,524,508,832 B
+  edge1/l3   RX 2,063 pkt / 276,178 B   |   TX 2,343 pkt / 311,369 B
+Failed polls 3/3   |   attempts 1/1   |   cooldown 49s   |   automatic on
+Pending yes   |   route inconsistency yes   |   journal applying   |   pending target backup
+! No recent authoritative monitor poll. Path probes above are dashboard observations.
+! Foreground monitor inactive. Dashboard never requests remediation.
+Recent events
+  17:29:59 UTC  apply  verified primary
+  17:29:59 UTC  fault  core1/l1 up
+  17:30:07 UTC  fault  core1/l1 down
+  17:30:10 UTC  monitor  transient
+  17:30:12 UTC  monitor  transient
+
+TERAS HUB  INTERRUPTED   |   observed 17:30:29 UTC
+API online   |   Monitor inactive   |   last poll 17:30:13 UTC
+Preferred primary   |   effective primary   |   last accepted primary
+Path probes   primary: DOWN   |   backup: DOWN
+  edge1 ipv4   backup  10.40.0.12 via 10.40.20.10 dev l3
+  edge1 ipv6   backup  fd00:3540::12 via fd00:3540:20:3::2 dev l3
+  edge2 ipv4   primary 10.40.0.11 via 10.40.20.5 dev l2
+  edge2 ipv6   primary fd00:3540::11 via fd00:3540:20:2::1 dev l2
+  edge1/l1   RX 808,247 pkt / 102,035,353 B   |   TX 1,699,326 pkt / 57,524,508,832 B
+  edge1/l3   RX 2,063 pkt / 276,178 B   |   TX 2,343 pkt / 311,369 B
+Failed polls 3/3   |   attempts 1/1   |   cooldown 44s   |   automatic on
+Pending yes   |   route inconsistency yes   |   journal applying   |   pending target backup
+! No recent authoritative monitor poll. Path probes above are dashboard observations.
+! Foreground monitor inactive. Dashboard never requests remediation.
+Recent events
+  17:30:07 UTC  fault  core1/l1 down
+  17:30:10 UTC  monitor  transient
+  17:30:12 UTC  monitor  transient
+  17:30:25 UTC  fault  core2/l3 down
+  17:30:27 UTC  monitor  wait_no_healthy_path
+
+TERAS HUB  RECOVERED   |   observed 17:30:40 UTC
+API online   |   Monitor inactive   |   last poll 17:30:13 UTC
+Preferred primary   |   effective backup   |   last accepted backup
+Path probes   primary: DOWN   |   backup: UP 0.088 ms
+  edge1 ipv4   backup  10.40.0.12 via 10.40.20.10 dev l3
+  edge1 ipv6   backup  fd00:3540::12 via fd00:3540:20:3::2 dev l3
+  edge2 ipv4   backup  10.40.0.11 via 10.40.20.13 dev l4
+  edge2 ipv6   backup  fd00:3540::11 via fd00:3540:20:4::1 dev l4
+  edge1/l1   RX 808,247 pkt / 102,035,353 B   |   TX 1,699,326 pkt / 57,524,508,832 B
+  edge1/l3   RX 2,191 pkt / 294,228 B   |   TX 2,471 pkt / 329,176 B
+Failed polls 3/3   |   attempts 1/1   |   cooldown 33s   |   automatic on
+Pending no   |   route inconsistency no   |   journal committed   |   pending target —
+! No recent authoritative monitor poll. Path probes above are dashboard observations.
+! Foreground monitor inactive. Dashboard never requests remediation.
+Recent events
+  17:30:12 UTC  monitor  transient
+  17:30:25 UTC  fault  core2/l3 down
+  17:30:27 UTC  monitor  wait_no_healthy_path
+  17:30:29 UTC  fault  core2/l3 up
+  17:30:34 UTC  apply  verified backup
+
+TERAS HUB  HEALTHY   |   observed 17:30:47 UTC
+API online   |   Monitor inactive   |   last poll unavailable
+Preferred primary   |   effective primary   |   last accepted primary
+Path probes   primary: UP 0.048 ms   |   backup: UP 0.025 ms
+  edge1 ipv4   primary 10.40.0.12 via 10.40.20.2 dev l1
+  edge1 ipv6   primary fd00:3540::12 via fd00:3540:20:1::2 dev l1
+  edge2 ipv4   primary 10.40.0.11 via 10.40.20.5 dev l2
+  edge2 ipv6   primary fd00:3540::11 via fd00:3540:20:2::1 dev l2
+  edge1/l1   RX 808,367 pkt / 102,052,179 B   |   TX 1,699,442 pkt / 57,524,525,001 B
+  edge1/l3   RX 2,200 pkt / 295,470 B   |   TX 2,480 pkt / 330,418 B
+Failed polls 0/3   |   attempts 0/1   |   cooldown 26s   |   automatic on
+Pending no   |   route inconsistency no   |   journal committed   |   pending target —
+! No recent authoritative monitor poll. Path probes above are dashboard observations.
+! Foreground monitor inactive. Dashboard never requests remediation.
+Recent events
+  17:30:29 UTC  fault  core2/l3 up
+  17:30:34 UTC  apply  verified backup
+  17:30:42 UTC  apply  verified backup
+  17:30:42 UTC  fault  core1/l1 up
+  17:30:45 UTC  apply  verified primary
