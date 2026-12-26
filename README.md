@@ -74,10 +74,6 @@ Allocated blocks: `10.40.0.0/16` and `fd00:3540::/32`. **Team action required:**
 
 The final submission also needs the actual lecturer curveball fix and regression evidence, a report PDF of at most 8 pages (raw-output appendices allowed), a presentation of at most 10 minutes with every member and a curveball pipeline demo, individual one-page reflections, and peer ratings. Those human/future deliverables are not supplied by a baseline implementation. The report draft contains clearly marked sections to complete after the curveball.
 
-## AI use
-
-OpenAI Codex assisted with baseline implementation, validation rules, tests, troubleshooting, live experiments and handover documentation. Actual test and benchmark outputs were collected from this VM; no measurements or human contributions were invented. The team must review the implementation, make its own evidence-based decisions, understand all submitted code and accurately declare subsequent AI use. Each member must author their own reflection and explain their component. Local commits record AI-assisted baseline work under the repository's configured operator identity, not impersonated teammate identities.
-
 ## Limitations
 
 This is a privileged single-VM educational lab, with stateless ACLs on one comparison path, unencrypted VXLAN, a local bearer token and a foreground monitor. It has no atomic kernel rollback, dynamic routing protocol, TLS, production identity service or per-host anti-spoofing. All tenants are isolated; only startup's st1 attachment has the comparison application policy. See the threat assessment for precise scope and verification limits.
