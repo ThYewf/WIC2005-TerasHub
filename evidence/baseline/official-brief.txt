@@ -1,0 +1,20 @@
+Official requirements reviewed 14 December 2026
+Source: https://firdaussahran.github.io/wic2005/mini-project/
+Course: https://firdaussahran.github.io/wic2005/
+
+C1: repository intent validated with a student-written YANG model before application.
+C2: emulated building underlay with backup and separate tenant overlays, including overlapping startup/research addresses and a demonstrated isolation test.
+C3: implement one task with traditional rules and OpenFlow or P4; measure both and recommend using evidence.
+C4: validate, plan, API apply, verify; idempotence, hand drift detection, reproducible rebuild.
+C5: display at least two useful live measurements and one bounded automatic remedy.
+C6: assess threats and demonstrate implemented protections.
+
+At least six contemporaneous ADRs (one per component), comparing two real options, evidence and costs.
+Design review 11 December 2026; curveball 18 December 2026; submission 1 January 2027.
+Group submission: repository, report PDF <=8 pages (raw evidence appendices), presentation <=10 minutes with all four members and curveball pipeline/check demo.
+Individual submissions: one-page reflection and peer rating. Do not fabricate contributions.
+Mark distribution: design/decisions 4, pipeline 3, curveball 4, presentation 2, individual reflection/contribution 2.
+Curveball: evidence of cause, two fix options, pipeline change, regression verification, recreated failure caught by a new automated check, reflection.
+Address block must belong to the lowest-ID member; owner must be named in README.
+README must include team meeting/disagreement arrangements and accurate AI-use declaration.
+AI assistance permitted at Level 3; all members must understand submitted work and results must come from actual execution.

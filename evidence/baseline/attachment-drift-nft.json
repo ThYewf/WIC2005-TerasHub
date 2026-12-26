@@ -1,0 +1,33 @@
+{
+  "plan": {
+    "changes": [
+      {
+        "kind": "policy",
+        "backend": "nft"
+      }
+    ],
+    "rebuild_required": [],
+    "effective_path": "primary",
+    "intent_hash": "18eca4d7af994ba674660587b3d62b49ed444db7ad4a1a53f93af9ef61fa3411",
+    "override": {},
+    "offline_interfaces": []
+  },
+  "repair": {
+    "success": true,
+    "changes": [
+      {
+        "kind": "policy",
+        "backend": "nft"
+      }
+    ],
+    "verification": {
+      "startup-ipv4": true,
+      "startup-ipv6": true,
+      "research-ipv4": true,
+      "research-ipv6": true,
+      "building-ipv4": true,
+      "building-ipv6": true
+    },
+    "effective_path": "primary"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "plan": {
+    "changes": [],
+    "rebuild_required": [],
+    "effective_path": "primary",
+    "intent_hash": "18eca4d7af994ba674660587b3d62b49ed444db7ad4a1a53f93af9ef61fa3411",
+    "override": {},
+    "offline_interfaces": []
+  },
+  "invalid_status": 422,
+  "invalid_error": {
+    "detail": "['yanglint', '-t', 'config', '/workspace/models/teras.yang', '/tmp/teras-validate-ekf56yjb/instance.json']: libyang err : Unsatisfied range - value \"0\" is out of the allowed range. (Data location \"/teras:teras/tenants[name='startup']/vni\", line number 1.)\nYANGLINT[E]: Failed to parse input data file \"/tmp/teras-validate-ekf56yjb/instance.json\". "
+  },
+  "state_unchanged": true,
+  "idempotent": {
+    "success": true,
+    "changes": [],
+    "verification": {
+      "startup-ipv4": true,
+      "startup-ipv6": true,
+      "research-ipv4": true,
+      "research-ipv6": true,
+      "building-ipv4": true,
+      "building-ipv6": true
+    },
+    "effective_path": "primary"
+  }
+}

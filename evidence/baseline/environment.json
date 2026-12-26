@@ -1,0 +1,12 @@
+{
+  "kernel": "7.0.0-44-generic",
+  "architecture": "x86_64",
+  "container_os": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.5 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n",
+  "python": "3.12.3",
+  "ovs": "ovs-vswitchd (Open vSwitch) 3.3.9\n",
+  "mininet": "",
+  "iproute2": "ip utility, iproute2-6.1.0, libbpf 1.3.0\n",
+  "nft": "nftables v1.0.9 (Old Doc Yak #3)\n",
+  "yanglint": "yanglint 2.1.30\n",
+  "pyang": "pyang 2.7.1\n"
+}

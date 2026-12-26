@@ -1,0 +1,78 @@
+{"repetition": 0, "backend": "nft", "order": ["nft", "ovs"], "measurements": {"4": {"rtt_avg_ms": 0.165, "received_bps": 29724638990.12961, "http80": true, "http8080_blocked": true}, "6": {"rtt_avg_ms": 0.178, "received_bps": 29054406711.167343, "http80": true, "http8080_blocked": true}}, "add_policy_api_ms": 1146.9022530000075, "remove_policy_api_ms": 1103.8143499999933}
+{"repetition": 0, "backend": "ovs", "order": ["nft", "ovs"], "measurements": {"4": {"rtt_avg_ms": 0.175, "received_bps": 30629071050.130142, "http80": true, "http8080_blocked": true}, "6": {"rtt_avg_ms": 0.185, "received_bps": 29984021358.00873, "http80": true, "http8080_blocked": true}}, "add_policy_api_ms": 1110.9989350002252, "remove_policy_api_ms": 1084.9032999999508}
+{"repetition": 1, "backend": "ovs", "order": ["ovs", "nft"], "measurements": {"4": {"rtt_avg_ms": 0.149, "received_bps": 30494572169.58493, "http80": true, "http8080_blocked": true}, "6": {"rtt_avg_ms": 0.189, "received_bps": 30156171330.522167, "http80": true, "http8080_blocked": true}}, "add_policy_api_ms": 1139.3673319998925, "remove_policy_api_ms": 1105.4682460003278}
+{"repetition": 1, "backend": "nft", "order": ["ovs", "nft"], "measurements": {"4": {"rtt_avg_ms": 0.135, "received_bps": 26151685905.19172, "http80": true, "http8080_blocked": true}, "6": {"rtt_avg_ms": 0.151, "received_bps": 28890377717.440166, "http80": true, "http8080_blocked": true}}, "add_policy_api_ms": 1116.3124360000438, "remove_policy_api_ms": 1131.3397330000043}
+{"repetition": 2, "backend": "nft", "order": ["nft", "ovs"], "measurements": {"4": {"rtt_avg_ms": 0.157, "received_bps": 28565991140.96656, "http80": true, "http8080_blocked": true}, "6": {"rtt_avg_ms": 0.2, "received_bps": 28107671173.487362, "http80": true, "http8080_blocked": true}}, "add_policy_api_ms": 1083.941448999667, "remove_policy_api_ms": 1129.8651339998287}
+{"repetition": 2, "backend": "ovs", "order": ["nft", "ovs"], "measurements": {"4": {"rtt_avg_ms": 0.156, "received_bps": 30492229771.108322, "http80": true, "http8080_blocked": true}, "6": {"rtt_avg_ms": 0.173, "received_bps": 29967394008.88978, "http80": true, "http8080_blocked": true}}, "add_policy_api_ms": 1114.9152500001946, "remove_policy_api_ms": 1168.5318150002786}
+{"repetition": 3, "backend": "ovs", "order": ["ovs", "nft"], "measurements": {"4": {"rtt_avg_ms": 0.146, "received_bps": 30486430310.842144, "http80": true, "http8080_blocked": true}, "6": {"rtt_avg_ms": 0.153, "received_bps": 30539720990.467056, "http80": true, "http8080_blocked": true}}, "add_policy_api_ms": 1111.9458660000419, "remove_policy_api_ms": 1085.6080950002251}
+{"repetition": 3, "backend": "nft", "order": ["ovs", "nft"], "measurements": {"4": {"rtt_avg_ms": 0.141, "received_bps": 28585878577.68772, "http80": true, "http8080_blocked": true}, "6": {"rtt_avg_ms": 0.195, "received_bps": 28450577224.77901, "http80": true, "http8080_blocked": true}}, "add_policy_api_ms": 1073.6834369999997, "remove_policy_api_ms": 1120.839444000012}
+{"repetition": 4, "backend": "nft", "order": ["nft", "ovs"], "measurements": {"4": {"rtt_avg_ms": 0.155, "received_bps": 29130545767.78637, "http80": true, "http8080_blocked": true}, "6": {"rtt_avg_ms": 0.179, "received_bps": 28237322925.156162, "http80": true, "http8080_blocked": true}}, "add_policy_api_ms": 1227.0849680003266, "remove_policy_api_ms": 1100.4075880000528}
+{"repetition": 4, "backend": "ovs", "order": ["nft", "ovs"], "measurements": {"4": {"rtt_avg_ms": 0.137, "received_bps": 30694387271.4144, "http80": true, "http8080_blocked": true}, "6": {"rtt_avg_ms": 0.214, "received_bps": 29304166764.979355, "http80": true, "http8080_blocked": true}}, "add_policy_api_ms": 1171.5528340000674, "remove_policy_api_ms": 1102.4367069999244}
+{
+  "nft": {
+    "repetitions": 5,
+    "policy_add_api_ms": 1129.584908600009,
+    "policy_remove_api_ms": 1117.2532497999782,
+    "ipv4": {
+      "rtt_avg_ms": {
+        "mean": 0.1506,
+        "stdev": 0.012280065146407003,
+        "min": 0.135,
+        "max": 0.165
+      },
+      "received_bps": {
+        "mean": 28431748076.352394,
+        "stdev": 1360178852.6401544,
+        "min": 26151685905.19172,
+        "max": 29724638990.12961
+      }
+    },
+    "ipv6": {
+      "rtt_avg_ms": {
+        "mean": 0.1806,
+        "stdev": 0.019165072397463054,
+        "min": 0.151,
+        "max": 0.2
+      },
+      "received_bps": {
+        "mean": 28548071150.40601,
+        "stdev": 410356902.77679074,
+        "min": 28107671173.487362,
+        "max": 29054406711.167343
+      }
+    }
+  },
+  "ovs": {
+    "repetitions": 5,
+    "policy_add_api_ms": 1129.7560434000843,
+    "policy_remove_api_ms": 1109.3896326001413,
+    "ipv4": {
+      "rtt_avg_ms": {
+        "mean": 0.15259999999999999,
+        "stdev": 0.014258330898110053,
+        "min": 0.137,
+        "max": 0.175
+      },
+      "received_bps": {
+        "mean": 30559338114.615986,
+        "stdev": 96325830.26195124,
+        "min": 30486430310.842144,
+        "max": 30694387271.4144
+      }
+    },
+    "ipv6": {
+      "rtt_avg_ms": {
+        "mean": 0.1828,
+        "stdev": 0.022365151463828722,
+        "min": 0.153,
+        "max": 0.214
+      },
+      "received_bps": {
+        "mean": 29990294890.573418,
+        "stdev": 447414697.1486173,
+        "min": 29304166764.979355,
+        "max": 30539720990.467056
+      }
+    }
+  }
+}

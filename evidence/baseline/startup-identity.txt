@@ -1,0 +1,56 @@
+03:14:22.845619 9a:1e:57:18:c2:ae > 3a:f5:59:5a:3b:68, ethertype IPv4 (0x0800), length 74: (tos 0x0, ttl 64, id 9878, offset 0, flags [DF], proto TCP (6), length 60)
+    10.40.100.11.38424 > 10.40.100.12.80: Flags [S], cksum 0xdc95 (incorrect -> 0xf373), seq 4155339941, win 64860, options [mss 1410,sackOK,TS val 4137583005 ecr 0,nop,wscale 9], length 0
+03:14:22.845658 3a:f5:59:5a:3b:68 > 9a:1e:57:18:c2:ae, ethertype IPv4 (0x0800), length 74: (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.40.100.12.80 > 10.40.100.11.38424: Flags [S.], cksum 0xdc95 (incorrect -> 0x8e3e), seq 1809082808, ack 4155339942, win 64308, options [mss 1410,sackOK,TS val 42241851 ecr 4137583005,nop,wscale 9], length 0
+03:14:22.845712 9a:1e:57:18:c2:ae > 3a:f5:59:5a:3b:68, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 64, id 9879, offset 0, flags [DF], proto TCP (6), length 52)
+    10.40.100.11.38424 > 10.40.100.12.80: Flags [.], cksum 0xdc8d (incorrect -> 0xb78f), seq 1, ack 1, win 127, options [nop,nop,TS val 4137583006 ecr 42241851], length 0
+03:14:22.846010 9a:1e:57:18:c2:ae > 3a:f5:59:5a:3b:68, ethertype IPv4 (0x0800), length 141: (tos 0x0, ttl 64, id 9880, offset 0, flags [DF], proto TCP (6), length 127)
+    10.40.100.11.38424 > 10.40.100.12.80: Flags [P.], cksum 0xdcd8 (incorrect -> 0xa223), seq 1:76, ack 1, win 127, options [nop,nop,TS val 4137583006 ecr 42241851], length 75: HTTP, length: 75
+	GET / HTTP/1.1
+	Host: 10.40.100.12
+	User-Agent: curl/8.5.0
+	Accept: */*
+	
+03:14:22.846023 3a:f5:59:5a:3b:68 > 9a:1e:57:18:c2:ae, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 64, id 26094, offset 0, flags [DF], proto TCP (6), length 52)
+    10.40.100.12.80 > 10.40.100.11.38424: Flags [.], cksum 0xdc8d (incorrect -> 0xb745), seq 1, ack 76, win 126, options [nop,nop,TS val 42241851 ecr 4137583006], length 0
+03:14:22.847117 3a:f5:59:5a:3b:68 > 9a:1e:57:18:c2:ae, ethertype IPv4 (0x0800), length 177: (tos 0x0, ttl 64, id 26095, offset 0, flags [DF], proto TCP (6), length 163)
+    10.40.100.12.80 > 10.40.100.11.38424: Flags [P.], cksum 0xdcfc (incorrect -> 0x6d4f), seq 1:112, ack 76, win 126, options [nop,nop,TS val 42241852 ecr 4137583006], length 111: HTTP, length: 111
+	HTTP/1.0 200 OK
+	Server: BaseHTTP/0.6 Python/3.12.3
+	Date: Mon, 14 Dec 2026 03:14:22 GMT
+	Content-Length: 4
+	
+03:14:22.847248 9a:1e:57:18:c2:ae > 3a:f5:59:5a:3b:68, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 64, id 9881, offset 0, flags [DF], proto TCP (6), length 52)
+    10.40.100.11.38424 > 10.40.100.12.80: Flags [.], cksum 0xdc8d (incorrect -> 0xb6d3), seq 76, ack 112, win 127, options [nop,nop,TS val 4137583007 ecr 42241852], length 0
+03:14:22.847511 3a:f5:59:5a:3b:68 > 9a:1e:57:18:c2:ae, ethertype IPv4 (0x0800), length 70: (tos 0x0, ttl 64, id 26096, offset 0, flags [DF], proto TCP (6), length 56)
+    10.40.100.12.80 > 10.40.100.11.38424: Flags [P.], cksum 0xdc91 (incorrect -> 0x114a), seq 112:116, ack 76, win 126, options [nop,nop,TS val 42241852 ecr 4137583007], length 4: HTTP
+03:14:22.847631 9a:1e:57:18:c2:ae > 3a:f5:59:5a:3b:68, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 64, id 9882, offset 0, flags [DF], proto TCP (6), length 52)
+    10.40.100.11.38424 > 10.40.100.12.80: Flags [.], cksum 0xdc8d (incorrect -> 0xb6ce), seq 76, ack 116, win 127, options [nop,nop,TS val 4137583008 ecr 42241852], length 0
+03:14:22.847764 3a:f5:59:5a:3b:68 > 9a:1e:57:18:c2:ae, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 64, id 26097, offset 0, flags [DF], proto TCP (6), length 52)
+    10.40.100.12.80 > 10.40.100.11.38424: Flags [F.], cksum 0xdc8d (incorrect -> 0xb6cd), seq 116, ack 76, win 126, options [nop,nop,TS val 42241853 ecr 4137583008], length 0
+03:14:22.848031 9a:1e:57:18:c2:ae > 3a:f5:59:5a:3b:68, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 64, id 9883, offset 0, flags [DF], proto TCP (6), length 52)
+    10.40.100.11.38424 > 10.40.100.12.80: Flags [F.], cksum 0xdc8d (incorrect -> 0xb6cb), seq 76, ack 117, win 127, options [nop,nop,TS val 4137583008 ecr 42241853], length 0
+03:14:22.848074 3a:f5:59:5a:3b:68 > 9a:1e:57:18:c2:ae, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 64, id 26098, offset 0, flags [DF], proto TCP (6), length 52)
+    10.40.100.12.80 > 10.40.100.11.38424: Flags [.], cksum 0xdc8d (incorrect -> 0xb6cc), seq 117, ack 77, win 126, options [nop,nop,TS val 42241853 ecr 4137583008], length 0
+03:14:22.863773 9a:1e:57:18:c2:ae > 3a:f5:59:5a:3b:68, ethertype IPv6 (0x86dd), length 94: (flowlabel 0xfc1da, hlim 64, next-header TCP (6) payload length: 40) fd00:3540:100::11.41494 > fd00:3540:100::12.80: Flags [S], cksum 0x66d3 (incorrect -> 0x8f84), seq 2439170848, win 65330, options [mss 1390,sackOK,TS val 1364263597 ecr 0,nop,wscale 9], length 0
+03:14:22.863811 3a:f5:59:5a:3b:68 > 9a:1e:57:18:c2:ae, ethertype IPv6 (0x86dd), length 94: (flowlabel 0x2de8b, hlim 64, next-header TCP (6) payload length: 40) fd00:3540:100::12.80 > fd00:3540:100::11.41494: Flags [S.], cksum 0x66d3 (incorrect -> 0xdc98), seq 1446930541, ack 2439170849, win 64766, options [mss 1390,sackOK,TS val 2600360804 ecr 1364263597,nop,wscale 9], length 0
+03:14:22.863845 9a:1e:57:18:c2:ae > 3a:f5:59:5a:3b:68, ethertype IPv6 (0x86dd), length 86: (flowlabel 0xfc1da, hlim 64, next-header TCP (6) payload length: 32) fd00:3540:100::11.41494 > fd00:3540:100::12.80: Flags [.], cksum 0x66cb (incorrect -> 0x07a0), seq 1, ack 1, win 128, options [nop,nop,TS val 1364263597 ecr 2600360804], length 0
+03:14:22.863936 9a:1e:57:18:c2:ae > 3a:f5:59:5a:3b:68, ethertype IPv6 (0x86dd), length 168: (flowlabel 0xfc1da, hlim 64, next-header TCP (6) payload length: 114) fd00:3540:100::11.41494 > fd00:3540:100::12.80: Flags [P.], cksum 0x671d (incorrect -> 0x5a7b), seq 1:83, ack 1, win 128, options [nop,nop,TS val 1364263597 ecr 2600360804], length 82: HTTP, length: 82
+	GET / HTTP/1.1
+	Host: [fd00:3540:100::12]
+	User-Agent: curl/8.5.0
+	Accept: */*
+	
+03:14:22.863957 3a:f5:59:5a:3b:68 > 9a:1e:57:18:c2:ae, ethertype IPv6 (0x86dd), length 86: (flowlabel 0x2de8b, hlim 64, next-header TCP (6) payload length: 32) fd00:3540:100::12.80 > fd00:3540:100::11.41494: Flags [.], cksum 0x66cb (incorrect -> 0x074f), seq 1, ack 83, win 127, options [nop,nop,TS val 2600360804 ecr 1364263597], length 0
+03:14:22.864347 3a:f5:59:5a:3b:68 > 9a:1e:57:18:c2:ae, ethertype IPv6 (0x86dd), length 197: (flowlabel 0x2de8b, hlim 64, next-header TCP (6) payload length: 143) fd00:3540:100::12.80 > fd00:3540:100::11.41494: Flags [P.], cksum 0x673a (incorrect -> 0xbd59), seq 1:112, ack 83, win 127, options [nop,nop,TS val 2600360804 ecr 1364263597], length 111: HTTP, length: 111
+	HTTP/1.0 200 OK
+	Server: BaseHTTP/0.6 Python/3.12.3
+	Date: Mon, 14 Dec 2026 03:14:22 GMT
+	Content-Length: 4
+	
+03:14:22.864448 9a:1e:57:18:c2:ae > 3a:f5:59:5a:3b:68, ethertype IPv6 (0x86dd), length 86: (flowlabel 0xfc1da, hlim 64, next-header TCP (6) payload length: 32) fd00:3540:100::11.41494 > fd00:3540:100::12.80: Flags [.], cksum 0x66cb (incorrect -> 0x06df), seq 83, ack 112, win 128, options [nop,nop,TS val 1364263597 ecr 2600360804], length 0
+03:14:22.864469 3a:f5:59:5a:3b:68 > 9a:1e:57:18:c2:ae, ethertype IPv6 (0x86dd), length 90: (flowlabel 0x2de8b, hlim 64, next-header TCP (6) payload length: 36) fd00:3540:100::12.80 > fd00:3540:100::11.41494: Flags [P.], cksum 0x66cf (incorrect -> 0x6155), seq 112:116, ack 83, win 127, options [nop,nop,TS val 2600360804 ecr 1364263597], length 4: HTTP
+03:14:22.864484 9a:1e:57:18:c2:ae > 3a:f5:59:5a:3b:68, ethertype IPv6 (0x86dd), length 86: (flowlabel 0xfc1da, hlim 64, next-header TCP (6) payload length: 32) fd00:3540:100::11.41494 > fd00:3540:100::12.80: Flags [.], cksum 0x66cb (incorrect -> 0x06db), seq 83, ack 116, win 128, options [nop,nop,TS val 1364263597 ecr 2600360804], length 0
+03:14:22.864509 3a:f5:59:5a:3b:68 > 9a:1e:57:18:c2:ae, ethertype IPv6 (0x86dd), length 86: (flowlabel 0x2de8b, hlim 64, next-header TCP (6) payload length: 32) fd00:3540:100::12.80 > fd00:3540:100::11.41494: Flags [F.], cksum 0x66cb (incorrect -> 0x06db), seq 116, ack 83, win 127, options [nop,nop,TS val 2600360804 ecr 1364263597], length 0
+03:14:22.865056 9a:1e:57:18:c2:ae > 3a:f5:59:5a:3b:68, ethertype IPv6 (0x86dd), length 86: (flowlabel 0xfc1da, hlim 64, next-header TCP (6) payload length: 32) fd00:3540:100::11.41494 > fd00:3540:100::12.80: Flags [F.], cksum 0x66cb (incorrect -> 0x06d8), seq 83, ack 117, win 128, options [nop,nop,TS val 1364263598 ecr 2600360804], length 0
+03:14:22.865065 3a:f5:59:5a:3b:68 > 9a:1e:57:18:c2:ae, ethertype IPv6 (0x86dd), length 86: (flowlabel 0x2de8b, hlim 64, next-header TCP (6) payload length: 32) fd00:3540:100::12.80 > fd00:3540:100::11.41494: Flags [.], cksum 0x66cb (incorrect -> 0x06d8), seq 117, ack 84, win 127, options [nop,nop,TS val 2600360805 ecr 1364263598], length 0
