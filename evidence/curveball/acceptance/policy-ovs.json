@@ -1,0 +1,44 @@
+{
+  "checks": {
+    "10.40.100.12:80": {
+      "rc": 0,
+      "body": "st2\n",
+      "error": ""
+    },
+    "10.40.100.12:8080": {
+      "rc": 28,
+      "body": "",
+      "error": "curl: (28) Failed to connect to 10.40.100.12 port 8080 after 1001 ms: Timeout was reached\n"
+    },
+    "10.40.100.12:9090": {
+      "rc": 28,
+      "body": "",
+      "error": "curl: (28) Failed to connect to 10.40.100.12 port 9090 after 1003 ms: Timeout was reached\n"
+    },
+    "10.40.100.12:5201": "passed",
+    "fd00:3540:100::12:80": {
+      "rc": 0,
+      "body": "st2\n",
+      "error": ""
+    },
+    "fd00:3540:100::12:8080": {
+      "rc": 28,
+      "body": "",
+      "error": "curl: (28) Failed to connect to fd00:3540:100::12 port 8080 after 1001 ms: Timeout was reached\n"
+    },
+    "fd00:3540:100::12:9090": {
+      "rc": 28,
+      "body": "",
+      "error": "curl: (28) Failed to connect to fd00:3540:100::12 port 9090 after 1000 ms: Timeout was reached\n"
+    },
+    "fd00:3540:100::12:5201": "passed",
+    "unlisted_udp_ipv4_ipv6": "blocked; empty destination capture"
+  },
+  "rules": {
+    "backend": "ovs",
+    "nft": "",
+    "openflow": "OFPST_FLOW reply (OF1.3) (xid=0x2):\n cookie=0x0, duration=6.742s, table=0, n_packets=0, n_bytes=0, priority=100,arp,in_port=1 actions=output:2\n cookie=0x0, duration=6.742s, table=0, n_packets=0, n_bytes=0, priority=100,arp,in_port=2 actions=output:1\n cookie=0x0, duration=6.742s, table=0, n_packets=0, n_bytes=0, priority=100,icmp,in_port=1,icmp_type=0 actions=output:2\n cookie=0x0, duration=6.742s, table=0, n_packets=0, n_bytes=0, priority=100,icmp,in_port=1,icmp_type=3 actions=output:2\n cookie=0x0, duration=6.742s, table=0, n_packets=1, n_bytes=98, priority=100,icmp,in_port=1,icmp_type=8 actions=output:2\n cookie=0x0, duration=6.742s, table=0, n_packets=0, n_bytes=0, priority=100,icmp,in_port=1,icmp_type=11 actions=output:2\n cookie=0x0, duration=6.742s, table=0, n_packets=0, n_bytes=0, priority=100,icmp,in_port=1,icmp_type=12 actions=output:2\n cookie=0x0, duration=6.742s, table=0, n_packets=0, n_bytes=0, priority=100,icmp6,in_port=1,icmp_type=1 actions=output:2\n cookie=0x0, duration=6.742s, table=0, n_packets=0, n_bytes=0, priority=100,icmp6,in_port=1,icmp_type=2 actions=output:2\n cookie=0x0, duration=6.742s, table=0, n_packets=0, n_bytes=0, priority=100,icmp6,in_port=1,icmp_type=3 actions=output:2\n cookie=0x0, duration=6.742s, table=0, n_packets=0, n_bytes=0, priority=100,icmp6,in_port=1,icmp_type=4 actions=output:2\n cookie=0x0, duration=6.742s, table=0, n_packets=1, n_bytes=118, priority=100,icmp6,in_port=1,icmp_type=128 actions=output:2\n cookie=0x0, duration=6.742s, table=0, n_packets=0, n_bytes=0, priority=100,icmp6,in_port=1,icmp_type=129 actions=output:2\n cookie=0x0, duration=6.742s, table=0, n_packets=0, n_bytes=0, priority=100,icmp6,in_port=1,icmp_type=133 actions=output:2\n cookie=0x0, duration=6.742s, table=0, n_packets=0, n_bytes=0, priority=100,icmp6,in_port=1,icmp_type=134 actions=output:2\n cookie=0x0, duration=6.742s, table=0, n_packets=0, n_bytes=0, priority=100,icmp6,in_port=1,icmp_type=135 actions=output:2\n cookie=0x0, duration=6.742s, table=0, n_packets=1, n_bytes=78, priority=100,icmp6,in_port=1,icmp_type=136 actions=output:2\n cookie=0x0, duration=6.742s, table=0, n_packets=1, n_bytes=98, priority=100,icmp,in_port=2,icmp_type=0 actions=output:1\n cookie=0x0, duration=6.742s, table=0, n_packets=0, n_bytes=0, priority=100,icmp,in_port=2,icmp_type=3 actions=output:1\n cookie=0x0, duration=6.742s, table=0, n_packets=0, n_bytes=0, priority=100,icmp,in_port=2,icmp_type=8 actions=output:1\n cookie=0x0, duration=6.742s, table=0, n_packets=0, n_bytes=0, priority=100,icmp,in_port=2,icmp_type=11 actions=output:1\n cookie=0x0, duration=6.742s, table=0, n_packets=0, n_bytes=0, priority=100,icmp,in_port=2,icmp_type=12 actions=output:1\n cookie=0x0, duration=6.742s, table=0, n_packets=0, n_bytes=0, priority=100,icmp6,in_port=2,icmp_type=1 actions=output:1\n cookie=0x0, duration=6.742s, table=0, n_packets=0, n_bytes=0, priority=100,icmp6,in_port=2,icmp_type=2 actions=output:1\n cookie=0x0, duration=6.742s, table=0, n_packets=0, n_bytes=0, priority=100,icmp6,in_port=2,icmp_type=3 actions=output:1\n cookie=0x0, duration=6.742s, table=0, n_packets=0, n_bytes=0, priority=100,icmp6,in_port=2,icmp_type=4 actions=output:1\n cookie=0x0, duration=6.742s, table=0, n_packets=0, n_bytes=0, priority=100,icmp6,in_port=2,icmp_type=128 actions=output:1\n cookie=0x0, duration=6.742s, table=0, n_packets=1, n_bytes=118, priority=100,icmp6,in_port=2,icmp_type=129 actions=output:1\n cookie=0x0, duration=6.742s, table=0, n_packets=0, n_bytes=0, priority=100,icmp6,in_port=2,icmp_type=133 actions=output:1\n cookie=0x0, duration=6.742s, table=0, n_packets=0, n_bytes=0, priority=100,icmp6,in_port=2,icmp_type=134 actions=output:1\n cookie=0x0, duration=6.742s, table=0, n_packets=1, n_bytes=86, priority=100,icmp6,in_port=2,icmp_type=135 actions=output:1\n cookie=0x0, duration=6.742s, table=0, n_packets=0, n_bytes=0, priority=100,icmp6,in_port=2,icmp_type=136 actions=output:1\n cookie=0x0, duration=6.742s, table=0, n_packets=7, n_bytes=545, priority=100,tcp,in_port=1,tp_dst=80 actions=output:2\n cookie=0x0, duration=6.742s, table=0, n_packets=103269, n_bytes=3548228268, priority=100,tcp,in_port=1,tp_dst=5201 actions=output:2\n cookie=0x0, duration=6.742s, table=0, n_packets=7, n_bytes=692, priority=100,tcp6,in_port=1,tp_dst=80 actions=output:2\n cookie=0x0, duration=6.742s, table=0, n_packets=102406, n_bytes=3589496316, priority=100,tcp6,in_port=1,tp_dst=5201 actions=output:2\n cookie=0x0, duration=6.742s, table=0, n_packets=5, n_bytes=453, priority=100,tcp,in_port=2,tp_src=80,tcp_flags=+ack actions=output:1\n cookie=0x0, duration=6.742s, table=0, n_packets=44564, n_bytes=2941806, priority=100,tcp,in_port=2,tp_src=5201,tcp_flags=+ack actions=output:1\n cookie=0x0, duration=6.742s, table=0, n_packets=5, n_bytes=553, priority=100,tcp6,in_port=2,tp_src=80,tcp_flags=+ack actions=output:1\n cookie=0x0, duration=6.742s, table=0, n_packets=46274, n_bytes=3980037, priority=100,tcp6,in_port=2,tp_src=5201,tcp_flags=+ack actions=output:1\n cookie=0x0, duration=6.742s, table=0, n_packets=0, n_bytes=0, priority=100,tcp,in_port=2,tp_src=80,tcp_flags=+rst actions=output:1\n cookie=0x0, duration=6.742s, table=0, n_packets=0, n_bytes=0, priority=100,tcp,in_port=2,tp_src=5201,tcp_flags=+rst actions=output:1\n cookie=0x0, duration=6.742s, table=0, n_packets=0, n_bytes=0, priority=100,tcp6,in_port=2,tp_src=80,tcp_flags=+rst actions=output:1\n cookie=0x0, duration=6.742s, table=0, n_packets=0, n_bytes=0, priority=100,tcp6,in_port=2,tp_src=5201,tcp_flags=+rst actions=output:1\n cookie=0x0, duration=6.742s, table=0, n_packets=13, n_bytes=1056, priority=0 actions=drop\n",
+    "ports": "8e712d41-1726-44c6-9975-26afee44e94e\n    Bridge th-policy\n        fail_mode: secure\n        Port pol-st1\n            Interface pol-st1\n        Port pol-edge1\n            Interface pol-edge1\n        Port th-policy\n            Interface th-policy\n                type: internal\n"
+  },
+  "fingerprint": "d1177d5587aad5f3540ea1511c0ee9eb26f1be5fd32b575f76dcddcf32d71988"
+}

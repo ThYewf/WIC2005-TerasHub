@@ -35,3 +35,15 @@ The development-guard-counter-failure.xml file preserves a later test assertion 
 `development-admin-down-failure.xml` is the historical live run that exposed removed routes after an interface was restored. It is retained under an explicit development name. Only `all-tests.xml` represents the final complete acceptance run; earlier targeted XML files retain their original test counts.
 
 The foreground demonstration (`scripts/monitor-demo.py`, also part of `make demo`) starts the actual monitor CLI as a subprocess. Its driver injects a project link failure and observes the persisted override; it never calls monitoring ticks directly. `foreground-monitor.jsonl` and `foreground-recovery.json` record its real loop output and separate recovery measurement. The script restores primary and stops the monitor afterward.
+
+
+## Lecturer curveball
+
+| Check | Evidence |
+|---|---|
+| Clean baseline verification on the submission checkout | [Preflight](../evidence/curveball/baseline-preflight.txt), [baseline pytest](../evidence/curveball/baseline-tests.xml) |
+| Three failed polls, real writer termination, split routing, floor checks and unsafe baseline apply | [Original interruption](../evidence/curveball/original-interruption.json) |
+| Detection, explicit API restart, safe hold, backup completion and final primary cleanup | [Updated interruption](../evidence/curveball/recovered-interruption.json) |
+| Automated software and live regression plus original acceptance | [Combined JUnit result](../evidence/curveball/acceptance/all-tests.xml), [console result](../evidence/curveball/acceptance-tests.txt) |
+| Final primary/nft state and CLI smoke checks | [Final verification](../evidence/curveball/final-verification.json) |
+| Design decision and reproducible procedure | [ADR 08](adr/08-interrupted-controller-recovery.md), [technical report](curveball.md) |

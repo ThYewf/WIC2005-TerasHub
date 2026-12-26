@@ -1,9 +1,9 @@
 """Independent path probes and a persisted, bounded incident state machine."""
 import time
 from . import network as net, controller as ctl
-from .system import RUN, save, js
+from .system import save, js
 
-MON=RUN/'monitor.json'
+MON = ctl.MONITOR
 
 def decision(state,primary,backup,settings,now):
     s=dict(state)
@@ -25,22 +25,27 @@ def counters():
     return {x['ifname']:x.get('stats64',x.get('stats',{})) for x in js('ip','-j','-s','link',ns='edge1') if x['ifname'] in ('l1','l3')}
 
 def telemetry(c):
-    return {'time':time.time(),'paths':{p:net.probe(p) for p in net.PROBES},'interface_counters':counters(),'monitor':ctl.read(MON,{}),'override':ctl.read(ctl.OVERRIDE,{})}
+    return {'time':time.time(),'paths':{p:net.probe(p) for p in net.PROBES},'interface_counters':counters(),'monitor':ctl.read(MON,{}),'override':ctl.read(ctl.OVERRIDE,{}),'transition':ctl.transition_status(c)}
 
 def tick(c,manual=False):
     with ctl.locked():
+        operation = ctl.pending()
+        if operation:
+            recovery = ctl._recover(operation)
+            result = {'action': recovery['action'], 'recovery': recovery}
+            ctl.audit({'operation': 'monitor', 'result': result})
+            return result
+        c = ctl.read(ctl.STATE, {}).get('intent', c)
         now=time.time()
         paths={p:net.probe(p) for p in net.PROBES}
         settings=dict(c['monitoring'])
         if manual:settings['automatic']=True
         s,action=decision(ctl.read(MON,{}),paths['primary']['available'],paths['backup']['available'],settings,now)
         s.update(time=now,paths=paths,action=action)
-        # Persist consumed attempt before applying, including on verification error.
-        save(MON,s)
         result={'action':action,'paths':paths,'interface_counters':counters(),'sample_started_at':now,'decision_at':time.time()}
         if action=='switch_backup':
             try:
-                result['result']=ctl._apply(c,override={'path':'backup','reason':'primary failure','time':now})
+                result['result']=ctl.change(c,override={'path':'backup','reason':'primary failure','time':now},sample=s)
                 s['recovered_at']=time.time()
                 s['recovery_after_threshold_s']=s['recovered_at']-now
             except Exception as e:
@@ -51,8 +56,18 @@ def tick(c,manual=False):
 
 def restore(c):
     with ctl.locked():
+        operation = ctl.pending()
+        if operation:
+            recovered = ctl._recover(operation, explicit=True)
+            if not recovered['success']:
+                return recovered
+            c = ctl.read(ctl.STATE)['intent']
+        c = ctl.read(ctl.STATE, {}).get('intent', c)
         if not net.probe('primary')['available']:raise ValueError('Primary path is not healthy')
-        result=ctl._apply(c,override={})
+        override = {} if c['underlay']['active_path'] == 'primary' else {
+            'path': 'primary', 'reason': 'operator restore', 'time': time.time(),
+        }
+        result = ctl.change(c, override=override)
         previous=ctl.read(MON,{})
         save(MON,{'failures':0,'attempts':0,'last_attempt':previous.get('last_attempt'),'operator_restored_at':time.time()})
         return result

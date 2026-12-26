@@ -1,6 +1,6 @@
-# Teras Hub baseline report draft
+# Teras Hub technical report draft
 
-This is a technical baseline draft for team review. It is not a completed final submission. Convert a reviewed final version to PDF, keep the main report within eight pages, and append only raw-output evidence. The lecturer curveball, individual reflections and human contributions must be supplied after they occur.
+The team reviews this technical draft before converting it to a PDF of at most eight pages, with raw evidence in appendices. Students supply individual reflections and accounts of their contributions.
 
 ## Client problem and design
 
@@ -38,10 +38,12 @@ The API listens only on container loopback with bearer authentication, a locally
 
 The complete risk/control matrix is in security/threats.md. VXLAN is unencrypted; ACLs are stateless; root inside the privileged container is trusted. A foreground monitor can be stopped. Foreign firewall changes are diagnosed through failed live verification rather than indiscriminately deleted.
 
-## Curveball — pending lecturer release
+## Curveball · Interrupted failover
 
-After 18 December: state the actual request/incident, capture the cause, compare at least two fixes, record a new ADR, implement through the pipeline, demonstrate successful verification, add an automatic regression check, recreate the failure to show detection, and reflect on the original design weakness. Existing baseline fault tests are not the unreleased curveball.
+After a scoped Core1 fault and three failed primary polls, the actual API writer was killed before Edge2's first backup write. Both IPv4 and IPv6 route lookups showed Edge1 using Core2 and Edge2 using Core1. Primary failed its pinned probe and backup passed. All 12 tenant ping attempts failed. Accepted state still indicated primary and the monitor had already consumed its attempt. Restart without recovery handling left the monitor at its attempt limit, and ordinary apply rewrote Edge1 to the unhealthy primary before verification failed. [Original lab evidence](../evidence/curveball/original-interruption.json)
+
+Always completing the switch ignores a possible backup failure during controller downtime. Always restoring primary reproduced the outage. The selected journal records previous and intended configuration before writes, then reconciles using fresh route observations and path probes. The pipeline switched to backup after restart, held during an induced both-path outage, and verified both edges, both families and allowed TCP before marking the move committed. The automated live regression recreates the actual kill and asserts that the split is detected. The design lesson is that serialization and acceptance-after-verification need a durable record of unfinished work to guide the next writer. [ADR](adr/08-interrupted-controller-recovery.md) · [Technical report and reproduction](curveball.md) · [Live recovery evidence](../evidence/curveball/recovered-interruption.json)
 
 ## Submission and authorship
 
-Team must identify the allocated block owner and agreed collaboration arrangements. Each member reviews and presents the component they will own. This baseline was AI-assisted; no teammate implementation contributions or personal reflections are claimed. Complete the README AI-use declaration as work evolves. Submit the reviewed repository, PDF and working presentation link by 1 January 2027; each student separately supplies their own reflection and peer ratings.
+Team must identify the allocated block owner and agreed collaboration arrangements. Each member reviews and presents the component they will own. The baseline and curveball implementation, tests, lab experiments and technical draft were AI-assisted. Complete the README AI-use declaration as work evolves. Submit the reviewed repository, PDF and working presentation link by 1 January 2027; each student separately supplies their own reflection and peer ratings.

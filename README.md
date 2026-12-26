@@ -6,7 +6,7 @@ Official requirements: [mini-project](https://firdaussahran.github.io/wic2005/mi
 
 ## Start and demonstrate
 
-Run from `/root/projects/WIC2005-TerasHub` on the reference Ubuntu VM:
+Run from the repository checkout on the reference Ubuntu VM:
 
 ```sh
 export COMPOSE_FILE=compose.yaml:compose.linux.yaml
@@ -19,8 +19,10 @@ make plan
 make apply              # identical intent: zero changes
 make status
 make demo               # acceptance tests, automatic monitor recovery, telemetry
+make curveball          # recreate a killed API writer, detect the split, verify recovery
 make benchmark          # five paired repetitions; allow a few minutes
 make monitor            # foreground automatic monitoring; Ctrl-C to stop
+make recover            # explicitly retry an unfinished transition after investigation
 make down               # scoped topology cleanup; API remains local
 make stop               # stop this dedicated container
 ```
@@ -42,11 +44,11 @@ docker compose -f compose.yaml -f compose.linux.yaml exec -T lab python -m teras
 make up
 ```
 
-The API revalidates and discovers inside a writer lock, verifies resulting state plus all tenant IP-family checks, and records partial failures honestly. Rule generators use accepted live fingerprints for drift detection; rebuild after modifying generator source. Planning is read-only. A successful failover creates a validated persistent backup override; ordinary apply preserves it. Restore the failed link, then use `make restore-primary` for operator-controlled failback. Do not edit runtime files to bypass remediation limits.
+The API revalidates and discovers inside a writer lock, verifies resulting state plus all tenant IP-family checks, and records partial failures honestly. Rule generators use accepted live fingerprints for drift detection; rebuild after modifying generator source. Planning is read-only. Plan, status and telemetry expose pending path changes and current route selections. Ordinary startup and apply resolve an unfinished transition using fresh path health before accepting more changes. A successful failover creates a validated persistent backup override; ordinary apply preserves it. Restore the failed link, then use `make restore-primary` for operator-controlled failback. Do not edit runtime files to bypass remediation limits.
 
 ## Reproduce from a clean container
 
-The image and bind-mounted source survive recreation. This sequence removes only project resources, recreates only the dedicated lab container and runs the baseline again:
+The image and bind-mounted source survive recreation. This sequence removes only project resources, recreates only the dedicated lab container and runs acceptance again:
 
 ```sh
 make down
@@ -57,6 +59,8 @@ make test
 ```
 
 `make test-software` runs actual pyang/yanglint validation and deterministic monitoring cases without live network experiments. `make test` also tests the real network, services, captures, drift, failover and security controls. `make benchmark` stores actual repeated measurements under `evidence/benchmarks/`. `make demo` performs the live C1–C6 acceptance demonstration through this same pipeline, including deliberate scoped faults and a real foreground monitor process that automatically recovers from a primary-link failure. All command subprocesses have bounded timeouts; cleanup never uses global Docker pruning or `mn -c`.
+
+The curveball exercise and measurements are in the [technical report](docs/curveball.md). A fresh `make test` writes evidence under `evidence/curveball/acceptance/`. Set `TEST_EVIDENCE` to another directory to keep separate runs.
 
 ## Design, evidence and team ownership
 
@@ -72,7 +76,7 @@ Member1 owns C1/C4 and integration; Member2 C2; Member3 C3; Member4 C5/C6. These
 
 Allocated blocks: `10.40.0.0/16` and `fd00:3540::/32`. **Team action required:** name the member whose lowest-student-ID allocation this is. The operator supplied these blocks; personal identity was not supplied. **Team action required:** enter the agreed meeting schedule and disagreement-resolution method. Do not invent these details.
 
-The final submission also needs the actual lecturer curveball fix and regression evidence, a report PDF of at most 8 pages (raw-output appendices allowed), a presentation of at most 10 minutes with every member and a curveball pipeline demo, individual one-page reflections, and peer ratings. Those human/future deliverables are not supplied by a baseline implementation. The report draft contains clearly marked sections to complete after the curveball.
+The reviewed submission also needs a report PDF of at most eight pages, a presentation of at most ten minutes with all members and a curveball demonstration, individual one-page reflections and peer ratings. The baseline and this curveball implementation, tests, lab experiments and technical draft were AI-assisted. Team members supply their own contributions and reflections.
 
 ## Limitations
 

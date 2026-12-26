@@ -1,6 +1,6 @@
 # Baseline completion report
 
-Completed and verified on the reference VM on 14 December 2026. The C1–C6 baseline is implemented and live-tested. The actual lecturer curveball and human academic submissions are still pending. No push or merge was performed.
+Completed and verified on the reference VM on 14 December 2026. The C1–C6 baseline is implemented and live-tested. This file records the historical baseline run. For the later submission checkpoint and lecturer experiment, see the [curveball technical report](curveball.md).
 
 ## Current deployed state
 
@@ -67,7 +67,7 @@ A real blocked-tenant experiment caused verification failure after attempted fai
 
 No baseline acceptance failures remain. Docker Desktop, physical multi-machine performance, dynamic routing and production security are unverified/out of scope. Topology/VNI/address/MTU intent changes require explicit rebuild; adding identities requires coordinated model/compiler tests. VXLAN is unencrypted, ACK/RST ACLs are stateless, the container/root are trusted, and there is no atomic rollback or remote TLS management. Unknown foreign firewall tables are diagnosed rather than indiscriminately removed.
 
-The lecturer curveball has not been released. The final reviewed report PDF, team video/link, individual reflections/peer ratings, block owner's name and team meeting/disagreement details remain human/future deliverables. A report draft, accurate AI-use declaration and curveball adaptation instructions are provided; no human contribution or curveball result is invented.
+At the time of this baseline run the lecturer curveball had yet to be released. The subsequent technical work is recorded in the curveball report. The reviewed PDF, team video/link, individual reflections, peer ratings and team details remain academic deliverables for the group.
 
 ## Commands and ownership
 
@@ -87,6 +87,6 @@ make stop
 
 Clean-container reproduction is documented in README. `make doctor` belongs on an empty dedicated lab, before topology startup.
 
-Member 1: C1/C4/integration; Member 2: C2; Member 3: C3; Member 4: C5/C6. Each should run their component's evidence, explain it, make their own changes and use the regression suite before the curveball. Add a new ADR comparing two substantive fixes, implement through the pipeline and recreate the problem to prove the new check.
+The original ownership plan assigned Member 1 to C1/C4 and integration, Member 2 to C2, Member 3 to C3 and Member 4 to C5/C6. These assignments do not record individual authorship.
 
-Branch: `implementation/c1-c6-baseline`. Local milestones: `97b663a` (initial network/model/API) and `0bcea8c` (verified integrated baseline). The final evidence/handover commit is the branch tip shown by `git log -1 --oneline` and the final response. Main remains at 614ae36; nothing was pushed or merged.
+The initial implementation milestones were `97b663a` and `0bcea8c` on `implementation/c1-c6-baseline`. Development evidence was preserved through `559e7f6`. The later submission baseline is tagged `baseline-v1.0` at `a68f8ed`.

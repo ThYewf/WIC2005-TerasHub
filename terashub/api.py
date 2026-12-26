@@ -50,7 +50,7 @@ class Change(BaseModel):
 
 class Remediation(BaseModel):
     model_config=ConfigDict(extra='forbid')
-    action:Literal['tick','restore-primary']='tick'
+    action:Literal['tick','restore-primary','recover']='tick'
 
 class Fault(BaseModel):
     model_config=ConfigDict(extra='forbid')
@@ -58,7 +58,11 @@ class Fault(BaseModel):
     link:Literal['l1','l2','l3','l4']
     up:bool
 
-def current():return ctl.read(ctl.STATE,{}).get('intent') or load()
+def current():
+    operation = ctl.pending()
+    if operation:
+        return operation['previous']['intent']
+    return ctl.read(ctl.STATE, {}).get('intent') or load()
 
 @app.get('/health')
 def health():return {'service':'teras-hub','status':'ok','network_present':net.exists('edge1')}
@@ -90,16 +94,30 @@ def plan(change:Change):return ctl.plan(change.intent)
 def apply(change:Change):return ctl.reconcile(change.intent,rebuild=change.rebuild)
 
 @app.post('/remediate')
-def remediate(r:Remediation):return monitor.restore(current()) if r.action=='restore-primary' else monitor.tick(current())
+def remediate(r:Remediation):
+    if r.action == 'recover':
+        return ctl.recover()
+    if r.action == 'restore-primary':
+        return monitor.restore(current())
+    return monitor.tick(current())
 
 @app.post('/fault')
 def fault(f:Fault):
-    c=current();validate(c)
-    if not any(l['name']==f.link and f.router in (l['a'],l['b']) for l in c['underlay']['links']):raise ValueError('Link is not attached to requested project router')
     with ctl.locked():
+        c = current()
+        validate(c)
+        if not any(l['name'] == f.link and f.router in (l['a'], l['b']) for l in c['underlay']['links']):
+            raise ValueError('Link is not attached to requested project router')
         cmd('sysctl','-qw','net.ipv6.conf.'+f.link+'.keep_addr_on_down=1',ns=f.router)
         ip(f.router,'link','set',f.link,'up' if f.up else 'down')
-        if f.up:ctl._apply(c)
+        if f.up:
+            operation = ctl.pending()
+            if operation:
+                # Restore link-local prerequisites for the pinned probes without
+                # choosing either edge's VTEP path on behalf of recovery.
+                net.repair_transit(c, f.router, f.link)
+            else:
+                ctl.change(c)
         ctl.audit({'operation':'fault','router':f.router,'link':f.link,'up':f.up})
     return {'success':True}
 
