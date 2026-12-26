@@ -2,7 +2,7 @@
 
 Completed and verified on the reference VM on 14 December 2026. The C1–C6 baseline is implemented and live-tested. This file records the historical baseline run. For the later submission checkpoint and lecturer experiment, see the [curveball technical report](curveball.md).
 
-## Current deployed state
+## Recorded baseline lab state
 
 One dedicated `wic2005-terashub-lab-1` container, existing `terashub-lab:0.1` image (01f82da84caa). Four routers and six endpoints are running. Primary core1 path selected, nft ACL active, all six tenant IPv4/IPv6 checks pass, and both independently pinned paths are healthy. The authenticated API runs at 127.0.0.1:8040 inside the container, with no published port. The final plan has zero changes and no rebuild requirement. See `evidence/baseline/final-state.json`.
 
