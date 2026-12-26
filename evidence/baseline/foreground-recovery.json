@@ -1,0 +1,28 @@
+{
+  "driver": "actual python -m terashub monitor subprocess; driver never calls tick",
+  "fault_started_at": 1797218348.0704286,
+  "recovered_at": 1797218356.2811108,
+  "fault_to_detection_s": 6.889423847198486,
+  "fault_to_observed_verified_recovery_s": 8.210682153701782,
+  "post_recovery": {
+    "startup-ipv4": true,
+    "startup-ipv6": true,
+    "research-ipv4": true,
+    "research-ipv6": true,
+    "building-ipv4": true,
+    "building-ipv6": true
+  },
+  "override_survives_sync": {
+    "success": true,
+    "changes": [],
+    "verification": {
+      "startup-ipv4": true,
+      "startup-ipv6": true,
+      "research-ipv4": true,
+      "research-ipv6": true,
+      "building-ipv4": true,
+      "building-ipv6": true
+    },
+    "effective_path": "backup"
+  }
+}

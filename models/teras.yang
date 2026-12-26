@@ -1,0 +1,71 @@
+module teras {
+  yang-version 1.1;
+  namespace "urn:terashub:teras";
+  prefix th;
+  organization "WIC2005 Teras Hub";
+  description "Desired configuration for the Teras Hub lab.";
+  revision 2026-12-14 { description "Integrated baseline."; }
+  typedef name { type string { pattern '[a-z][a-z0-9-]{0,9}'; } }
+  typedef prefix4 { type string { pattern '[0-9.]+/[0-9]+'; } }
+  typedef prefix6 { type string { pattern '[0-9a-fA-F:]+/[0-9]+'; } }
+  container teras {
+    container underlay {
+      leaf mtu { type uint16 { range "1280..9000"; } mandatory true; }
+      leaf active_path { type enumeration { enum primary; enum backup; } mandatory true; }
+      list routers {
+        key name;
+        min-elements 4; max-elements 4;
+        leaf name { type name; }
+        leaf ipv4 { type prefix4; mandatory true; }
+        leaf ipv6 { type prefix6; mandatory true; }
+      }
+      list links {
+        key name;
+        min-elements 4; max-elements 4;
+        leaf name { type name; }
+        leaf a { type leafref { path "../../routers/name"; } mandatory true; }
+        leaf b { type leafref { path "../../routers/name"; } mandatory true; }
+        leaf a4 { type prefix4; mandatory true; }
+        leaf b4 { type prefix4; mandatory true; }
+        leaf a6 { type prefix6; mandatory true; }
+        leaf b6 { type prefix6; mandatory true; }
+        must 'a != b';
+      }
+    }
+    container overlay {
+      leaf mtu { type uint16 { range "1280..8950"; } mandatory true; }
+      leaf port { type uint16 { range "1024..65535"; } mandatory true; }
+    }
+    list tenants {
+      key name;
+      unique vni;
+      min-elements 3; max-elements 3;
+      leaf name { type name; }
+      leaf vni { type uint32 { range "1..16777215"; } mandatory true; }
+      leaf subnet4 { type prefix4; mandatory true; }
+      leaf subnet6 { type prefix6; mandatory true; }
+      list endpoints {
+        key name;
+        unique floor;
+        min-elements 2; max-elements 2;
+        leaf name { type name; }
+        leaf floor { type uint8 { range "1..2"; } mandatory true; }
+        leaf ipv4 { type prefix4; mandatory true; }
+        leaf ipv6 { type prefix6; mandatory true; }
+      }
+    }
+    container policy {
+      leaf backend { type enumeration { enum nft; enum ovs; } mandatory true; }
+      leaf-list permit_tcp { type uint16 { range "1..65535"; } min-elements 1; }
+      leaf-list deny_tcp { type uint16 { range "1..65535"; } min-elements 1; }
+      leaf allow_icmp { type boolean; mandatory true; }
+    }
+    container monitoring {
+      leaf interval { type uint16 { range "1..60"; } mandatory true; }
+      leaf failures { type uint8 { range "1..10"; } mandatory true; }
+      leaf cooldown { type uint16 { range "10..3600"; } mandatory true; }
+      leaf max_attempts { type uint8 { range "1"; } mandatory true; }
+      leaf automatic { type boolean; mandatory true; }
+    }
+  }
+}
