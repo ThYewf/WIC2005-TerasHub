@@ -1,0 +1,4695 @@
+{
+  "evidence_path": "runtime/curveball-runs/run-0pe4u9c5/experiment.json",
+  "yaml_preferred_path": "primary",
+  "validated_intent_hash": "18eca4d7af994ba674660587b3d62b49ed444db7ad4a1a53f93af9ef61fa3411",
+  "presenter_wait_s": {},
+  "normal": {
+    "time": 1798306274.0307279,
+    "routes": {
+      "edge1": {
+        "ipv4": [
+          {
+            "dst": "10.40.0.12",
+            "from": "10.40.0.11",
+            "gateway": "10.40.20.2",
+            "dev": "l1",
+            "flags": [],
+            "uid": 0,
+            "cache": []
+          }
+        ],
+        "ipv6": [
+          {
+            "dst": "fd00:3540::12",
+            "from": "fd00:3540::11",
+            "gateway": "fd00:3540:20:1::2",
+            "dev": "l1",
+            "prefsrc": "fd00:3540:20:1::1",
+            "metric": 1024,
+            "flags": [],
+            "pref": "medium"
+          }
+        ]
+      },
+      "edge2": {
+        "ipv4": [
+          {
+            "dst": "10.40.0.11",
+            "from": "10.40.0.12",
+            "gateway": "10.40.20.5",
+            "dev": "l2",
+            "flags": [],
+            "uid": 0,
+            "cache": []
+          }
+        ],
+        "ipv6": [
+          {
+            "dst": "fd00:3540::11",
+            "from": "fd00:3540::12",
+            "gateway": "fd00:3540:20:2::1",
+            "dev": "l2",
+            "prefsrc": "fd00:3540:20:2::2",
+            "metric": 1024,
+            "flags": [],
+            "pref": "medium"
+          }
+        ]
+      }
+    },
+    "health": {
+      "primary": {
+        "available": true,
+        "rtt_ms": 0.038
+      },
+      "backup": {
+        "available": true,
+        "rtt_ms": 0.033
+      }
+    },
+    "traffic": {
+      "st1->st2 ipv4": {
+        "ping": true,
+        "http_identity": "st2",
+        "http_ok": true
+      },
+      "st1->st2 ipv6": {
+        "ping": true,
+        "http_identity": "st2",
+        "http_ok": true
+      },
+      "st2->st1 ipv4": {
+        "ping": true,
+        "http_identity": "",
+        "http_ok": false
+      },
+      "st2->st1 ipv6": {
+        "ping": true,
+        "http_identity": "",
+        "http_ok": false
+      },
+      "rs1->rs2 ipv4": {
+        "ping": true,
+        "http_identity": "rs2",
+        "http_ok": true
+      },
+      "rs1->rs2 ipv6": {
+        "ping": true,
+        "http_identity": "rs2",
+        "http_ok": true
+      },
+      "rs2->rs1 ipv4": {
+        "ping": true,
+        "http_identity": "rs1",
+        "http_ok": true
+      },
+      "rs2->rs1 ipv6": {
+        "ping": true,
+        "http_identity": "rs1",
+        "http_ok": true
+      },
+      "iot1->iot2 ipv4": {
+        "ping": true,
+        "http_identity": "iot2",
+        "http_ok": true
+      },
+      "iot1->iot2 ipv6": {
+        "ping": true,
+        "http_identity": "iot2",
+        "http_ok": true
+      },
+      "iot2->iot1 ipv4": {
+        "ping": true,
+        "http_identity": "iot1",
+        "http_ok": true
+      },
+      "iot2->iot1 ipv6": {
+        "ping": true,
+        "http_identity": "iot1",
+        "http_ok": true
+      }
+    },
+    "override": {},
+    "accepted_path": "primary",
+    "monitor": {
+      "failures": 0,
+      "attempts": 0,
+      "last_attempt": 1798306213.6609619,
+      "operator_restored_at": 1798306267.3873072
+    },
+    "plan": {
+      "changes": [],
+      "rebuild_required": [],
+      "effective_path": "primary",
+      "intent_hash": "18eca4d7af994ba674660587b3d62b49ed444db7ad4a1a53f93af9ef61fa3411",
+      "override": {},
+      "transition": {
+        "unfinished": false,
+        "inconsistent": false,
+        "observed_routes": {
+          "edge1": {
+            "ipv4": {
+              "destination": "10.40.0.12",
+              "source": "10.40.0.11",
+              "device": "l1",
+              "gateway": "10.40.20.2",
+              "path": "primary",
+              "error": null
+            },
+            "ipv6": {
+              "destination": "fd00:3540::12",
+              "source": "fd00:3540::11",
+              "device": "l1",
+              "gateway": "fd00:3540:20:1::2",
+              "path": "primary",
+              "error": null
+            }
+          },
+          "edge2": {
+            "ipv4": {
+              "destination": "10.40.0.11",
+              "source": "10.40.0.12",
+              "device": "l2",
+              "gateway": "10.40.20.5",
+              "path": "primary",
+              "error": null
+            },
+            "ipv6": {
+              "destination": "fd00:3540::11",
+              "source": "fd00:3540::12",
+              "device": "l2",
+              "gateway": "fd00:3540:20:2::1",
+              "path": "primary",
+              "error": null
+            }
+          }
+        },
+        "observed_path": "primary",
+        "operation": {
+          "id": "a6db0d7a4be9459e89249ca73dccce0e",
+          "created_at": 1798306243.3032935,
+          "phase": "committed",
+          "reason": "requested path change",
+          "previous": {
+            "intent": {
+              "underlay": {
+                "mtu": 1500,
+                "active_path": "primary",
+                "routers": [
+                  {
+                    "name": "edge1",
+                    "ipv4": "10.40.0.11/32",
+                    "ipv6": "fd00:3540:0::11/128"
+                  },
+                  {
+                    "name": "edge2",
+                    "ipv4": "10.40.0.12/32",
+                    "ipv6": "fd00:3540:0::12/128"
+                  },
+                  {
+                    "name": "core1",
+                    "ipv4": "10.40.0.21/32",
+                    "ipv6": "fd00:3540:0::21/128"
+                  },
+                  {
+                    "name": "core2",
+                    "ipv4": "10.40.0.22/32",
+                    "ipv6": "fd00:3540:0::22/128"
+                  }
+                ],
+                "links": [
+                  {
+                    "name": "l1",
+                    "a": "edge1",
+                    "b": "core1",
+                    "a4": "10.40.20.1/30",
+                    "b4": "10.40.20.2/30",
+                    "a6": "fd00:3540:20:1::1/64",
+                    "b6": "fd00:3540:20:1::2/64"
+                  },
+                  {
+                    "name": "l2",
+                    "a": "core1",
+                    "b": "edge2",
+                    "a4": "10.40.20.5/30",
+                    "b4": "10.40.20.6/30",
+                    "a6": "fd00:3540:20:2::1/64",
+                    "b6": "fd00:3540:20:2::2/64"
+                  },
+                  {
+                    "name": "l3",
+                    "a": "edge1",
+                    "b": "core2",
+                    "a4": "10.40.20.9/30",
+                    "b4": "10.40.20.10/30",
+                    "a6": "fd00:3540:20:3::1/64",
+                    "b6": "fd00:3540:20:3::2/64"
+                  },
+                  {
+                    "name": "l4",
+                    "a": "core2",
+                    "b": "edge2",
+                    "a4": "10.40.20.13/30",
+                    "b4": "10.40.20.14/30",
+                    "a6": "fd00:3540:20:4::1/64",
+                    "b6": "fd00:3540:20:4::2/64"
+                  }
+                ]
+              },
+              "overlay": {
+                "mtu": 1450,
+                "port": 4789
+              },
+              "tenants": [
+                {
+                  "name": "startup",
+                  "vni": 40100,
+                  "subnet4": "10.40.100.0/24",
+                  "subnet6": "fd00:3540:100::/64",
+                  "endpoints": [
+                    {
+                      "name": "st1",
+                      "floor": 1,
+                      "ipv4": "10.40.100.11/24",
+                      "ipv6": "fd00:3540:100::11/64"
+                    },
+                    {
+                      "name": "st2",
+                      "floor": 2,
+                      "ipv4": "10.40.100.12/24",
+                      "ipv6": "fd00:3540:100::12/64"
+                    }
+                  ]
+                },
+                {
+                  "name": "research",
+                  "vni": 40200,
+                  "subnet4": "10.40.100.0/24",
+                  "subnet6": "fd00:3540:100::/64",
+                  "endpoints": [
+                    {
+                      "name": "rs1",
+                      "floor": 1,
+                      "ipv4": "10.40.100.11/24",
+                      "ipv6": "fd00:3540:100::11/64"
+                    },
+                    {
+                      "name": "rs2",
+                      "floor": 2,
+                      "ipv4": "10.40.100.12/24",
+                      "ipv6": "fd00:3540:100::12/64"
+                    }
+                  ]
+                },
+                {
+                  "name": "building",
+                  "vni": 40300,
+                  "subnet4": "10.40.200.0/24",
+                  "subnet6": "fd00:3540:200::/64",
+                  "endpoints": [
+                    {
+                      "name": "iot1",
+                      "floor": 1,
+                      "ipv4": "10.40.200.11/24",
+                      "ipv6": "fd00:3540:200::11/64"
+                    },
+                    {
+                      "name": "iot2",
+                      "floor": 2,
+                      "ipv4": "10.40.200.12/24",
+                      "ipv6": "fd00:3540:200::12/64"
+                    }
+                  ]
+                }
+              ],
+              "policy": {
+                "backend": "nft",
+                "permit_tcp": [
+                  80,
+                  5201
+                ],
+                "deny_tcp": [
+                  8080
+                ],
+                "allow_icmp": true
+              },
+              "monitoring": {
+                "interval": 2,
+                "failures": 3,
+                "cooldown": 60,
+                "max_attempts": 1,
+                "automatic": true
+              }
+            },
+            "intent_hash": "18eca4d7af994ba674660587b3d62b49ed444db7ad4a1a53f93af9ef61fa3411",
+            "override": {
+              "path": "backup",
+              "reason": "primary failure",
+              "time": 1798306213.6609619
+            },
+            "path": "backup"
+          },
+          "target": {
+            "intent": {
+              "underlay": {
+                "mtu": 1500,
+                "active_path": "primary",
+                "routers": [
+                  {
+                    "name": "edge1",
+                    "ipv4": "10.40.0.11/32",
+                    "ipv6": "fd00:3540:0::11/128"
+                  },
+                  {
+                    "name": "edge2",
+                    "ipv4": "10.40.0.12/32",
+                    "ipv6": "fd00:3540:0::12/128"
+                  },
+                  {
+                    "name": "core1",
+                    "ipv4": "10.40.0.21/32",
+                    "ipv6": "fd00:3540:0::21/128"
+                  },
+                  {
+                    "name": "core2",
+                    "ipv4": "10.40.0.22/32",
+                    "ipv6": "fd00:3540:0::22/128"
+                  }
+                ],
+                "links": [
+                  {
+                    "name": "l1",
+                    "a": "edge1",
+                    "b": "core1",
+                    "a4": "10.40.20.1/30",
+                    "b4": "10.40.20.2/30",
+                    "a6": "fd00:3540:20:1::1/64",
+                    "b6": "fd00:3540:20:1::2/64"
+                  },
+                  {
+                    "name": "l2",
+                    "a": "core1",
+                    "b": "edge2",
+                    "a4": "10.40.20.5/30",
+                    "b4": "10.40.20.6/30",
+                    "a6": "fd00:3540:20:2::1/64",
+                    "b6": "fd00:3540:20:2::2/64"
+                  },
+                  {
+                    "name": "l3",
+                    "a": "edge1",
+                    "b": "core2",
+                    "a4": "10.40.20.9/30",
+                    "b4": "10.40.20.10/30",
+                    "a6": "fd00:3540:20:3::1/64",
+                    "b6": "fd00:3540:20:3::2/64"
+                  },
+                  {
+                    "name": "l4",
+                    "a": "core2",
+                    "b": "edge2",
+                    "a4": "10.40.20.13/30",
+                    "b4": "10.40.20.14/30",
+                    "a6": "fd00:3540:20:4::1/64",
+                    "b6": "fd00:3540:20:4::2/64"
+                  }
+                ]
+              },
+              "overlay": {
+                "mtu": 1450,
+                "port": 4789
+              },
+              "tenants": [
+                {
+                  "name": "startup",
+                  "vni": 40100,
+                  "subnet4": "10.40.100.0/24",
+                  "subnet6": "fd00:3540:100::/64",
+                  "endpoints": [
+                    {
+                      "name": "st1",
+                      "floor": 1,
+                      "ipv4": "10.40.100.11/24",
+                      "ipv6": "fd00:3540:100::11/64"
+                    },
+                    {
+                      "name": "st2",
+                      "floor": 2,
+                      "ipv4": "10.40.100.12/24",
+                      "ipv6": "fd00:3540:100::12/64"
+                    }
+                  ]
+                },
+                {
+                  "name": "research",
+                  "vni": 40200,
+                  "subnet4": "10.40.100.0/24",
+                  "subnet6": "fd00:3540:100::/64",
+                  "endpoints": [
+                    {
+                      "name": "rs1",
+                      "floor": 1,
+                      "ipv4": "10.40.100.11/24",
+                      "ipv6": "fd00:3540:100::11/64"
+                    },
+                    {
+                      "name": "rs2",
+                      "floor": 2,
+                      "ipv4": "10.40.100.12/24",
+                      "ipv6": "fd00:3540:100::12/64"
+                    }
+                  ]
+                },
+                {
+                  "name": "building",
+                  "vni": 40300,
+                  "subnet4": "10.40.200.0/24",
+                  "subnet6": "fd00:3540:200::/64",
+                  "endpoints": [
+                    {
+                      "name": "iot1",
+                      "floor": 1,
+                      "ipv4": "10.40.200.11/24",
+                      "ipv6": "fd00:3540:200::11/64"
+                    },
+                    {
+                      "name": "iot2",
+                      "floor": 2,
+                      "ipv4": "10.40.200.12/24",
+                      "ipv6": "fd00:3540:200::12/64"
+                    }
+                  ]
+                }
+              ],
+              "policy": {
+                "backend": "nft",
+                "permit_tcp": [
+                  80,
+                  5201
+                ],
+                "deny_tcp": [
+                  8080
+                ],
+                "allow_icmp": true
+              },
+              "monitoring": {
+                "interval": 2,
+                "failures": 3,
+                "cooldown": 60,
+                "max_attempts": 1,
+                "automatic": true
+              }
+            },
+            "intent_hash": "18eca4d7af994ba674660587b3d62b49ed444db7ad4a1a53f93af9ef61fa3411",
+            "override": {},
+            "path": "primary"
+          },
+          "completed_changes": [
+            {
+              "kind": "routes",
+              "namespace": "edge1"
+            },
+            {
+              "kind": "routes",
+              "namespace": "edge2"
+            }
+          ],
+          "verification": {
+            "state_faults": [],
+            "traffic": {
+              "startup-ipv4": true,
+              "startup-ipv4-reverse": true,
+              "startup-ipv6": true,
+              "startup-ipv6-reverse": true,
+              "research-ipv4": true,
+              "research-ipv4-reverse": true,
+              "research-ipv6": true,
+              "research-ipv6-reverse": true,
+              "building-ipv4": true,
+              "building-ipv4-reverse": true,
+              "building-ipv6": true,
+              "building-ipv6-reverse": true
+            },
+            "observed_routes": {
+              "edge1": {
+                "ipv4": {
+                  "destination": "10.40.0.12",
+                  "source": "10.40.0.11",
+                  "device": "l1",
+                  "gateway": "10.40.20.2",
+                  "path": "primary",
+                  "error": null
+                },
+                "ipv6": {
+                  "destination": "fd00:3540::12",
+                  "source": "fd00:3540::11",
+                  "device": "l1",
+                  "gateway": "fd00:3540:20:1::2",
+                  "path": "primary",
+                  "error": null
+                }
+              },
+              "edge2": {
+                "ipv4": {
+                  "destination": "10.40.0.11",
+                  "source": "10.40.0.12",
+                  "device": "l2",
+                  "gateway": "10.40.20.5",
+                  "path": "primary",
+                  "error": null
+                },
+                "ipv6": {
+                  "destination": "fd00:3540::11",
+                  "source": "fd00:3540::12",
+                  "device": "l2",
+                  "gateway": "fd00:3540:20:2::1",
+                  "path": "primary",
+                  "error": null
+                }
+              }
+            },
+            "health": {
+              "primary": {
+                "available": true,
+                "rtt_ms": 0.024
+              },
+              "backup": {
+                "available": true,
+                "rtt_ms": 0.022
+              }
+            },
+            "services": {
+              "st1->st2-ipv4": true,
+              "st1->st2-ipv6": true,
+              "rs1->rs2-ipv4": true,
+              "rs1->rs2-ipv6": true,
+              "rs2->rs1-ipv4": true,
+              "rs2->rs1-ipv6": true
+            },
+            "passed": true
+          },
+          "recovery": {},
+          "monitor_sample": null,
+          "updated_at": 1798306245.1087828,
+          "selected_path": "primary",
+          "error": null,
+          "committed_at": 1798306245.1087816
+        }
+      },
+      "offline_interfaces": []
+    }
+  },
+  "fault_started_at": 1798306278.1533546,
+  "interruption": {
+    "time": 1798306287.4155586,
+    "pid": 73235,
+    "next_write": [
+      "edge2",
+      "route",
+      "replace",
+      "10.40.0.11/32",
+      "via",
+      "10.40.20.13",
+      "dev",
+      "l4"
+    ],
+    "apply_plan": {
+      "changes": [
+        {
+          "kind": "routes",
+          "namespace": "edge1"
+        },
+        {
+          "kind": "routes",
+          "namespace": "edge2"
+        }
+      ],
+      "rebuild_required": [],
+      "effective_path": "backup",
+      "intent_hash": "18eca4d7af994ba674660587b3d62b49ed444db7ad4a1a53f93af9ef61fa3411",
+      "override": {
+        "path": "backup",
+        "reason": "primary failure",
+        "time": 1798306284.1187668
+      },
+      "transition": {
+        "unfinished": true,
+        "inconsistent": false,
+        "observed_routes": {
+          "edge1": {
+            "ipv4": {
+              "destination": "10.40.0.12",
+              "source": "10.40.0.11",
+              "device": "l1",
+              "gateway": "10.40.20.2",
+              "path": "primary",
+              "error": null
+            },
+            "ipv6": {
+              "destination": "fd00:3540::12",
+              "source": "fd00:3540::11",
+              "device": "l1",
+              "gateway": "fd00:3540:20:1::2",
+              "path": "primary",
+              "error": null
+            }
+          },
+          "edge2": {
+            "ipv4": {
+              "destination": "10.40.0.11",
+              "source": "10.40.0.12",
+              "device": "l2",
+              "gateway": "10.40.20.5",
+              "path": "primary",
+              "error": null
+            },
+            "ipv6": {
+              "destination": "fd00:3540::11",
+              "source": "fd00:3540::12",
+              "device": "l2",
+              "gateway": "fd00:3540:20:2::1",
+              "path": "primary",
+              "error": null
+            }
+          }
+        },
+        "observed_path": "primary",
+        "operation": {
+          "id": "695d7c94afd44a0189cdc2bd7ffc1ab2",
+          "created_at": 1798306285.9794219,
+          "phase": "pending",
+          "reason": "primary failure",
+          "previous": {
+            "intent": {
+              "underlay": {
+                "mtu": 1500,
+                "active_path": "primary",
+                "routers": [
+                  {
+                    "name": "edge1",
+                    "ipv4": "10.40.0.11/32",
+                    "ipv6": "fd00:3540:0::11/128"
+                  },
+                  {
+                    "name": "edge2",
+                    "ipv4": "10.40.0.12/32",
+                    "ipv6": "fd00:3540:0::12/128"
+                  },
+                  {
+                    "name": "core1",
+                    "ipv4": "10.40.0.21/32",
+                    "ipv6": "fd00:3540:0::21/128"
+                  },
+                  {
+                    "name": "core2",
+                    "ipv4": "10.40.0.22/32",
+                    "ipv6": "fd00:3540:0::22/128"
+                  }
+                ],
+                "links": [
+                  {
+                    "name": "l1",
+                    "a": "edge1",
+                    "b": "core1",
+                    "a4": "10.40.20.1/30",
+                    "b4": "10.40.20.2/30",
+                    "a6": "fd00:3540:20:1::1/64",
+                    "b6": "fd00:3540:20:1::2/64"
+                  },
+                  {
+                    "name": "l2",
+                    "a": "core1",
+                    "b": "edge2",
+                    "a4": "10.40.20.5/30",
+                    "b4": "10.40.20.6/30",
+                    "a6": "fd00:3540:20:2::1/64",
+                    "b6": "fd00:3540:20:2::2/64"
+                  },
+                  {
+                    "name": "l3",
+                    "a": "edge1",
+                    "b": "core2",
+                    "a4": "10.40.20.9/30",
+                    "b4": "10.40.20.10/30",
+                    "a6": "fd00:3540:20:3::1/64",
+                    "b6": "fd00:3540:20:3::2/64"
+                  },
+                  {
+                    "name": "l4",
+                    "a": "core2",
+                    "b": "edge2",
+                    "a4": "10.40.20.13/30",
+                    "b4": "10.40.20.14/30",
+                    "a6": "fd00:3540:20:4::1/64",
+                    "b6": "fd00:3540:20:4::2/64"
+                  }
+                ]
+              },
+              "overlay": {
+                "mtu": 1450,
+                "port": 4789
+              },
+              "tenants": [
+                {
+                  "name": "startup",
+                  "vni": 40100,
+                  "subnet4": "10.40.100.0/24",
+                  "subnet6": "fd00:3540:100::/64",
+                  "endpoints": [
+                    {
+                      "name": "st1",
+                      "floor": 1,
+                      "ipv4": "10.40.100.11/24",
+                      "ipv6": "fd00:3540:100::11/64"
+                    },
+                    {
+                      "name": "st2",
+                      "floor": 2,
+                      "ipv4": "10.40.100.12/24",
+                      "ipv6": "fd00:3540:100::12/64"
+                    }
+                  ]
+                },
+                {
+                  "name": "research",
+                  "vni": 40200,
+                  "subnet4": "10.40.100.0/24",
+                  "subnet6": "fd00:3540:100::/64",
+                  "endpoints": [
+                    {
+                      "name": "rs1",
+                      "floor": 1,
+                      "ipv4": "10.40.100.11/24",
+                      "ipv6": "fd00:3540:100::11/64"
+                    },
+                    {
+                      "name": "rs2",
+                      "floor": 2,
+                      "ipv4": "10.40.100.12/24",
+                      "ipv6": "fd00:3540:100::12/64"
+                    }
+                  ]
+                },
+                {
+                  "name": "building",
+                  "vni": 40300,
+                  "subnet4": "10.40.200.0/24",
+                  "subnet6": "fd00:3540:200::/64",
+                  "endpoints": [
+                    {
+                      "name": "iot1",
+                      "floor": 1,
+                      "ipv4": "10.40.200.11/24",
+                      "ipv6": "fd00:3540:200::11/64"
+                    },
+                    {
+                      "name": "iot2",
+                      "floor": 2,
+                      "ipv4": "10.40.200.12/24",
+                      "ipv6": "fd00:3540:200::12/64"
+                    }
+                  ]
+                }
+              ],
+              "policy": {
+                "backend": "nft",
+                "permit_tcp": [
+                  80,
+                  5201
+                ],
+                "deny_tcp": [
+                  8080
+                ],
+                "allow_icmp": true
+              },
+              "monitoring": {
+                "interval": 2,
+                "failures": 3,
+                "cooldown": 60,
+                "max_attempts": 1,
+                "automatic": true
+              }
+            },
+            "intent_hash": "18eca4d7af994ba674660587b3d62b49ed444db7ad4a1a53f93af9ef61fa3411",
+            "override": {},
+            "path": "primary"
+          },
+          "target": {
+            "intent": {
+              "underlay": {
+                "mtu": 1500,
+                "active_path": "primary",
+                "routers": [
+                  {
+                    "name": "edge1",
+                    "ipv4": "10.40.0.11/32",
+                    "ipv6": "fd00:3540:0::11/128"
+                  },
+                  {
+                    "name": "edge2",
+                    "ipv4": "10.40.0.12/32",
+                    "ipv6": "fd00:3540:0::12/128"
+                  },
+                  {
+                    "name": "core1",
+                    "ipv4": "10.40.0.21/32",
+                    "ipv6": "fd00:3540:0::21/128"
+                  },
+                  {
+                    "name": "core2",
+                    "ipv4": "10.40.0.22/32",
+                    "ipv6": "fd00:3540:0::22/128"
+                  }
+                ],
+                "links": [
+                  {
+                    "name": "l1",
+                    "a": "edge1",
+                    "b": "core1",
+                    "a4": "10.40.20.1/30",
+                    "b4": "10.40.20.2/30",
+                    "a6": "fd00:3540:20:1::1/64",
+                    "b6": "fd00:3540:20:1::2/64"
+                  },
+                  {
+                    "name": "l2",
+                    "a": "core1",
+                    "b": "edge2",
+                    "a4": "10.40.20.5/30",
+                    "b4": "10.40.20.6/30",
+                    "a6": "fd00:3540:20:2::1/64",
+                    "b6": "fd00:3540:20:2::2/64"
+                  },
+                  {
+                    "name": "l3",
+                    "a": "edge1",
+                    "b": "core2",
+                    "a4": "10.40.20.9/30",
+                    "b4": "10.40.20.10/30",
+                    "a6": "fd00:3540:20:3::1/64",
+                    "b6": "fd00:3540:20:3::2/64"
+                  },
+                  {
+                    "name": "l4",
+                    "a": "core2",
+                    "b": "edge2",
+                    "a4": "10.40.20.13/30",
+                    "b4": "10.40.20.14/30",
+                    "a6": "fd00:3540:20:4::1/64",
+                    "b6": "fd00:3540:20:4::2/64"
+                  }
+                ]
+              },
+              "overlay": {
+                "mtu": 1450,
+                "port": 4789
+              },
+              "tenants": [
+                {
+                  "name": "startup",
+                  "vni": 40100,
+                  "subnet4": "10.40.100.0/24",
+                  "subnet6": "fd00:3540:100::/64",
+                  "endpoints": [
+                    {
+                      "name": "st1",
+                      "floor": 1,
+                      "ipv4": "10.40.100.11/24",
+                      "ipv6": "fd00:3540:100::11/64"
+                    },
+                    {
+                      "name": "st2",
+                      "floor": 2,
+                      "ipv4": "10.40.100.12/24",
+                      "ipv6": "fd00:3540:100::12/64"
+                    }
+                  ]
+                },
+                {
+                  "name": "research",
+                  "vni": 40200,
+                  "subnet4": "10.40.100.0/24",
+                  "subnet6": "fd00:3540:100::/64",
+                  "endpoints": [
+                    {
+                      "name": "rs1",
+                      "floor": 1,
+                      "ipv4": "10.40.100.11/24",
+                      "ipv6": "fd00:3540:100::11/64"
+                    },
+                    {
+                      "name": "rs2",
+                      "floor": 2,
+                      "ipv4": "10.40.100.12/24",
+                      "ipv6": "fd00:3540:100::12/64"
+                    }
+                  ]
+                },
+                {
+                  "name": "building",
+                  "vni": 40300,
+                  "subnet4": "10.40.200.0/24",
+                  "subnet6": "fd00:3540:200::/64",
+                  "endpoints": [
+                    {
+                      "name": "iot1",
+                      "floor": 1,
+                      "ipv4": "10.40.200.11/24",
+                      "ipv6": "fd00:3540:200::11/64"
+                    },
+                    {
+                      "name": "iot2",
+                      "floor": 2,
+                      "ipv4": "10.40.200.12/24",
+                      "ipv6": "fd00:3540:200::12/64"
+                    }
+                  ]
+                }
+              ],
+              "policy": {
+                "backend": "nft",
+                "permit_tcp": [
+                  80,
+                  5201
+                ],
+                "deny_tcp": [
+                  8080
+                ],
+                "allow_icmp": true
+              },
+              "monitoring": {
+                "interval": 2,
+                "failures": 3,
+                "cooldown": 60,
+                "max_attempts": 1,
+                "automatic": true
+              }
+            },
+            "intent_hash": "18eca4d7af994ba674660587b3d62b49ed444db7ad4a1a53f93af9ef61fa3411",
+            "override": {
+              "path": "backup",
+              "reason": "primary failure",
+              "time": 1798306284.1187668
+            },
+            "path": "backup"
+          },
+          "completed_changes": [],
+          "verification": null,
+          "recovery": {},
+          "monitor_sample": {
+            "failures": 3,
+            "attempts": 1,
+            "last_attempt": 1798306284.1187668,
+            "operator_restored_at": 1798306267.3873072,
+            "time": 1798306284.1187668,
+            "paths": {
+              "primary": {
+                "available": false,
+                "rtt_ms": null
+              },
+              "backup": {
+                "available": true,
+                "rtt_ms": 0.085
+              }
+            },
+            "action": "switch_backup",
+            "incident": true,
+            "operation_id": "695d7c94afd44a0189cdc2bd7ffc1ab2"
+          },
+          "updated_at": 1798306286.2911065
+        }
+      },
+      "offline_interfaces": [
+        "core1/l1"
+      ]
+    }
+  },
+  "writer_stopped": "State:\tT (stopped)",
+  "polls": [
+    {
+      "action": "healthy",
+      "paths": {
+        "primary": {
+          "available": true,
+          "rtt_ms": 0.037
+        },
+        "backup": {
+          "available": true,
+          "rtt_ms": 0.035
+        }
+      },
+      "interface_counters": {
+        "l1": {
+          "rx": {
+            "bytes": 102067709,
+            "packets": 808474,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 57524539574,
+            "packets": 1699542,
+            "errors": 0,
+            "dropped": 331,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        },
+        "l3": {
+          "rx": {
+            "bytes": 295666,
+            "packets": 2202,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 330614,
+            "packets": 2482,
+            "errors": 0,
+            "dropped": 48,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        }
+      },
+      "sample_started_at": 1798306278.114267,
+      "decision_at": 1798306278.1286325
+    },
+    {
+      "action": "transient",
+      "paths": {
+        "primary": {
+          "available": false,
+          "rtt_ms": null
+        },
+        "backup": {
+          "available": true,
+          "rtt_ms": 0.042
+        }
+      },
+      "interface_counters": {
+        "l1": {
+          "rx": {
+            "bytes": 102067709,
+            "packets": 808474,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 57524539574,
+            "packets": 1699542,
+            "errors": 0,
+            "dropped": 333,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        },
+        "l3": {
+          "rx": {
+            "bytes": 295806,
+            "packets": 2204,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 330754,
+            "packets": 2484,
+            "errors": 0,
+            "dropped": 48,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        }
+      },
+      "sample_started_at": 1798306280.1184285,
+      "decision_at": 1798306281.1364217
+    },
+    {
+      "action": "transient",
+      "paths": {
+        "primary": {
+          "available": false,
+          "rtt_ms": null
+        },
+        "backup": {
+          "available": true,
+          "rtt_ms": 0.059
+        }
+      },
+      "interface_counters": {
+        "l1": {
+          "rx": {
+            "bytes": 102067709,
+            "packets": 808474,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 57524539574,
+            "packets": 1699542,
+            "errors": 0,
+            "dropped": 334,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        },
+        "l3": {
+          "rx": {
+            "bytes": 295904,
+            "packets": 2205,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 330852,
+            "packets": 2485,
+            "errors": 0,
+            "dropped": 48,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        }
+      },
+      "sample_started_at": 1798306282.1186936,
+      "decision_at": 1798306282.347848
+    }
+  ],
+  "threshold_sample": {
+    "failures": 3,
+    "attempts": 1,
+    "last_attempt": 1798306284.1187668,
+    "operator_restored_at": 1798306267.3873072,
+    "time": 1798306284.1187668,
+    "paths": {
+      "primary": {
+        "available": false,
+        "rtt_ms": null
+      },
+      "backup": {
+        "available": true,
+        "rtt_ms": 0.085
+      }
+    },
+    "action": "switch_backup",
+    "incident": true,
+    "operation_id": "695d7c94afd44a0189cdc2bd7ffc1ab2"
+  },
+  "journal_at_stop": {
+    "id": "695d7c94afd44a0189cdc2bd7ffc1ab2",
+    "created_at": 1798306285.9794219,
+    "phase": "applying",
+    "reason": "primary failure",
+    "previous": {
+      "intent": {
+        "underlay": {
+          "mtu": 1500,
+          "active_path": "primary",
+          "routers": [
+            {
+              "name": "edge1",
+              "ipv4": "10.40.0.11/32",
+              "ipv6": "fd00:3540:0::11/128"
+            },
+            {
+              "name": "edge2",
+              "ipv4": "10.40.0.12/32",
+              "ipv6": "fd00:3540:0::12/128"
+            },
+            {
+              "name": "core1",
+              "ipv4": "10.40.0.21/32",
+              "ipv6": "fd00:3540:0::21/128"
+            },
+            {
+              "name": "core2",
+              "ipv4": "10.40.0.22/32",
+              "ipv6": "fd00:3540:0::22/128"
+            }
+          ],
+          "links": [
+            {
+              "name": "l1",
+              "a": "edge1",
+              "b": "core1",
+              "a4": "10.40.20.1/30",
+              "b4": "10.40.20.2/30",
+              "a6": "fd00:3540:20:1::1/64",
+              "b6": "fd00:3540:20:1::2/64"
+            },
+            {
+              "name": "l2",
+              "a": "core1",
+              "b": "edge2",
+              "a4": "10.40.20.5/30",
+              "b4": "10.40.20.6/30",
+              "a6": "fd00:3540:20:2::1/64",
+              "b6": "fd00:3540:20:2::2/64"
+            },
+            {
+              "name": "l3",
+              "a": "edge1",
+              "b": "core2",
+              "a4": "10.40.20.9/30",
+              "b4": "10.40.20.10/30",
+              "a6": "fd00:3540:20:3::1/64",
+              "b6": "fd00:3540:20:3::2/64"
+            },
+            {
+              "name": "l4",
+              "a": "core2",
+              "b": "edge2",
+              "a4": "10.40.20.13/30",
+              "b4": "10.40.20.14/30",
+              "a6": "fd00:3540:20:4::1/64",
+              "b6": "fd00:3540:20:4::2/64"
+            }
+          ]
+        },
+        "overlay": {
+          "mtu": 1450,
+          "port": 4789
+        },
+        "tenants": [
+          {
+            "name": "startup",
+            "vni": 40100,
+            "subnet4": "10.40.100.0/24",
+            "subnet6": "fd00:3540:100::/64",
+            "endpoints": [
+              {
+                "name": "st1",
+                "floor": 1,
+                "ipv4": "10.40.100.11/24",
+                "ipv6": "fd00:3540:100::11/64"
+              },
+              {
+                "name": "st2",
+                "floor": 2,
+                "ipv4": "10.40.100.12/24",
+                "ipv6": "fd00:3540:100::12/64"
+              }
+            ]
+          },
+          {
+            "name": "research",
+            "vni": 40200,
+            "subnet4": "10.40.100.0/24",
+            "subnet6": "fd00:3540:100::/64",
+            "endpoints": [
+              {
+                "name": "rs1",
+                "floor": 1,
+                "ipv4": "10.40.100.11/24",
+                "ipv6": "fd00:3540:100::11/64"
+              },
+              {
+                "name": "rs2",
+                "floor": 2,
+                "ipv4": "10.40.100.12/24",
+                "ipv6": "fd00:3540:100::12/64"
+              }
+            ]
+          },
+          {
+            "name": "building",
+            "vni": 40300,
+            "subnet4": "10.40.200.0/24",
+            "subnet6": "fd00:3540:200::/64",
+            "endpoints": [
+              {
+                "name": "iot1",
+                "floor": 1,
+                "ipv4": "10.40.200.11/24",
+                "ipv6": "fd00:3540:200::11/64"
+              },
+              {
+                "name": "iot2",
+                "floor": 2,
+                "ipv4": "10.40.200.12/24",
+                "ipv6": "fd00:3540:200::12/64"
+              }
+            ]
+          }
+        ],
+        "policy": {
+          "backend": "nft",
+          "permit_tcp": [
+            80,
+            5201
+          ],
+          "deny_tcp": [
+            8080
+          ],
+          "allow_icmp": true
+        },
+        "monitoring": {
+          "interval": 2,
+          "failures": 3,
+          "cooldown": 60,
+          "max_attempts": 1,
+          "automatic": true
+        }
+      },
+      "intent_hash": "18eca4d7af994ba674660587b3d62b49ed444db7ad4a1a53f93af9ef61fa3411",
+      "override": {},
+      "path": "primary"
+    },
+    "target": {
+      "intent": {
+        "underlay": {
+          "mtu": 1500,
+          "active_path": "primary",
+          "routers": [
+            {
+              "name": "edge1",
+              "ipv4": "10.40.0.11/32",
+              "ipv6": "fd00:3540:0::11/128"
+            },
+            {
+              "name": "edge2",
+              "ipv4": "10.40.0.12/32",
+              "ipv6": "fd00:3540:0::12/128"
+            },
+            {
+              "name": "core1",
+              "ipv4": "10.40.0.21/32",
+              "ipv6": "fd00:3540:0::21/128"
+            },
+            {
+              "name": "core2",
+              "ipv4": "10.40.0.22/32",
+              "ipv6": "fd00:3540:0::22/128"
+            }
+          ],
+          "links": [
+            {
+              "name": "l1",
+              "a": "edge1",
+              "b": "core1",
+              "a4": "10.40.20.1/30",
+              "b4": "10.40.20.2/30",
+              "a6": "fd00:3540:20:1::1/64",
+              "b6": "fd00:3540:20:1::2/64"
+            },
+            {
+              "name": "l2",
+              "a": "core1",
+              "b": "edge2",
+              "a4": "10.40.20.5/30",
+              "b4": "10.40.20.6/30",
+              "a6": "fd00:3540:20:2::1/64",
+              "b6": "fd00:3540:20:2::2/64"
+            },
+            {
+              "name": "l3",
+              "a": "edge1",
+              "b": "core2",
+              "a4": "10.40.20.9/30",
+              "b4": "10.40.20.10/30",
+              "a6": "fd00:3540:20:3::1/64",
+              "b6": "fd00:3540:20:3::2/64"
+            },
+            {
+              "name": "l4",
+              "a": "core2",
+              "b": "edge2",
+              "a4": "10.40.20.13/30",
+              "b4": "10.40.20.14/30",
+              "a6": "fd00:3540:20:4::1/64",
+              "b6": "fd00:3540:20:4::2/64"
+            }
+          ]
+        },
+        "overlay": {
+          "mtu": 1450,
+          "port": 4789
+        },
+        "tenants": [
+          {
+            "name": "startup",
+            "vni": 40100,
+            "subnet4": "10.40.100.0/24",
+            "subnet6": "fd00:3540:100::/64",
+            "endpoints": [
+              {
+                "name": "st1",
+                "floor": 1,
+                "ipv4": "10.40.100.11/24",
+                "ipv6": "fd00:3540:100::11/64"
+              },
+              {
+                "name": "st2",
+                "floor": 2,
+                "ipv4": "10.40.100.12/24",
+                "ipv6": "fd00:3540:100::12/64"
+              }
+            ]
+          },
+          {
+            "name": "research",
+            "vni": 40200,
+            "subnet4": "10.40.100.0/24",
+            "subnet6": "fd00:3540:100::/64",
+            "endpoints": [
+              {
+                "name": "rs1",
+                "floor": 1,
+                "ipv4": "10.40.100.11/24",
+                "ipv6": "fd00:3540:100::11/64"
+              },
+              {
+                "name": "rs2",
+                "floor": 2,
+                "ipv4": "10.40.100.12/24",
+                "ipv6": "fd00:3540:100::12/64"
+              }
+            ]
+          },
+          {
+            "name": "building",
+            "vni": 40300,
+            "subnet4": "10.40.200.0/24",
+            "subnet6": "fd00:3540:200::/64",
+            "endpoints": [
+              {
+                "name": "iot1",
+                "floor": 1,
+                "ipv4": "10.40.200.11/24",
+                "ipv6": "fd00:3540:200::11/64"
+              },
+              {
+                "name": "iot2",
+                "floor": 2,
+                "ipv4": "10.40.200.12/24",
+                "ipv6": "fd00:3540:200::12/64"
+              }
+            ]
+          }
+        ],
+        "policy": {
+          "backend": "nft",
+          "permit_tcp": [
+            80,
+            5201
+          ],
+          "deny_tcp": [
+            8080
+          ],
+          "allow_icmp": true
+        },
+        "monitoring": {
+          "interval": 2,
+          "failures": 3,
+          "cooldown": 60,
+          "max_attempts": 1,
+          "automatic": true
+        }
+      },
+      "intent_hash": "18eca4d7af994ba674660587b3d62b49ed444db7ad4a1a53f93af9ef61fa3411",
+      "override": {
+        "path": "backup",
+        "reason": "primary failure",
+        "time": 1798306284.1187668
+      },
+      "path": "backup"
+    },
+    "completed_changes": [
+      {
+        "kind": "routes",
+        "namespace": "edge1"
+      }
+    ],
+    "verification": null,
+    "recovery": {},
+    "monitor_sample": {
+      "failures": 3,
+      "attempts": 1,
+      "last_attempt": 1798306284.1187668,
+      "operator_restored_at": 1798306267.3873072,
+      "time": 1798306284.1187668,
+      "paths": {
+        "primary": {
+          "available": false,
+          "rtt_ms": null
+        },
+        "backup": {
+          "available": true,
+          "rtt_ms": 0.085
+        }
+      },
+      "action": "switch_backup",
+      "incident": true,
+      "operation_id": "695d7c94afd44a0189cdc2bd7ffc1ab2"
+    },
+    "updated_at": 1798306287.251629,
+    "selected_path": "backup",
+    "error": null
+  },
+  "writer_exit_code": -9,
+  "writer_killed_at": 1798306287.4720507,
+  "interrupted": {
+    "time": 1798306287.523252,
+    "routes": {
+      "edge1": {
+        "ipv4": [
+          {
+            "dst": "10.40.0.12",
+            "from": "10.40.0.11",
+            "gateway": "10.40.20.10",
+            "dev": "l3",
+            "flags": [],
+            "uid": 0,
+            "cache": []
+          }
+        ],
+        "ipv6": [
+          {
+            "dst": "fd00:3540::12",
+            "from": "fd00:3540::11",
+            "gateway": "fd00:3540:20:3::2",
+            "dev": "l3",
+            "prefsrc": "fd00:3540:20:3::1",
+            "metric": 1024,
+            "flags": [],
+            "pref": "medium"
+          }
+        ]
+      },
+      "edge2": {
+        "ipv4": [
+          {
+            "dst": "10.40.0.11",
+            "from": "10.40.0.12",
+            "gateway": "10.40.20.5",
+            "dev": "l2",
+            "flags": [],
+            "uid": 0,
+            "cache": []
+          }
+        ],
+        "ipv6": [
+          {
+            "dst": "fd00:3540::11",
+            "from": "fd00:3540::12",
+            "gateway": "fd00:3540:20:2::1",
+            "dev": "l2",
+            "prefsrc": "fd00:3540:20:2::2",
+            "metric": 1024,
+            "flags": [],
+            "pref": "medium"
+          }
+        ]
+      }
+    },
+    "health": {
+      "primary": {
+        "available": false,
+        "rtt_ms": null
+      },
+      "backup": {
+        "available": true,
+        "rtt_ms": 0.04
+      }
+    },
+    "traffic": {
+      "st1->st2 ipv4": {
+        "ping": false,
+        "http_identity": "",
+        "http_ok": false
+      },
+      "st1->st2 ipv6": {
+        "ping": false,
+        "http_identity": "",
+        "http_ok": false
+      },
+      "st2->st1 ipv4": {
+        "ping": false,
+        "http_identity": "",
+        "http_ok": false
+      },
+      "st2->st1 ipv6": {
+        "ping": false,
+        "http_identity": "",
+        "http_ok": false
+      },
+      "rs1->rs2 ipv4": {
+        "ping": false,
+        "http_identity": "",
+        "http_ok": false
+      },
+      "rs1->rs2 ipv6": {
+        "ping": false,
+        "http_identity": "",
+        "http_ok": false
+      },
+      "rs2->rs1 ipv4": {
+        "ping": false,
+        "http_identity": "",
+        "http_ok": false
+      },
+      "rs2->rs1 ipv6": {
+        "ping": false,
+        "http_identity": "",
+        "http_ok": false
+      },
+      "iot1->iot2 ipv4": {
+        "ping": false,
+        "http_identity": "",
+        "http_ok": false
+      },
+      "iot1->iot2 ipv6": {
+        "ping": false,
+        "http_identity": "",
+        "http_ok": false
+      },
+      "iot2->iot1 ipv4": {
+        "ping": false,
+        "http_identity": "",
+        "http_ok": false
+      },
+      "iot2->iot1 ipv6": {
+        "ping": false,
+        "http_identity": "",
+        "http_ok": false
+      }
+    },
+    "override": {},
+    "accepted_path": "primary",
+    "monitor": {
+      "failures": 3,
+      "attempts": 1,
+      "last_attempt": 1798306284.1187668,
+      "operator_restored_at": 1798306267.3873072,
+      "time": 1798306284.1187668,
+      "paths": {
+        "primary": {
+          "available": false,
+          "rtt_ms": null
+        },
+        "backup": {
+          "available": true,
+          "rtt_ms": 0.085
+        }
+      },
+      "action": "switch_backup",
+      "incident": true,
+      "operation_id": "695d7c94afd44a0189cdc2bd7ffc1ab2"
+    },
+    "plan": {
+      "changes": [
+        {
+          "kind": "routes",
+          "namespace": "edge1"
+        }
+      ],
+      "rebuild_required": [],
+      "effective_path": "primary",
+      "intent_hash": "18eca4d7af994ba674660587b3d62b49ed444db7ad4a1a53f93af9ef61fa3411",
+      "override": {},
+      "transition": {
+        "unfinished": true,
+        "inconsistent": true,
+        "observed_routes": {
+          "edge1": {
+            "ipv4": {
+              "destination": "10.40.0.12",
+              "source": "10.40.0.11",
+              "device": "l3",
+              "gateway": "10.40.20.10",
+              "path": "backup",
+              "error": null
+            },
+            "ipv6": {
+              "destination": "fd00:3540::12",
+              "source": "fd00:3540::11",
+              "device": "l3",
+              "gateway": "fd00:3540:20:3::2",
+              "path": "backup",
+              "error": null
+            }
+          },
+          "edge2": {
+            "ipv4": {
+              "destination": "10.40.0.11",
+              "source": "10.40.0.12",
+              "device": "l2",
+              "gateway": "10.40.20.5",
+              "path": "primary",
+              "error": null
+            },
+            "ipv6": {
+              "destination": "fd00:3540::11",
+              "source": "fd00:3540::12",
+              "device": "l2",
+              "gateway": "fd00:3540:20:2::1",
+              "path": "primary",
+              "error": null
+            }
+          }
+        },
+        "observed_path": null,
+        "operation": {
+          "id": "695d7c94afd44a0189cdc2bd7ffc1ab2",
+          "created_at": 1798306285.9794219,
+          "phase": "applying",
+          "reason": "primary failure",
+          "previous": {
+            "intent": {
+              "underlay": {
+                "mtu": 1500,
+                "active_path": "primary",
+                "routers": [
+                  {
+                    "name": "edge1",
+                    "ipv4": "10.40.0.11/32",
+                    "ipv6": "fd00:3540:0::11/128"
+                  },
+                  {
+                    "name": "edge2",
+                    "ipv4": "10.40.0.12/32",
+                    "ipv6": "fd00:3540:0::12/128"
+                  },
+                  {
+                    "name": "core1",
+                    "ipv4": "10.40.0.21/32",
+                    "ipv6": "fd00:3540:0::21/128"
+                  },
+                  {
+                    "name": "core2",
+                    "ipv4": "10.40.0.22/32",
+                    "ipv6": "fd00:3540:0::22/128"
+                  }
+                ],
+                "links": [
+                  {
+                    "name": "l1",
+                    "a": "edge1",
+                    "b": "core1",
+                    "a4": "10.40.20.1/30",
+                    "b4": "10.40.20.2/30",
+                    "a6": "fd00:3540:20:1::1/64",
+                    "b6": "fd00:3540:20:1::2/64"
+                  },
+                  {
+                    "name": "l2",
+                    "a": "core1",
+                    "b": "edge2",
+                    "a4": "10.40.20.5/30",
+                    "b4": "10.40.20.6/30",
+                    "a6": "fd00:3540:20:2::1/64",
+                    "b6": "fd00:3540:20:2::2/64"
+                  },
+                  {
+                    "name": "l3",
+                    "a": "edge1",
+                    "b": "core2",
+                    "a4": "10.40.20.9/30",
+                    "b4": "10.40.20.10/30",
+                    "a6": "fd00:3540:20:3::1/64",
+                    "b6": "fd00:3540:20:3::2/64"
+                  },
+                  {
+                    "name": "l4",
+                    "a": "core2",
+                    "b": "edge2",
+                    "a4": "10.40.20.13/30",
+                    "b4": "10.40.20.14/30",
+                    "a6": "fd00:3540:20:4::1/64",
+                    "b6": "fd00:3540:20:4::2/64"
+                  }
+                ]
+              },
+              "overlay": {
+                "mtu": 1450,
+                "port": 4789
+              },
+              "tenants": [
+                {
+                  "name": "startup",
+                  "vni": 40100,
+                  "subnet4": "10.40.100.0/24",
+                  "subnet6": "fd00:3540:100::/64",
+                  "endpoints": [
+                    {
+                      "name": "st1",
+                      "floor": 1,
+                      "ipv4": "10.40.100.11/24",
+                      "ipv6": "fd00:3540:100::11/64"
+                    },
+                    {
+                      "name": "st2",
+                      "floor": 2,
+                      "ipv4": "10.40.100.12/24",
+                      "ipv6": "fd00:3540:100::12/64"
+                    }
+                  ]
+                },
+                {
+                  "name": "research",
+                  "vni": 40200,
+                  "subnet4": "10.40.100.0/24",
+                  "subnet6": "fd00:3540:100::/64",
+                  "endpoints": [
+                    {
+                      "name": "rs1",
+                      "floor": 1,
+                      "ipv4": "10.40.100.11/24",
+                      "ipv6": "fd00:3540:100::11/64"
+                    },
+                    {
+                      "name": "rs2",
+                      "floor": 2,
+                      "ipv4": "10.40.100.12/24",
+                      "ipv6": "fd00:3540:100::12/64"
+                    }
+                  ]
+                },
+                {
+                  "name": "building",
+                  "vni": 40300,
+                  "subnet4": "10.40.200.0/24",
+                  "subnet6": "fd00:3540:200::/64",
+                  "endpoints": [
+                    {
+                      "name": "iot1",
+                      "floor": 1,
+                      "ipv4": "10.40.200.11/24",
+                      "ipv6": "fd00:3540:200::11/64"
+                    },
+                    {
+                      "name": "iot2",
+                      "floor": 2,
+                      "ipv4": "10.40.200.12/24",
+                      "ipv6": "fd00:3540:200::12/64"
+                    }
+                  ]
+                }
+              ],
+              "policy": {
+                "backend": "nft",
+                "permit_tcp": [
+                  80,
+                  5201
+                ],
+                "deny_tcp": [
+                  8080
+                ],
+                "allow_icmp": true
+              },
+              "monitoring": {
+                "interval": 2,
+                "failures": 3,
+                "cooldown": 60,
+                "max_attempts": 1,
+                "automatic": true
+              }
+            },
+            "intent_hash": "18eca4d7af994ba674660587b3d62b49ed444db7ad4a1a53f93af9ef61fa3411",
+            "override": {},
+            "path": "primary"
+          },
+          "target": {
+            "intent": {
+              "underlay": {
+                "mtu": 1500,
+                "active_path": "primary",
+                "routers": [
+                  {
+                    "name": "edge1",
+                    "ipv4": "10.40.0.11/32",
+                    "ipv6": "fd00:3540:0::11/128"
+                  },
+                  {
+                    "name": "edge2",
+                    "ipv4": "10.40.0.12/32",
+                    "ipv6": "fd00:3540:0::12/128"
+                  },
+                  {
+                    "name": "core1",
+                    "ipv4": "10.40.0.21/32",
+                    "ipv6": "fd00:3540:0::21/128"
+                  },
+                  {
+                    "name": "core2",
+                    "ipv4": "10.40.0.22/32",
+                    "ipv6": "fd00:3540:0::22/128"
+                  }
+                ],
+                "links": [
+                  {
+                    "name": "l1",
+                    "a": "edge1",
+                    "b": "core1",
+                    "a4": "10.40.20.1/30",
+                    "b4": "10.40.20.2/30",
+                    "a6": "fd00:3540:20:1::1/64",
+                    "b6": "fd00:3540:20:1::2/64"
+                  },
+                  {
+                    "name": "l2",
+                    "a": "core1",
+                    "b": "edge2",
+                    "a4": "10.40.20.5/30",
+                    "b4": "10.40.20.6/30",
+                    "a6": "fd00:3540:20:2::1/64",
+                    "b6": "fd00:3540:20:2::2/64"
+                  },
+                  {
+                    "name": "l3",
+                    "a": "edge1",
+                    "b": "core2",
+                    "a4": "10.40.20.9/30",
+                    "b4": "10.40.20.10/30",
+                    "a6": "fd00:3540:20:3::1/64",
+                    "b6": "fd00:3540:20:3::2/64"
+                  },
+                  {
+                    "name": "l4",
+                    "a": "core2",
+                    "b": "edge2",
+                    "a4": "10.40.20.13/30",
+                    "b4": "10.40.20.14/30",
+                    "a6": "fd00:3540:20:4::1/64",
+                    "b6": "fd00:3540:20:4::2/64"
+                  }
+                ]
+              },
+              "overlay": {
+                "mtu": 1450,
+                "port": 4789
+              },
+              "tenants": [
+                {
+                  "name": "startup",
+                  "vni": 40100,
+                  "subnet4": "10.40.100.0/24",
+                  "subnet6": "fd00:3540:100::/64",
+                  "endpoints": [
+                    {
+                      "name": "st1",
+                      "floor": 1,
+                      "ipv4": "10.40.100.11/24",
+                      "ipv6": "fd00:3540:100::11/64"
+                    },
+                    {
+                      "name": "st2",
+                      "floor": 2,
+                      "ipv4": "10.40.100.12/24",
+                      "ipv6": "fd00:3540:100::12/64"
+                    }
+                  ]
+                },
+                {
+                  "name": "research",
+                  "vni": 40200,
+                  "subnet4": "10.40.100.0/24",
+                  "subnet6": "fd00:3540:100::/64",
+                  "endpoints": [
+                    {
+                      "name": "rs1",
+                      "floor": 1,
+                      "ipv4": "10.40.100.11/24",
+                      "ipv6": "fd00:3540:100::11/64"
+                    },
+                    {
+                      "name": "rs2",
+                      "floor": 2,
+                      "ipv4": "10.40.100.12/24",
+                      "ipv6": "fd00:3540:100::12/64"
+                    }
+                  ]
+                },
+                {
+                  "name": "building",
+                  "vni": 40300,
+                  "subnet4": "10.40.200.0/24",
+                  "subnet6": "fd00:3540:200::/64",
+                  "endpoints": [
+                    {
+                      "name": "iot1",
+                      "floor": 1,
+                      "ipv4": "10.40.200.11/24",
+                      "ipv6": "fd00:3540:200::11/64"
+                    },
+                    {
+                      "name": "iot2",
+                      "floor": 2,
+                      "ipv4": "10.40.200.12/24",
+                      "ipv6": "fd00:3540:200::12/64"
+                    }
+                  ]
+                }
+              ],
+              "policy": {
+                "backend": "nft",
+                "permit_tcp": [
+                  80,
+                  5201
+                ],
+                "deny_tcp": [
+                  8080
+                ],
+                "allow_icmp": true
+              },
+              "monitoring": {
+                "interval": 2,
+                "failures": 3,
+                "cooldown": 60,
+                "max_attempts": 1,
+                "automatic": true
+              }
+            },
+            "intent_hash": "18eca4d7af994ba674660587b3d62b49ed444db7ad4a1a53f93af9ef61fa3411",
+            "override": {
+              "path": "backup",
+              "reason": "primary failure",
+              "time": 1798306284.1187668
+            },
+            "path": "backup"
+          },
+          "completed_changes": [
+            {
+              "kind": "routes",
+              "namespace": "edge1"
+            }
+          ],
+          "verification": null,
+          "recovery": {},
+          "monitor_sample": {
+            "failures": 3,
+            "attempts": 1,
+            "last_attempt": 1798306284.1187668,
+            "operator_restored_at": 1798306267.3873072,
+            "time": 1798306284.1187668,
+            "paths": {
+              "primary": {
+                "available": false,
+                "rtt_ms": null
+              },
+              "backup": {
+                "available": true,
+                "rtt_ms": 0.085
+              }
+            },
+            "action": "switch_backup",
+            "incident": true,
+            "operation_id": "695d7c94afd44a0189cdc2bd7ffc1ab2"
+          },
+          "updated_at": 1798306287.251629,
+          "selected_path": "backup",
+          "error": null
+        }
+      },
+      "offline_interfaces": [
+        "core1/l1"
+      ]
+    }
+  },
+  "audit_before_restart": [
+    {
+      "time": 1798306278.3465354,
+      "operation": "fault",
+      "router": "core1",
+      "link": "l1",
+      "up": false
+    },
+    {
+      "time": 1798306281.1370187,
+      "operation": "monitor",
+      "result": {
+        "action": "transient",
+        "paths": {
+          "primary": {
+            "available": false,
+            "rtt_ms": null
+          },
+          "backup": {
+            "available": true,
+            "rtt_ms": 0.042
+          }
+        },
+        "interface_counters": {
+          "l1": {
+            "rx": {
+              "bytes": 102067709,
+              "packets": 808474,
+              "errors": 0,
+              "dropped": 0,
+              "over_errors": 0,
+              "multicast": 0
+            },
+            "tx": {
+              "bytes": 57524539574,
+              "packets": 1699542,
+              "errors": 0,
+              "dropped": 333,
+              "carrier_errors": 0,
+              "collisions": 0
+            }
+          },
+          "l3": {
+            "rx": {
+              "bytes": 295806,
+              "packets": 2204,
+              "errors": 0,
+              "dropped": 0,
+              "over_errors": 0,
+              "multicast": 0
+            },
+            "tx": {
+              "bytes": 330754,
+              "packets": 2484,
+              "errors": 0,
+              "dropped": 48,
+              "carrier_errors": 0,
+              "collisions": 0
+            }
+          }
+        },
+        "sample_started_at": 1798306280.1184285,
+        "decision_at": 1798306281.1364217
+      }
+    },
+    {
+      "time": 1798306282.348584,
+      "operation": "monitor",
+      "result": {
+        "action": "transient",
+        "paths": {
+          "primary": {
+            "available": false,
+            "rtt_ms": null
+          },
+          "backup": {
+            "available": true,
+            "rtt_ms": 0.059
+          }
+        },
+        "interface_counters": {
+          "l1": {
+            "rx": {
+              "bytes": 102067709,
+              "packets": 808474,
+              "errors": 0,
+              "dropped": 0,
+              "over_errors": 0,
+              "multicast": 0
+            },
+            "tx": {
+              "bytes": 57524539574,
+              "packets": 1699542,
+              "errors": 0,
+              "dropped": 334,
+              "carrier_errors": 0,
+              "collisions": 0
+            }
+          },
+          "l3": {
+            "rx": {
+              "bytes": 295904,
+              "packets": 2205,
+              "errors": 0,
+              "dropped": 0,
+              "over_errors": 0,
+              "multicast": 0
+            },
+            "tx": {
+              "bytes": 330852,
+              "packets": 2485,
+              "errors": 0,
+              "dropped": 48,
+              "carrier_errors": 0,
+              "collisions": 0
+            }
+          }
+        },
+        "sample_started_at": 1798306282.1186936,
+        "decision_at": 1798306282.347848
+      }
+    }
+  ],
+  "restart_requested_at": 1798306292.36087,
+  "restart": {
+    "status": "started",
+    "pid": 73689
+  },
+  "restart_ready_at": 1798306292.7959435,
+  "automatic_check": {
+    "unfinished": true,
+    "inconsistent": true,
+    "observed_routes": {
+      "edge1": {
+        "ipv4": {
+          "destination": "10.40.0.12",
+          "source": "10.40.0.11",
+          "device": "l3",
+          "gateway": "10.40.20.10",
+          "path": "backup",
+          "error": null
+        },
+        "ipv6": {
+          "destination": "fd00:3540::12",
+          "source": "fd00:3540::11",
+          "device": "l3",
+          "gateway": "fd00:3540:20:3::2",
+          "path": "backup",
+          "error": null
+        }
+      },
+      "edge2": {
+        "ipv4": {
+          "destination": "10.40.0.11",
+          "source": "10.40.0.12",
+          "device": "l2",
+          "gateway": "10.40.20.5",
+          "path": "primary",
+          "error": null
+        },
+        "ipv6": {
+          "destination": "fd00:3540::11",
+          "source": "fd00:3540::12",
+          "device": "l2",
+          "gateway": "fd00:3540:20:2::1",
+          "path": "primary",
+          "error": null
+        }
+      }
+    },
+    "observed_path": null,
+    "operation": {
+      "id": "695d7c94afd44a0189cdc2bd7ffc1ab2",
+      "created_at": 1798306285.9794219,
+      "phase": "applying",
+      "reason": "primary failure",
+      "previous": {
+        "intent": {
+          "underlay": {
+            "mtu": 1500,
+            "active_path": "primary",
+            "routers": [
+              {
+                "name": "edge1",
+                "ipv4": "10.40.0.11/32",
+                "ipv6": "fd00:3540:0::11/128"
+              },
+              {
+                "name": "edge2",
+                "ipv4": "10.40.0.12/32",
+                "ipv6": "fd00:3540:0::12/128"
+              },
+              {
+                "name": "core1",
+                "ipv4": "10.40.0.21/32",
+                "ipv6": "fd00:3540:0::21/128"
+              },
+              {
+                "name": "core2",
+                "ipv4": "10.40.0.22/32",
+                "ipv6": "fd00:3540:0::22/128"
+              }
+            ],
+            "links": [
+              {
+                "name": "l1",
+                "a": "edge1",
+                "b": "core1",
+                "a4": "10.40.20.1/30",
+                "b4": "10.40.20.2/30",
+                "a6": "fd00:3540:20:1::1/64",
+                "b6": "fd00:3540:20:1::2/64"
+              },
+              {
+                "name": "l2",
+                "a": "core1",
+                "b": "edge2",
+                "a4": "10.40.20.5/30",
+                "b4": "10.40.20.6/30",
+                "a6": "fd00:3540:20:2::1/64",
+                "b6": "fd00:3540:20:2::2/64"
+              },
+              {
+                "name": "l3",
+                "a": "edge1",
+                "b": "core2",
+                "a4": "10.40.20.9/30",
+                "b4": "10.40.20.10/30",
+                "a6": "fd00:3540:20:3::1/64",
+                "b6": "fd00:3540:20:3::2/64"
+              },
+              {
+                "name": "l4",
+                "a": "core2",
+                "b": "edge2",
+                "a4": "10.40.20.13/30",
+                "b4": "10.40.20.14/30",
+                "a6": "fd00:3540:20:4::1/64",
+                "b6": "fd00:3540:20:4::2/64"
+              }
+            ]
+          },
+          "overlay": {
+            "mtu": 1450,
+            "port": 4789
+          },
+          "tenants": [
+            {
+              "name": "startup",
+              "vni": 40100,
+              "subnet4": "10.40.100.0/24",
+              "subnet6": "fd00:3540:100::/64",
+              "endpoints": [
+                {
+                  "name": "st1",
+                  "floor": 1,
+                  "ipv4": "10.40.100.11/24",
+                  "ipv6": "fd00:3540:100::11/64"
+                },
+                {
+                  "name": "st2",
+                  "floor": 2,
+                  "ipv4": "10.40.100.12/24",
+                  "ipv6": "fd00:3540:100::12/64"
+                }
+              ]
+            },
+            {
+              "name": "research",
+              "vni": 40200,
+              "subnet4": "10.40.100.0/24",
+              "subnet6": "fd00:3540:100::/64",
+              "endpoints": [
+                {
+                  "name": "rs1",
+                  "floor": 1,
+                  "ipv4": "10.40.100.11/24",
+                  "ipv6": "fd00:3540:100::11/64"
+                },
+                {
+                  "name": "rs2",
+                  "floor": 2,
+                  "ipv4": "10.40.100.12/24",
+                  "ipv6": "fd00:3540:100::12/64"
+                }
+              ]
+            },
+            {
+              "name": "building",
+              "vni": 40300,
+              "subnet4": "10.40.200.0/24",
+              "subnet6": "fd00:3540:200::/64",
+              "endpoints": [
+                {
+                  "name": "iot1",
+                  "floor": 1,
+                  "ipv4": "10.40.200.11/24",
+                  "ipv6": "fd00:3540:200::11/64"
+                },
+                {
+                  "name": "iot2",
+                  "floor": 2,
+                  "ipv4": "10.40.200.12/24",
+                  "ipv6": "fd00:3540:200::12/64"
+                }
+              ]
+            }
+          ],
+          "policy": {
+            "backend": "nft",
+            "permit_tcp": [
+              80,
+              5201
+            ],
+            "deny_tcp": [
+              8080
+            ],
+            "allow_icmp": true
+          },
+          "monitoring": {
+            "interval": 2,
+            "failures": 3,
+            "cooldown": 60,
+            "max_attempts": 1,
+            "automatic": true
+          }
+        },
+        "intent_hash": "18eca4d7af994ba674660587b3d62b49ed444db7ad4a1a53f93af9ef61fa3411",
+        "override": {},
+        "path": "primary"
+      },
+      "target": {
+        "intent": {
+          "underlay": {
+            "mtu": 1500,
+            "active_path": "primary",
+            "routers": [
+              {
+                "name": "edge1",
+                "ipv4": "10.40.0.11/32",
+                "ipv6": "fd00:3540:0::11/128"
+              },
+              {
+                "name": "edge2",
+                "ipv4": "10.40.0.12/32",
+                "ipv6": "fd00:3540:0::12/128"
+              },
+              {
+                "name": "core1",
+                "ipv4": "10.40.0.21/32",
+                "ipv6": "fd00:3540:0::21/128"
+              },
+              {
+                "name": "core2",
+                "ipv4": "10.40.0.22/32",
+                "ipv6": "fd00:3540:0::22/128"
+              }
+            ],
+            "links": [
+              {
+                "name": "l1",
+                "a": "edge1",
+                "b": "core1",
+                "a4": "10.40.20.1/30",
+                "b4": "10.40.20.2/30",
+                "a6": "fd00:3540:20:1::1/64",
+                "b6": "fd00:3540:20:1::2/64"
+              },
+              {
+                "name": "l2",
+                "a": "core1",
+                "b": "edge2",
+                "a4": "10.40.20.5/30",
+                "b4": "10.40.20.6/30",
+                "a6": "fd00:3540:20:2::1/64",
+                "b6": "fd00:3540:20:2::2/64"
+              },
+              {
+                "name": "l3",
+                "a": "edge1",
+                "b": "core2",
+                "a4": "10.40.20.9/30",
+                "b4": "10.40.20.10/30",
+                "a6": "fd00:3540:20:3::1/64",
+                "b6": "fd00:3540:20:3::2/64"
+              },
+              {
+                "name": "l4",
+                "a": "core2",
+                "b": "edge2",
+                "a4": "10.40.20.13/30",
+                "b4": "10.40.20.14/30",
+                "a6": "fd00:3540:20:4::1/64",
+                "b6": "fd00:3540:20:4::2/64"
+              }
+            ]
+          },
+          "overlay": {
+            "mtu": 1450,
+            "port": 4789
+          },
+          "tenants": [
+            {
+              "name": "startup",
+              "vni": 40100,
+              "subnet4": "10.40.100.0/24",
+              "subnet6": "fd00:3540:100::/64",
+              "endpoints": [
+                {
+                  "name": "st1",
+                  "floor": 1,
+                  "ipv4": "10.40.100.11/24",
+                  "ipv6": "fd00:3540:100::11/64"
+                },
+                {
+                  "name": "st2",
+                  "floor": 2,
+                  "ipv4": "10.40.100.12/24",
+                  "ipv6": "fd00:3540:100::12/64"
+                }
+              ]
+            },
+            {
+              "name": "research",
+              "vni": 40200,
+              "subnet4": "10.40.100.0/24",
+              "subnet6": "fd00:3540:100::/64",
+              "endpoints": [
+                {
+                  "name": "rs1",
+                  "floor": 1,
+                  "ipv4": "10.40.100.11/24",
+                  "ipv6": "fd00:3540:100::11/64"
+                },
+                {
+                  "name": "rs2",
+                  "floor": 2,
+                  "ipv4": "10.40.100.12/24",
+                  "ipv6": "fd00:3540:100::12/64"
+                }
+              ]
+            },
+            {
+              "name": "building",
+              "vni": 40300,
+              "subnet4": "10.40.200.0/24",
+              "subnet6": "fd00:3540:200::/64",
+              "endpoints": [
+                {
+                  "name": "iot1",
+                  "floor": 1,
+                  "ipv4": "10.40.200.11/24",
+                  "ipv6": "fd00:3540:200::11/64"
+                },
+                {
+                  "name": "iot2",
+                  "floor": 2,
+                  "ipv4": "10.40.200.12/24",
+                  "ipv6": "fd00:3540:200::12/64"
+                }
+              ]
+            }
+          ],
+          "policy": {
+            "backend": "nft",
+            "permit_tcp": [
+              80,
+              5201
+            ],
+            "deny_tcp": [
+              8080
+            ],
+            "allow_icmp": true
+          },
+          "monitoring": {
+            "interval": 2,
+            "failures": 3,
+            "cooldown": 60,
+            "max_attempts": 1,
+            "automatic": true
+          }
+        },
+        "intent_hash": "18eca4d7af994ba674660587b3d62b49ed444db7ad4a1a53f93af9ef61fa3411",
+        "override": {
+          "path": "backup",
+          "reason": "primary failure",
+          "time": 1798306284.1187668
+        },
+        "path": "backup"
+      },
+      "completed_changes": [
+        {
+          "kind": "routes",
+          "namespace": "edge1"
+        }
+      ],
+      "verification": null,
+      "recovery": {},
+      "monitor_sample": {
+        "failures": 3,
+        "attempts": 1,
+        "last_attempt": 1798306284.1187668,
+        "operator_restored_at": 1798306267.3873072,
+        "time": 1798306284.1187668,
+        "paths": {
+          "primary": {
+            "available": false,
+            "rtt_ms": null
+          },
+          "backup": {
+            "available": true,
+            "rtt_ms": 0.085
+          }
+        },
+        "action": "switch_backup",
+        "incident": true,
+        "operation_id": "695d7c94afd44a0189cdc2bd7ffc1ab2"
+      },
+      "updated_at": 1798306287.251629,
+      "selected_path": "backup",
+      "error": null
+    }
+  },
+  "wait": {
+    "action": "wait_no_healthy_path",
+    "recovery": {
+      "success": false,
+      "action": "wait_no_healthy_path",
+      "alert": true,
+      "operation_id": "695d7c94afd44a0189cdc2bd7ffc1ab2",
+      "transition": {
+        "unfinished": true,
+        "inconsistent": true,
+        "observed_routes": {
+          "edge1": {
+            "ipv4": {
+              "destination": "10.40.0.12",
+              "source": "10.40.0.11",
+              "device": "l3",
+              "gateway": "10.40.20.10",
+              "path": "backup",
+              "error": null
+            },
+            "ipv6": {
+              "destination": "fd00:3540::12",
+              "source": "fd00:3540::11",
+              "device": "l3",
+              "gateway": "fd00:3540:20:3::2",
+              "path": "backup",
+              "error": null
+            }
+          },
+          "edge2": {
+            "ipv4": {
+              "destination": "10.40.0.11",
+              "source": "10.40.0.12",
+              "device": "l2",
+              "gateway": "10.40.20.5",
+              "path": "primary",
+              "error": null
+            },
+            "ipv6": {
+              "destination": "fd00:3540::11",
+              "source": "fd00:3540::12",
+              "device": "l2",
+              "gateway": "fd00:3540:20:2::1",
+              "path": "primary",
+              "error": null
+            }
+          }
+        },
+        "observed_path": null,
+        "operation": {
+          "id": "695d7c94afd44a0189cdc2bd7ffc1ab2",
+          "created_at": 1798306285.9794219,
+          "phase": "applying",
+          "reason": "primary failure",
+          "previous": {
+            "intent": {
+              "underlay": {
+                "mtu": 1500,
+                "active_path": "primary",
+                "routers": [
+                  {
+                    "name": "edge1",
+                    "ipv4": "10.40.0.11/32",
+                    "ipv6": "fd00:3540:0::11/128"
+                  },
+                  {
+                    "name": "edge2",
+                    "ipv4": "10.40.0.12/32",
+                    "ipv6": "fd00:3540:0::12/128"
+                  },
+                  {
+                    "name": "core1",
+                    "ipv4": "10.40.0.21/32",
+                    "ipv6": "fd00:3540:0::21/128"
+                  },
+                  {
+                    "name": "core2",
+                    "ipv4": "10.40.0.22/32",
+                    "ipv6": "fd00:3540:0::22/128"
+                  }
+                ],
+                "links": [
+                  {
+                    "name": "l1",
+                    "a": "edge1",
+                    "b": "core1",
+                    "a4": "10.40.20.1/30",
+                    "b4": "10.40.20.2/30",
+                    "a6": "fd00:3540:20:1::1/64",
+                    "b6": "fd00:3540:20:1::2/64"
+                  },
+                  {
+                    "name": "l2",
+                    "a": "core1",
+                    "b": "edge2",
+                    "a4": "10.40.20.5/30",
+                    "b4": "10.40.20.6/30",
+                    "a6": "fd00:3540:20:2::1/64",
+                    "b6": "fd00:3540:20:2::2/64"
+                  },
+                  {
+                    "name": "l3",
+                    "a": "edge1",
+                    "b": "core2",
+                    "a4": "10.40.20.9/30",
+                    "b4": "10.40.20.10/30",
+                    "a6": "fd00:3540:20:3::1/64",
+                    "b6": "fd00:3540:20:3::2/64"
+                  },
+                  {
+                    "name": "l4",
+                    "a": "core2",
+                    "b": "edge2",
+                    "a4": "10.40.20.13/30",
+                    "b4": "10.40.20.14/30",
+                    "a6": "fd00:3540:20:4::1/64",
+                    "b6": "fd00:3540:20:4::2/64"
+                  }
+                ]
+              },
+              "overlay": {
+                "mtu": 1450,
+                "port": 4789
+              },
+              "tenants": [
+                {
+                  "name": "startup",
+                  "vni": 40100,
+                  "subnet4": "10.40.100.0/24",
+                  "subnet6": "fd00:3540:100::/64",
+                  "endpoints": [
+                    {
+                      "name": "st1",
+                      "floor": 1,
+                      "ipv4": "10.40.100.11/24",
+                      "ipv6": "fd00:3540:100::11/64"
+                    },
+                    {
+                      "name": "st2",
+                      "floor": 2,
+                      "ipv4": "10.40.100.12/24",
+                      "ipv6": "fd00:3540:100::12/64"
+                    }
+                  ]
+                },
+                {
+                  "name": "research",
+                  "vni": 40200,
+                  "subnet4": "10.40.100.0/24",
+                  "subnet6": "fd00:3540:100::/64",
+                  "endpoints": [
+                    {
+                      "name": "rs1",
+                      "floor": 1,
+                      "ipv4": "10.40.100.11/24",
+                      "ipv6": "fd00:3540:100::11/64"
+                    },
+                    {
+                      "name": "rs2",
+                      "floor": 2,
+                      "ipv4": "10.40.100.12/24",
+                      "ipv6": "fd00:3540:100::12/64"
+                    }
+                  ]
+                },
+                {
+                  "name": "building",
+                  "vni": 40300,
+                  "subnet4": "10.40.200.0/24",
+                  "subnet6": "fd00:3540:200::/64",
+                  "endpoints": [
+                    {
+                      "name": "iot1",
+                      "floor": 1,
+                      "ipv4": "10.40.200.11/24",
+                      "ipv6": "fd00:3540:200::11/64"
+                    },
+                    {
+                      "name": "iot2",
+                      "floor": 2,
+                      "ipv4": "10.40.200.12/24",
+                      "ipv6": "fd00:3540:200::12/64"
+                    }
+                  ]
+                }
+              ],
+              "policy": {
+                "backend": "nft",
+                "permit_tcp": [
+                  80,
+                  5201
+                ],
+                "deny_tcp": [
+                  8080
+                ],
+                "allow_icmp": true
+              },
+              "monitoring": {
+                "interval": 2,
+                "failures": 3,
+                "cooldown": 60,
+                "max_attempts": 1,
+                "automatic": true
+              }
+            },
+            "intent_hash": "18eca4d7af994ba674660587b3d62b49ed444db7ad4a1a53f93af9ef61fa3411",
+            "override": {},
+            "path": "primary"
+          },
+          "target": {
+            "intent": {
+              "underlay": {
+                "mtu": 1500,
+                "active_path": "primary",
+                "routers": [
+                  {
+                    "name": "edge1",
+                    "ipv4": "10.40.0.11/32",
+                    "ipv6": "fd00:3540:0::11/128"
+                  },
+                  {
+                    "name": "edge2",
+                    "ipv4": "10.40.0.12/32",
+                    "ipv6": "fd00:3540:0::12/128"
+                  },
+                  {
+                    "name": "core1",
+                    "ipv4": "10.40.0.21/32",
+                    "ipv6": "fd00:3540:0::21/128"
+                  },
+                  {
+                    "name": "core2",
+                    "ipv4": "10.40.0.22/32",
+                    "ipv6": "fd00:3540:0::22/128"
+                  }
+                ],
+                "links": [
+                  {
+                    "name": "l1",
+                    "a": "edge1",
+                    "b": "core1",
+                    "a4": "10.40.20.1/30",
+                    "b4": "10.40.20.2/30",
+                    "a6": "fd00:3540:20:1::1/64",
+                    "b6": "fd00:3540:20:1::2/64"
+                  },
+                  {
+                    "name": "l2",
+                    "a": "core1",
+                    "b": "edge2",
+                    "a4": "10.40.20.5/30",
+                    "b4": "10.40.20.6/30",
+                    "a6": "fd00:3540:20:2::1/64",
+                    "b6": "fd00:3540:20:2::2/64"
+                  },
+                  {
+                    "name": "l3",
+                    "a": "edge1",
+                    "b": "core2",
+                    "a4": "10.40.20.9/30",
+                    "b4": "10.40.20.10/30",
+                    "a6": "fd00:3540:20:3::1/64",
+                    "b6": "fd00:3540:20:3::2/64"
+                  },
+                  {
+                    "name": "l4",
+                    "a": "core2",
+                    "b": "edge2",
+                    "a4": "10.40.20.13/30",
+                    "b4": "10.40.20.14/30",
+                    "a6": "fd00:3540:20:4::1/64",
+                    "b6": "fd00:3540:20:4::2/64"
+                  }
+                ]
+              },
+              "overlay": {
+                "mtu": 1450,
+                "port": 4789
+              },
+              "tenants": [
+                {
+                  "name": "startup",
+                  "vni": 40100,
+                  "subnet4": "10.40.100.0/24",
+                  "subnet6": "fd00:3540:100::/64",
+                  "endpoints": [
+                    {
+                      "name": "st1",
+                      "floor": 1,
+                      "ipv4": "10.40.100.11/24",
+                      "ipv6": "fd00:3540:100::11/64"
+                    },
+                    {
+                      "name": "st2",
+                      "floor": 2,
+                      "ipv4": "10.40.100.12/24",
+                      "ipv6": "fd00:3540:100::12/64"
+                    }
+                  ]
+                },
+                {
+                  "name": "research",
+                  "vni": 40200,
+                  "subnet4": "10.40.100.0/24",
+                  "subnet6": "fd00:3540:100::/64",
+                  "endpoints": [
+                    {
+                      "name": "rs1",
+                      "floor": 1,
+                      "ipv4": "10.40.100.11/24",
+                      "ipv6": "fd00:3540:100::11/64"
+                    },
+                    {
+                      "name": "rs2",
+                      "floor": 2,
+                      "ipv4": "10.40.100.12/24",
+                      "ipv6": "fd00:3540:100::12/64"
+                    }
+                  ]
+                },
+                {
+                  "name": "building",
+                  "vni": 40300,
+                  "subnet4": "10.40.200.0/24",
+                  "subnet6": "fd00:3540:200::/64",
+                  "endpoints": [
+                    {
+                      "name": "iot1",
+                      "floor": 1,
+                      "ipv4": "10.40.200.11/24",
+                      "ipv6": "fd00:3540:200::11/64"
+                    },
+                    {
+                      "name": "iot2",
+                      "floor": 2,
+                      "ipv4": "10.40.200.12/24",
+                      "ipv6": "fd00:3540:200::12/64"
+                    }
+                  ]
+                }
+              ],
+              "policy": {
+                "backend": "nft",
+                "permit_tcp": [
+                  80,
+                  5201
+                ],
+                "deny_tcp": [
+                  8080
+                ],
+                "allow_icmp": true
+              },
+              "monitoring": {
+                "interval": 2,
+                "failures": 3,
+                "cooldown": 60,
+                "max_attempts": 1,
+                "automatic": true
+              }
+            },
+            "intent_hash": "18eca4d7af994ba674660587b3d62b49ed444db7ad4a1a53f93af9ef61fa3411",
+            "override": {
+              "path": "backup",
+              "reason": "primary failure",
+              "time": 1798306284.1187668
+            },
+            "path": "backup"
+          },
+          "completed_changes": [
+            {
+              "kind": "routes",
+              "namespace": "edge1"
+            }
+          ],
+          "verification": null,
+          "recovery": {
+            "action": "wait_no_healthy_path",
+            "observed_at": 1798306295.7345667,
+            "observed_routes": {
+              "edge1": {
+                "ipv4": {
+                  "destination": "10.40.0.12",
+                  "source": "10.40.0.11",
+                  "device": "l3",
+                  "gateway": "10.40.20.10",
+                  "path": "backup",
+                  "error": null
+                },
+                "ipv6": {
+                  "destination": "fd00:3540::12",
+                  "source": "fd00:3540::11",
+                  "device": "l3",
+                  "gateway": "fd00:3540:20:3::2",
+                  "path": "backup",
+                  "error": null
+                }
+              },
+              "edge2": {
+                "ipv4": {
+                  "destination": "10.40.0.11",
+                  "source": "10.40.0.12",
+                  "device": "l2",
+                  "gateway": "10.40.20.5",
+                  "path": "primary",
+                  "error": null
+                },
+                "ipv6": {
+                  "destination": "fd00:3540::11",
+                  "source": "fd00:3540::12",
+                  "device": "l2",
+                  "gateway": "fd00:3540:20:2::1",
+                  "path": "primary",
+                  "error": null
+                }
+              }
+            },
+            "health": {
+              "primary": {
+                "available": false,
+                "rtt_ms": null
+              },
+              "backup": {
+                "available": false,
+                "rtt_ms": null
+              }
+            }
+          },
+          "monitor_sample": {
+            "failures": 3,
+            "attempts": 1,
+            "last_attempt": 1798306284.1187668,
+            "operator_restored_at": 1798306267.3873072,
+            "time": 1798306284.1187668,
+            "paths": {
+              "primary": {
+                "available": false,
+                "rtt_ms": null
+              },
+              "backup": {
+                "available": true,
+                "rtt_ms": 0.085
+              }
+            },
+            "action": "switch_backup",
+            "incident": true,
+            "operation_id": "695d7c94afd44a0189cdc2bd7ffc1ab2"
+          },
+          "updated_at": 1798306295.7345753,
+          "selected_path": "backup",
+          "error": null
+        }
+      }
+    }
+  },
+  "recovery_preview": {
+    "action": "complete_target",
+    "health": {
+      "primary": {
+        "available": false,
+        "rtt_ms": null
+      },
+      "backup": {
+        "available": true,
+        "rtt_ms": 0.042
+      }
+    },
+    "plan": {
+      "changes": [
+        {
+          "kind": "routes",
+          "namespace": "edge2"
+        }
+      ],
+      "rebuild_required": [],
+      "effective_path": "backup",
+      "intent_hash": "18eca4d7af994ba674660587b3d62b49ed444db7ad4a1a53f93af9ef61fa3411",
+      "override": {
+        "path": "backup",
+        "reason": "primary failure",
+        "time": 1798306284.1187668
+      },
+      "transition": {
+        "unfinished": true,
+        "inconsistent": true,
+        "observed_routes": {
+          "edge1": {
+            "ipv4": {
+              "destination": "10.40.0.12",
+              "source": "10.40.0.11",
+              "device": "l3",
+              "gateway": "10.40.20.10",
+              "path": "backup",
+              "error": null
+            },
+            "ipv6": {
+              "destination": "fd00:3540::12",
+              "source": "fd00:3540::11",
+              "device": "l3",
+              "gateway": "fd00:3540:20:3::2",
+              "path": "backup",
+              "error": null
+            }
+          },
+          "edge2": {
+            "ipv4": {
+              "destination": "10.40.0.11",
+              "source": "10.40.0.12",
+              "device": "l2",
+              "gateway": "10.40.20.5",
+              "path": "primary",
+              "error": null
+            },
+            "ipv6": {
+              "destination": "fd00:3540::11",
+              "source": "fd00:3540::12",
+              "device": "l2",
+              "gateway": "fd00:3540:20:2::1",
+              "path": "primary",
+              "error": null
+            }
+          }
+        },
+        "observed_path": null,
+        "operation": {
+          "id": "695d7c94afd44a0189cdc2bd7ffc1ab2",
+          "created_at": 1798306285.9794219,
+          "phase": "applying",
+          "reason": "primary failure",
+          "previous": {
+            "intent": {
+              "underlay": {
+                "mtu": 1500,
+                "active_path": "primary",
+                "routers": [
+                  {
+                    "name": "edge1",
+                    "ipv4": "10.40.0.11/32",
+                    "ipv6": "fd00:3540:0::11/128"
+                  },
+                  {
+                    "name": "edge2",
+                    "ipv4": "10.40.0.12/32",
+                    "ipv6": "fd00:3540:0::12/128"
+                  },
+                  {
+                    "name": "core1",
+                    "ipv4": "10.40.0.21/32",
+                    "ipv6": "fd00:3540:0::21/128"
+                  },
+                  {
+                    "name": "core2",
+                    "ipv4": "10.40.0.22/32",
+                    "ipv6": "fd00:3540:0::22/128"
+                  }
+                ],
+                "links": [
+                  {
+                    "name": "l1",
+                    "a": "edge1",
+                    "b": "core1",
+                    "a4": "10.40.20.1/30",
+                    "b4": "10.40.20.2/30",
+                    "a6": "fd00:3540:20:1::1/64",
+                    "b6": "fd00:3540:20:1::2/64"
+                  },
+                  {
+                    "name": "l2",
+                    "a": "core1",
+                    "b": "edge2",
+                    "a4": "10.40.20.5/30",
+                    "b4": "10.40.20.6/30",
+                    "a6": "fd00:3540:20:2::1/64",
+                    "b6": "fd00:3540:20:2::2/64"
+                  },
+                  {
+                    "name": "l3",
+                    "a": "edge1",
+                    "b": "core2",
+                    "a4": "10.40.20.9/30",
+                    "b4": "10.40.20.10/30",
+                    "a6": "fd00:3540:20:3::1/64",
+                    "b6": "fd00:3540:20:3::2/64"
+                  },
+                  {
+                    "name": "l4",
+                    "a": "core2",
+                    "b": "edge2",
+                    "a4": "10.40.20.13/30",
+                    "b4": "10.40.20.14/30",
+                    "a6": "fd00:3540:20:4::1/64",
+                    "b6": "fd00:3540:20:4::2/64"
+                  }
+                ]
+              },
+              "overlay": {
+                "mtu": 1450,
+                "port": 4789
+              },
+              "tenants": [
+                {
+                  "name": "startup",
+                  "vni": 40100,
+                  "subnet4": "10.40.100.0/24",
+                  "subnet6": "fd00:3540:100::/64",
+                  "endpoints": [
+                    {
+                      "name": "st1",
+                      "floor": 1,
+                      "ipv4": "10.40.100.11/24",
+                      "ipv6": "fd00:3540:100::11/64"
+                    },
+                    {
+                      "name": "st2",
+                      "floor": 2,
+                      "ipv4": "10.40.100.12/24",
+                      "ipv6": "fd00:3540:100::12/64"
+                    }
+                  ]
+                },
+                {
+                  "name": "research",
+                  "vni": 40200,
+                  "subnet4": "10.40.100.0/24",
+                  "subnet6": "fd00:3540:100::/64",
+                  "endpoints": [
+                    {
+                      "name": "rs1",
+                      "floor": 1,
+                      "ipv4": "10.40.100.11/24",
+                      "ipv6": "fd00:3540:100::11/64"
+                    },
+                    {
+                      "name": "rs2",
+                      "floor": 2,
+                      "ipv4": "10.40.100.12/24",
+                      "ipv6": "fd00:3540:100::12/64"
+                    }
+                  ]
+                },
+                {
+                  "name": "building",
+                  "vni": 40300,
+                  "subnet4": "10.40.200.0/24",
+                  "subnet6": "fd00:3540:200::/64",
+                  "endpoints": [
+                    {
+                      "name": "iot1",
+                      "floor": 1,
+                      "ipv4": "10.40.200.11/24",
+                      "ipv6": "fd00:3540:200::11/64"
+                    },
+                    {
+                      "name": "iot2",
+                      "floor": 2,
+                      "ipv4": "10.40.200.12/24",
+                      "ipv6": "fd00:3540:200::12/64"
+                    }
+                  ]
+                }
+              ],
+              "policy": {
+                "backend": "nft",
+                "permit_tcp": [
+                  80,
+                  5201
+                ],
+                "deny_tcp": [
+                  8080
+                ],
+                "allow_icmp": true
+              },
+              "monitoring": {
+                "interval": 2,
+                "failures": 3,
+                "cooldown": 60,
+                "max_attempts": 1,
+                "automatic": true
+              }
+            },
+            "intent_hash": "18eca4d7af994ba674660587b3d62b49ed444db7ad4a1a53f93af9ef61fa3411",
+            "override": {},
+            "path": "primary"
+          },
+          "target": {
+            "intent": {
+              "underlay": {
+                "mtu": 1500,
+                "active_path": "primary",
+                "routers": [
+                  {
+                    "name": "edge1",
+                    "ipv4": "10.40.0.11/32",
+                    "ipv6": "fd00:3540:0::11/128"
+                  },
+                  {
+                    "name": "edge2",
+                    "ipv4": "10.40.0.12/32",
+                    "ipv6": "fd00:3540:0::12/128"
+                  },
+                  {
+                    "name": "core1",
+                    "ipv4": "10.40.0.21/32",
+                    "ipv6": "fd00:3540:0::21/128"
+                  },
+                  {
+                    "name": "core2",
+                    "ipv4": "10.40.0.22/32",
+                    "ipv6": "fd00:3540:0::22/128"
+                  }
+                ],
+                "links": [
+                  {
+                    "name": "l1",
+                    "a": "edge1",
+                    "b": "core1",
+                    "a4": "10.40.20.1/30",
+                    "b4": "10.40.20.2/30",
+                    "a6": "fd00:3540:20:1::1/64",
+                    "b6": "fd00:3540:20:1::2/64"
+                  },
+                  {
+                    "name": "l2",
+                    "a": "core1",
+                    "b": "edge2",
+                    "a4": "10.40.20.5/30",
+                    "b4": "10.40.20.6/30",
+                    "a6": "fd00:3540:20:2::1/64",
+                    "b6": "fd00:3540:20:2::2/64"
+                  },
+                  {
+                    "name": "l3",
+                    "a": "edge1",
+                    "b": "core2",
+                    "a4": "10.40.20.9/30",
+                    "b4": "10.40.20.10/30",
+                    "a6": "fd00:3540:20:3::1/64",
+                    "b6": "fd00:3540:20:3::2/64"
+                  },
+                  {
+                    "name": "l4",
+                    "a": "core2",
+                    "b": "edge2",
+                    "a4": "10.40.20.13/30",
+                    "b4": "10.40.20.14/30",
+                    "a6": "fd00:3540:20:4::1/64",
+                    "b6": "fd00:3540:20:4::2/64"
+                  }
+                ]
+              },
+              "overlay": {
+                "mtu": 1450,
+                "port": 4789
+              },
+              "tenants": [
+                {
+                  "name": "startup",
+                  "vni": 40100,
+                  "subnet4": "10.40.100.0/24",
+                  "subnet6": "fd00:3540:100::/64",
+                  "endpoints": [
+                    {
+                      "name": "st1",
+                      "floor": 1,
+                      "ipv4": "10.40.100.11/24",
+                      "ipv6": "fd00:3540:100::11/64"
+                    },
+                    {
+                      "name": "st2",
+                      "floor": 2,
+                      "ipv4": "10.40.100.12/24",
+                      "ipv6": "fd00:3540:100::12/64"
+                    }
+                  ]
+                },
+                {
+                  "name": "research",
+                  "vni": 40200,
+                  "subnet4": "10.40.100.0/24",
+                  "subnet6": "fd00:3540:100::/64",
+                  "endpoints": [
+                    {
+                      "name": "rs1",
+                      "floor": 1,
+                      "ipv4": "10.40.100.11/24",
+                      "ipv6": "fd00:3540:100::11/64"
+                    },
+                    {
+                      "name": "rs2",
+                      "floor": 2,
+                      "ipv4": "10.40.100.12/24",
+                      "ipv6": "fd00:3540:100::12/64"
+                    }
+                  ]
+                },
+                {
+                  "name": "building",
+                  "vni": 40300,
+                  "subnet4": "10.40.200.0/24",
+                  "subnet6": "fd00:3540:200::/64",
+                  "endpoints": [
+                    {
+                      "name": "iot1",
+                      "floor": 1,
+                      "ipv4": "10.40.200.11/24",
+                      "ipv6": "fd00:3540:200::11/64"
+                    },
+                    {
+                      "name": "iot2",
+                      "floor": 2,
+                      "ipv4": "10.40.200.12/24",
+                      "ipv6": "fd00:3540:200::12/64"
+                    }
+                  ]
+                }
+              ],
+              "policy": {
+                "backend": "nft",
+                "permit_tcp": [
+                  80,
+                  5201
+                ],
+                "deny_tcp": [
+                  8080
+                ],
+                "allow_icmp": true
+              },
+              "monitoring": {
+                "interval": 2,
+                "failures": 3,
+                "cooldown": 60,
+                "max_attempts": 1,
+                "automatic": true
+              }
+            },
+            "intent_hash": "18eca4d7af994ba674660587b3d62b49ed444db7ad4a1a53f93af9ef61fa3411",
+            "override": {
+              "path": "backup",
+              "reason": "primary failure",
+              "time": 1798306284.1187668
+            },
+            "path": "backup"
+          },
+          "completed_changes": [
+            {
+              "kind": "routes",
+              "namespace": "edge1"
+            }
+          ],
+          "verification": null,
+          "recovery": {
+            "action": "wait_no_healthy_path",
+            "observed_at": 1798306295.7345667,
+            "observed_routes": {
+              "edge1": {
+                "ipv4": {
+                  "destination": "10.40.0.12",
+                  "source": "10.40.0.11",
+                  "device": "l3",
+                  "gateway": "10.40.20.10",
+                  "path": "backup",
+                  "error": null
+                },
+                "ipv6": {
+                  "destination": "fd00:3540::12",
+                  "source": "fd00:3540::11",
+                  "device": "l3",
+                  "gateway": "fd00:3540:20:3::2",
+                  "path": "backup",
+                  "error": null
+                }
+              },
+              "edge2": {
+                "ipv4": {
+                  "destination": "10.40.0.11",
+                  "source": "10.40.0.12",
+                  "device": "l2",
+                  "gateway": "10.40.20.5",
+                  "path": "primary",
+                  "error": null
+                },
+                "ipv6": {
+                  "destination": "fd00:3540::11",
+                  "source": "fd00:3540::12",
+                  "device": "l2",
+                  "gateway": "fd00:3540:20:2::1",
+                  "path": "primary",
+                  "error": null
+                }
+              }
+            },
+            "health": {
+              "primary": {
+                "available": false,
+                "rtt_ms": null
+              },
+              "backup": {
+                "available": false,
+                "rtt_ms": null
+              }
+            }
+          },
+          "monitor_sample": {
+            "failures": 3,
+            "attempts": 1,
+            "last_attempt": 1798306284.1187668,
+            "operator_restored_at": 1798306267.3873072,
+            "time": 1798306284.1187668,
+            "paths": {
+              "primary": {
+                "available": false,
+                "rtt_ms": null
+              },
+              "backup": {
+                "available": true,
+                "rtt_ms": 0.085
+              }
+            },
+            "action": "switch_backup",
+            "incident": true,
+            "operation_id": "695d7c94afd44a0189cdc2bd7ffc1ab2"
+          },
+          "updated_at": 1798306295.7345753,
+          "selected_path": "backup",
+          "error": null
+        }
+      },
+      "offline_interfaces": [
+        "core1/l1"
+      ]
+    }
+  },
+  "recovery_started_at": 1798306297.324556,
+  "recovery": {
+    "success": false,
+    "action": "complete_target",
+    "alert": true,
+    "error": "Verification failed: {'state': [], 'traffic': {'startup-ipv4': True, 'startup-ipv4-reverse': True, 'startup-ipv6': False, 'startup-ipv6-reverse': False, 'research-ipv4': True, 'research-ipv4-reverse': True, 'research-ipv6': True, 'research-ipv6-reverse': True, 'building-ipv4': True, 'building-ipv4-reverse': True, 'building-ipv6': True, 'building-ipv6-reverse': True}}",
+    "transition": {
+      "unfinished": true,
+      "inconsistent": false,
+      "observed_routes": {
+        "edge1": {
+          "ipv4": {
+            "destination": "10.40.0.12",
+            "source": "10.40.0.11",
+            "device": "l3",
+            "gateway": "10.40.20.10",
+            "path": "backup",
+            "error": null
+          },
+          "ipv6": {
+            "destination": "fd00:3540::12",
+            "source": "fd00:3540::11",
+            "device": "l3",
+            "gateway": "fd00:3540:20:3::2",
+            "path": "backup",
+            "error": null
+          }
+        },
+        "edge2": {
+          "ipv4": {
+            "destination": "10.40.0.11",
+            "source": "10.40.0.12",
+            "device": "l4",
+            "gateway": "10.40.20.13",
+            "path": "backup",
+            "error": null
+          },
+          "ipv6": {
+            "destination": "fd00:3540::11",
+            "source": "fd00:3540::12",
+            "device": "l4",
+            "gateway": "fd00:3540:20:4::1",
+            "path": "backup",
+            "error": null
+          }
+        }
+      },
+      "observed_path": "backup",
+      "operation": {
+        "id": "695d7c94afd44a0189cdc2bd7ffc1ab2",
+        "created_at": 1798306285.9794219,
+        "phase": "failed",
+        "reason": "primary failure",
+        "previous": {
+          "intent": {
+            "underlay": {
+              "mtu": 1500,
+              "active_path": "primary",
+              "routers": [
+                {
+                  "name": "edge1",
+                  "ipv4": "10.40.0.11/32",
+                  "ipv6": "fd00:3540:0::11/128"
+                },
+                {
+                  "name": "edge2",
+                  "ipv4": "10.40.0.12/32",
+                  "ipv6": "fd00:3540:0::12/128"
+                },
+                {
+                  "name": "core1",
+                  "ipv4": "10.40.0.21/32",
+                  "ipv6": "fd00:3540:0::21/128"
+                },
+                {
+                  "name": "core2",
+                  "ipv4": "10.40.0.22/32",
+                  "ipv6": "fd00:3540:0::22/128"
+                }
+              ],
+              "links": [
+                {
+                  "name": "l1",
+                  "a": "edge1",
+                  "b": "core1",
+                  "a4": "10.40.20.1/30",
+                  "b4": "10.40.20.2/30",
+                  "a6": "fd00:3540:20:1::1/64",
+                  "b6": "fd00:3540:20:1::2/64"
+                },
+                {
+                  "name": "l2",
+                  "a": "core1",
+                  "b": "edge2",
+                  "a4": "10.40.20.5/30",
+                  "b4": "10.40.20.6/30",
+                  "a6": "fd00:3540:20:2::1/64",
+                  "b6": "fd00:3540:20:2::2/64"
+                },
+                {
+                  "name": "l3",
+                  "a": "edge1",
+                  "b": "core2",
+                  "a4": "10.40.20.9/30",
+                  "b4": "10.40.20.10/30",
+                  "a6": "fd00:3540:20:3::1/64",
+                  "b6": "fd00:3540:20:3::2/64"
+                },
+                {
+                  "name": "l4",
+                  "a": "core2",
+                  "b": "edge2",
+                  "a4": "10.40.20.13/30",
+                  "b4": "10.40.20.14/30",
+                  "a6": "fd00:3540:20:4::1/64",
+                  "b6": "fd00:3540:20:4::2/64"
+                }
+              ]
+            },
+            "overlay": {
+              "mtu": 1450,
+              "port": 4789
+            },
+            "tenants": [
+              {
+                "name": "startup",
+                "vni": 40100,
+                "subnet4": "10.40.100.0/24",
+                "subnet6": "fd00:3540:100::/64",
+                "endpoints": [
+                  {
+                    "name": "st1",
+                    "floor": 1,
+                    "ipv4": "10.40.100.11/24",
+                    "ipv6": "fd00:3540:100::11/64"
+                  },
+                  {
+                    "name": "st2",
+                    "floor": 2,
+                    "ipv4": "10.40.100.12/24",
+                    "ipv6": "fd00:3540:100::12/64"
+                  }
+                ]
+              },
+              {
+                "name": "research",
+                "vni": 40200,
+                "subnet4": "10.40.100.0/24",
+                "subnet6": "fd00:3540:100::/64",
+                "endpoints": [
+                  {
+                    "name": "rs1",
+                    "floor": 1,
+                    "ipv4": "10.40.100.11/24",
+                    "ipv6": "fd00:3540:100::11/64"
+                  },
+                  {
+                    "name": "rs2",
+                    "floor": 2,
+                    "ipv4": "10.40.100.12/24",
+                    "ipv6": "fd00:3540:100::12/64"
+                  }
+                ]
+              },
+              {
+                "name": "building",
+                "vni": 40300,
+                "subnet4": "10.40.200.0/24",
+                "subnet6": "fd00:3540:200::/64",
+                "endpoints": [
+                  {
+                    "name": "iot1",
+                    "floor": 1,
+                    "ipv4": "10.40.200.11/24",
+                    "ipv6": "fd00:3540:200::11/64"
+                  },
+                  {
+                    "name": "iot2",
+                    "floor": 2,
+                    "ipv4": "10.40.200.12/24",
+                    "ipv6": "fd00:3540:200::12/64"
+                  }
+                ]
+              }
+            ],
+            "policy": {
+              "backend": "nft",
+              "permit_tcp": [
+                80,
+                5201
+              ],
+              "deny_tcp": [
+                8080
+              ],
+              "allow_icmp": true
+            },
+            "monitoring": {
+              "interval": 2,
+              "failures": 3,
+              "cooldown": 60,
+              "max_attempts": 1,
+              "automatic": true
+            }
+          },
+          "intent_hash": "18eca4d7af994ba674660587b3d62b49ed444db7ad4a1a53f93af9ef61fa3411",
+          "override": {},
+          "path": "primary"
+        },
+        "target": {
+          "intent": {
+            "underlay": {
+              "mtu": 1500,
+              "active_path": "primary",
+              "routers": [
+                {
+                  "name": "edge1",
+                  "ipv4": "10.40.0.11/32",
+                  "ipv6": "fd00:3540:0::11/128"
+                },
+                {
+                  "name": "edge2",
+                  "ipv4": "10.40.0.12/32",
+                  "ipv6": "fd00:3540:0::12/128"
+                },
+                {
+                  "name": "core1",
+                  "ipv4": "10.40.0.21/32",
+                  "ipv6": "fd00:3540:0::21/128"
+                },
+                {
+                  "name": "core2",
+                  "ipv4": "10.40.0.22/32",
+                  "ipv6": "fd00:3540:0::22/128"
+                }
+              ],
+              "links": [
+                {
+                  "name": "l1",
+                  "a": "edge1",
+                  "b": "core1",
+                  "a4": "10.40.20.1/30",
+                  "b4": "10.40.20.2/30",
+                  "a6": "fd00:3540:20:1::1/64",
+                  "b6": "fd00:3540:20:1::2/64"
+                },
+                {
+                  "name": "l2",
+                  "a": "core1",
+                  "b": "edge2",
+                  "a4": "10.40.20.5/30",
+                  "b4": "10.40.20.6/30",
+                  "a6": "fd00:3540:20:2::1/64",
+                  "b6": "fd00:3540:20:2::2/64"
+                },
+                {
+                  "name": "l3",
+                  "a": "edge1",
+                  "b": "core2",
+                  "a4": "10.40.20.9/30",
+                  "b4": "10.40.20.10/30",
+                  "a6": "fd00:3540:20:3::1/64",
+                  "b6": "fd00:3540:20:3::2/64"
+                },
+                {
+                  "name": "l4",
+                  "a": "core2",
+                  "b": "edge2",
+                  "a4": "10.40.20.13/30",
+                  "b4": "10.40.20.14/30",
+                  "a6": "fd00:3540:20:4::1/64",
+                  "b6": "fd00:3540:20:4::2/64"
+                }
+              ]
+            },
+            "overlay": {
+              "mtu": 1450,
+              "port": 4789
+            },
+            "tenants": [
+              {
+                "name": "startup",
+                "vni": 40100,
+                "subnet4": "10.40.100.0/24",
+                "subnet6": "fd00:3540:100::/64",
+                "endpoints": [
+                  {
+                    "name": "st1",
+                    "floor": 1,
+                    "ipv4": "10.40.100.11/24",
+                    "ipv6": "fd00:3540:100::11/64"
+                  },
+                  {
+                    "name": "st2",
+                    "floor": 2,
+                    "ipv4": "10.40.100.12/24",
+                    "ipv6": "fd00:3540:100::12/64"
+                  }
+                ]
+              },
+              {
+                "name": "research",
+                "vni": 40200,
+                "subnet4": "10.40.100.0/24",
+                "subnet6": "fd00:3540:100::/64",
+                "endpoints": [
+                  {
+                    "name": "rs1",
+                    "floor": 1,
+                    "ipv4": "10.40.100.11/24",
+                    "ipv6": "fd00:3540:100::11/64"
+                  },
+                  {
+                    "name": "rs2",
+                    "floor": 2,
+                    "ipv4": "10.40.100.12/24",
+                    "ipv6": "fd00:3540:100::12/64"
+                  }
+                ]
+              },
+              {
+                "name": "building",
+                "vni": 40300,
+                "subnet4": "10.40.200.0/24",
+                "subnet6": "fd00:3540:200::/64",
+                "endpoints": [
+                  {
+                    "name": "iot1",
+                    "floor": 1,
+                    "ipv4": "10.40.200.11/24",
+                    "ipv6": "fd00:3540:200::11/64"
+                  },
+                  {
+                    "name": "iot2",
+                    "floor": 2,
+                    "ipv4": "10.40.200.12/24",
+                    "ipv6": "fd00:3540:200::12/64"
+                  }
+                ]
+              }
+            ],
+            "policy": {
+              "backend": "nft",
+              "permit_tcp": [
+                80,
+                5201
+              ],
+              "deny_tcp": [
+                8080
+              ],
+              "allow_icmp": true
+            },
+            "monitoring": {
+              "interval": 2,
+              "failures": 3,
+              "cooldown": 60,
+              "max_attempts": 1,
+              "automatic": true
+            }
+          },
+          "intent_hash": "18eca4d7af994ba674660587b3d62b49ed444db7ad4a1a53f93af9ef61fa3411",
+          "override": {
+            "path": "backup",
+            "reason": "primary failure",
+            "time": 1798306284.1187668
+          },
+          "path": "backup"
+        },
+        "completed_changes": [
+          {
+            "kind": "routes",
+            "namespace": "edge2"
+          }
+        ],
+        "verification": {
+          "state_faults": [],
+          "traffic": {
+            "startup-ipv4": true,
+            "startup-ipv4-reverse": true,
+            "startup-ipv6": false,
+            "startup-ipv6-reverse": false,
+            "research-ipv4": true,
+            "research-ipv4-reverse": true,
+            "research-ipv6": true,
+            "research-ipv6-reverse": true,
+            "building-ipv4": true,
+            "building-ipv4-reverse": true,
+            "building-ipv6": true,
+            "building-ipv6-reverse": true
+          },
+          "observed_routes": {
+            "edge1": {
+              "ipv4": {
+                "destination": "10.40.0.12",
+                "source": "10.40.0.11",
+                "device": "l3",
+                "gateway": "10.40.20.10",
+                "path": "backup",
+                "error": null
+              },
+              "ipv6": {
+                "destination": "fd00:3540::12",
+                "source": "fd00:3540::11",
+                "device": "l3",
+                "gateway": "fd00:3540:20:3::2",
+                "path": "backup",
+                "error": null
+              }
+            },
+            "edge2": {
+              "ipv4": {
+                "destination": "10.40.0.11",
+                "source": "10.40.0.12",
+                "device": "l4",
+                "gateway": "10.40.20.13",
+                "path": "backup",
+                "error": null
+              },
+              "ipv6": {
+                "destination": "fd00:3540::11",
+                "source": "fd00:3540::12",
+                "device": "l4",
+                "gateway": "fd00:3540:20:4::1",
+                "path": "backup",
+                "error": null
+              }
+            }
+          },
+          "health": {
+            "primary": {
+              "available": false,
+              "rtt_ms": null
+            },
+            "backup": {
+              "available": true,
+              "rtt_ms": 0.07
+            }
+          },
+          "services": {},
+          "passed": false
+        },
+        "recovery": {
+          "action": "complete_target",
+          "observed_at": 1798306298.5046663,
+          "observed_routes": {
+            "edge1": {
+              "ipv4": {
+                "destination": "10.40.0.12",
+                "source": "10.40.0.11",
+                "device": "l3",
+                "gateway": "10.40.20.10",
+                "path": "backup",
+                "error": null
+              },
+              "ipv6": {
+                "destination": "fd00:3540::12",
+                "source": "fd00:3540::11",
+                "device": "l3",
+                "gateway": "fd00:3540:20:3::2",
+                "path": "backup",
+                "error": null
+              }
+            },
+            "edge2": {
+              "ipv4": {
+                "destination": "10.40.0.11",
+                "source": "10.40.0.12",
+                "device": "l2",
+                "gateway": "10.40.20.5",
+                "path": "primary",
+                "error": null
+              },
+              "ipv6": {
+                "destination": "fd00:3540::11",
+                "source": "fd00:3540::12",
+                "device": "l2",
+                "gateway": "fd00:3540:20:2::1",
+                "path": "primary",
+                "error": null
+              }
+            }
+          },
+          "health": {
+            "primary": {
+              "available": false,
+              "rtt_ms": null
+            },
+            "backup": {
+              "available": true,
+              "rtt_ms": 0.058
+            }
+          },
+          "automatic_attempted_at": 1798306298.5046742
+        },
+        "monitor_sample": {
+          "failures": 3,
+          "attempts": 1,
+          "last_attempt": 1798306284.1187668,
+          "operator_restored_at": 1798306267.3873072,
+          "time": 1798306284.1187668,
+          "paths": {
+            "primary": {
+              "available": false,
+              "rtt_ms": null
+            },
+            "backup": {
+              "available": true,
+              "rtt_ms": 0.085
+            }
+          },
+          "action": "switch_backup",
+          "incident": true,
+          "operation_id": "695d7c94afd44a0189cdc2bd7ffc1ab2"
+        },
+        "updated_at": 1798306302.6671145,
+        "selected_path": "backup",
+        "error": "Verification failed: {'state': [], 'traffic': {'startup-ipv4': True, 'startup-ipv4-reverse': True, 'startup-ipv6': False, 'startup-ipv6-reverse': False, 'research-ipv4': True, 'research-ipv4-reverse': True, 'research-ipv6': True, 'research-ipv6-reverse': True, 'building-ipv4': True, 'building-ipv4-reverse': True, 'building-ipv6': True, 'building-ipv6-reverse': True}}",
+        "failed_phase": "verifying"
+      }
+    }
+  },
+  "verified_at": 1798306302.691779,
+  "fault_to_verified_s": 24.538426213002822,
+  "apply_to_verified_s": 5.367224533998524,
+  "presenter_wait_before_verification_s": 0,
+  "fault_to_verified_excluding_input_s": 24.538426213002822,
+  "cleanup": {
+    "time": 1798306307.8557346,
+    "routes": {
+      "edge1": {
+        "ipv4": [
+          {
+            "dst": "10.40.0.12",
+            "from": "10.40.0.11",
+            "gateway": "10.40.20.2",
+            "dev": "l1",
+            "flags": [],
+            "uid": 0,
+            "cache": []
+          }
+        ],
+        "ipv6": [
+          {
+            "dst": "fd00:3540::12",
+            "from": "fd00:3540::11",
+            "gateway": "fd00:3540:20:1::2",
+            "dev": "l1",
+            "prefsrc": "fd00:3540:20:1::1",
+            "metric": 1024,
+            "flags": [],
+            "pref": "medium"
+          }
+        ]
+      },
+      "edge2": {
+        "ipv4": [
+          {
+            "dst": "10.40.0.11",
+            "from": "10.40.0.12",
+            "gateway": "10.40.20.5",
+            "dev": "l2",
+            "flags": [],
+            "uid": 0,
+            "cache": []
+          }
+        ],
+        "ipv6": [
+          {
+            "dst": "fd00:3540::11",
+            "from": "fd00:3540::12",
+            "gateway": "fd00:3540:20:2::1",
+            "dev": "l2",
+            "prefsrc": "fd00:3540:20:2::2",
+            "metric": 1024,
+            "flags": [],
+            "pref": "medium"
+          }
+        ]
+      }
+    },
+    "health": {
+      "primary": {
+        "available": true,
+        "rtt_ms": 0.042
+      },
+      "backup": {
+        "available": true,
+        "rtt_ms": 0.103
+      }
+    },
+    "traffic": {
+      "st1->st2 ipv4": {
+        "ping": true,
+        "http_identity": "st2",
+        "http_ok": true
+      },
+      "st1->st2 ipv6": {
+        "ping": true,
+        "http_identity": "st2",
+        "http_ok": true
+      },
+      "st2->st1 ipv4": {
+        "ping": true,
+        "http_identity": "",
+        "http_ok": false
+      },
+      "st2->st1 ipv6": {
+        "ping": true,
+        "http_identity": "",
+        "http_ok": false
+      },
+      "rs1->rs2 ipv4": {
+        "ping": true,
+        "http_identity": "rs2",
+        "http_ok": true
+      },
+      "rs1->rs2 ipv6": {
+        "ping": true,
+        "http_identity": "rs2",
+        "http_ok": true
+      },
+      "rs2->rs1 ipv4": {
+        "ping": true,
+        "http_identity": "rs1",
+        "http_ok": true
+      },
+      "rs2->rs1 ipv6": {
+        "ping": true,
+        "http_identity": "rs1",
+        "http_ok": true
+      },
+      "iot1->iot2 ipv4": {
+        "ping": true,
+        "http_identity": "iot2",
+        "http_ok": true
+      },
+      "iot1->iot2 ipv6": {
+        "ping": true,
+        "http_identity": "iot2",
+        "http_ok": true
+      },
+      "iot2->iot1 ipv4": {
+        "ping": true,
+        "http_identity": "iot1",
+        "http_ok": true
+      },
+      "iot2->iot1 ipv6": {
+        "ping": true,
+        "http_identity": "iot1",
+        "http_ok": true
+      }
+    },
+    "override": {},
+    "accepted_path": "primary",
+    "monitor": {
+      "failures": 0,
+      "attempts": 0,
+      "last_attempt": 1798306284.1187668,
+      "operator_restored_at": 1798306307.8534634
+    },
+    "plan": {
+      "changes": [],
+      "rebuild_required": [],
+      "effective_path": "primary",
+      "intent_hash": "18eca4d7af994ba674660587b3d62b49ed444db7ad4a1a53f93af9ef61fa3411",
+      "override": {},
+      "transition": {
+        "unfinished": false,
+        "inconsistent": false,
+        "observed_routes": {
+          "edge1": {
+            "ipv4": {
+              "destination": "10.40.0.12",
+              "source": "10.40.0.11",
+              "device": "l1",
+              "gateway": "10.40.20.2",
+              "path": "primary",
+              "error": null
+            },
+            "ipv6": {
+              "destination": "fd00:3540::12",
+              "source": "fd00:3540::11",
+              "device": "l1",
+              "gateway": "fd00:3540:20:1::2",
+              "path": "primary",
+              "error": null
+            }
+          },
+          "edge2": {
+            "ipv4": {
+              "destination": "10.40.0.11",
+              "source": "10.40.0.12",
+              "device": "l2",
+              "gateway": "10.40.20.5",
+              "path": "primary",
+              "error": null
+            },
+            "ipv6": {
+              "destination": "fd00:3540::11",
+              "source": "fd00:3540::12",
+              "device": "l2",
+              "gateway": "fd00:3540:20:2::1",
+              "path": "primary",
+              "error": null
+            }
+          }
+        },
+        "observed_path": "primary",
+        "operation": {
+          "id": "10fcbea76cf14ccda904e656e1a20331",
+          "created_at": 1798306305.784658,
+          "phase": "committed",
+          "reason": "requested path change",
+          "previous": {
+            "intent": {
+              "underlay": {
+                "mtu": 1500,
+                "active_path": "primary",
+                "routers": [
+                  {
+                    "name": "edge1",
+                    "ipv4": "10.40.0.11/32",
+                    "ipv6": "fd00:3540:0::11/128"
+                  },
+                  {
+                    "name": "edge2",
+                    "ipv4": "10.40.0.12/32",
+                    "ipv6": "fd00:3540:0::12/128"
+                  },
+                  {
+                    "name": "core1",
+                    "ipv4": "10.40.0.21/32",
+                    "ipv6": "fd00:3540:0::21/128"
+                  },
+                  {
+                    "name": "core2",
+                    "ipv4": "10.40.0.22/32",
+                    "ipv6": "fd00:3540:0::22/128"
+                  }
+                ],
+                "links": [
+                  {
+                    "name": "l1",
+                    "a": "edge1",
+                    "b": "core1",
+                    "a4": "10.40.20.1/30",
+                    "b4": "10.40.20.2/30",
+                    "a6": "fd00:3540:20:1::1/64",
+                    "b6": "fd00:3540:20:1::2/64"
+                  },
+                  {
+                    "name": "l2",
+                    "a": "core1",
+                    "b": "edge2",
+                    "a4": "10.40.20.5/30",
+                    "b4": "10.40.20.6/30",
+                    "a6": "fd00:3540:20:2::1/64",
+                    "b6": "fd00:3540:20:2::2/64"
+                  },
+                  {
+                    "name": "l3",
+                    "a": "edge1",
+                    "b": "core2",
+                    "a4": "10.40.20.9/30",
+                    "b4": "10.40.20.10/30",
+                    "a6": "fd00:3540:20:3::1/64",
+                    "b6": "fd00:3540:20:3::2/64"
+                  },
+                  {
+                    "name": "l4",
+                    "a": "core2",
+                    "b": "edge2",
+                    "a4": "10.40.20.13/30",
+                    "b4": "10.40.20.14/30",
+                    "a6": "fd00:3540:20:4::1/64",
+                    "b6": "fd00:3540:20:4::2/64"
+                  }
+                ]
+              },
+              "overlay": {
+                "mtu": 1450,
+                "port": 4789
+              },
+              "tenants": [
+                {
+                  "name": "startup",
+                  "vni": 40100,
+                  "subnet4": "10.40.100.0/24",
+                  "subnet6": "fd00:3540:100::/64",
+                  "endpoints": [
+                    {
+                      "name": "st1",
+                      "floor": 1,
+                      "ipv4": "10.40.100.11/24",
+                      "ipv6": "fd00:3540:100::11/64"
+                    },
+                    {
+                      "name": "st2",
+                      "floor": 2,
+                      "ipv4": "10.40.100.12/24",
+                      "ipv6": "fd00:3540:100::12/64"
+                    }
+                  ]
+                },
+                {
+                  "name": "research",
+                  "vni": 40200,
+                  "subnet4": "10.40.100.0/24",
+                  "subnet6": "fd00:3540:100::/64",
+                  "endpoints": [
+                    {
+                      "name": "rs1",
+                      "floor": 1,
+                      "ipv4": "10.40.100.11/24",
+                      "ipv6": "fd00:3540:100::11/64"
+                    },
+                    {
+                      "name": "rs2",
+                      "floor": 2,
+                      "ipv4": "10.40.100.12/24",
+                      "ipv6": "fd00:3540:100::12/64"
+                    }
+                  ]
+                },
+                {
+                  "name": "building",
+                  "vni": 40300,
+                  "subnet4": "10.40.200.0/24",
+                  "subnet6": "fd00:3540:200::/64",
+                  "endpoints": [
+                    {
+                      "name": "iot1",
+                      "floor": 1,
+                      "ipv4": "10.40.200.11/24",
+                      "ipv6": "fd00:3540:200::11/64"
+                    },
+                    {
+                      "name": "iot2",
+                      "floor": 2,
+                      "ipv4": "10.40.200.12/24",
+                      "ipv6": "fd00:3540:200::12/64"
+                    }
+                  ]
+                }
+              ],
+              "policy": {
+                "backend": "nft",
+                "permit_tcp": [
+                  80,
+                  5201
+                ],
+                "deny_tcp": [
+                  8080
+                ],
+                "allow_icmp": true
+              },
+              "monitoring": {
+                "interval": 2,
+                "failures": 3,
+                "cooldown": 60,
+                "max_attempts": 1,
+                "automatic": true
+              }
+            },
+            "intent_hash": "18eca4d7af994ba674660587b3d62b49ed444db7ad4a1a53f93af9ef61fa3411",
+            "override": {
+              "path": "backup",
+              "reason": "primary failure",
+              "time": 1798306284.1187668
+            },
+            "path": "backup"
+          },
+          "target": {
+            "intent": {
+              "underlay": {
+                "mtu": 1500,
+                "active_path": "primary",
+                "routers": [
+                  {
+                    "name": "edge1",
+                    "ipv4": "10.40.0.11/32",
+                    "ipv6": "fd00:3540:0::11/128"
+                  },
+                  {
+                    "name": "edge2",
+                    "ipv4": "10.40.0.12/32",
+                    "ipv6": "fd00:3540:0::12/128"
+                  },
+                  {
+                    "name": "core1",
+                    "ipv4": "10.40.0.21/32",
+                    "ipv6": "fd00:3540:0::21/128"
+                  },
+                  {
+                    "name": "core2",
+                    "ipv4": "10.40.0.22/32",
+                    "ipv6": "fd00:3540:0::22/128"
+                  }
+                ],
+                "links": [
+                  {
+                    "name": "l1",
+                    "a": "edge1",
+                    "b": "core1",
+                    "a4": "10.40.20.1/30",
+                    "b4": "10.40.20.2/30",
+                    "a6": "fd00:3540:20:1::1/64",
+                    "b6": "fd00:3540:20:1::2/64"
+                  },
+                  {
+                    "name": "l2",
+                    "a": "core1",
+                    "b": "edge2",
+                    "a4": "10.40.20.5/30",
+                    "b4": "10.40.20.6/30",
+                    "a6": "fd00:3540:20:2::1/64",
+                    "b6": "fd00:3540:20:2::2/64"
+                  },
+                  {
+                    "name": "l3",
+                    "a": "edge1",
+                    "b": "core2",
+                    "a4": "10.40.20.9/30",
+                    "b4": "10.40.20.10/30",
+                    "a6": "fd00:3540:20:3::1/64",
+                    "b6": "fd00:3540:20:3::2/64"
+                  },
+                  {
+                    "name": "l4",
+                    "a": "core2",
+                    "b": "edge2",
+                    "a4": "10.40.20.13/30",
+                    "b4": "10.40.20.14/30",
+                    "a6": "fd00:3540:20:4::1/64",
+                    "b6": "fd00:3540:20:4::2/64"
+                  }
+                ]
+              },
+              "overlay": {
+                "mtu": 1450,
+                "port": 4789
+              },
+              "tenants": [
+                {
+                  "name": "startup",
+                  "vni": 40100,
+                  "subnet4": "10.40.100.0/24",
+                  "subnet6": "fd00:3540:100::/64",
+                  "endpoints": [
+                    {
+                      "name": "st1",
+                      "floor": 1,
+                      "ipv4": "10.40.100.11/24",
+                      "ipv6": "fd00:3540:100::11/64"
+                    },
+                    {
+                      "name": "st2",
+                      "floor": 2,
+                      "ipv4": "10.40.100.12/24",
+                      "ipv6": "fd00:3540:100::12/64"
+                    }
+                  ]
+                },
+                {
+                  "name": "research",
+                  "vni": 40200,
+                  "subnet4": "10.40.100.0/24",
+                  "subnet6": "fd00:3540:100::/64",
+                  "endpoints": [
+                    {
+                      "name": "rs1",
+                      "floor": 1,
+                      "ipv4": "10.40.100.11/24",
+                      "ipv6": "fd00:3540:100::11/64"
+                    },
+                    {
+                      "name": "rs2",
+                      "floor": 2,
+                      "ipv4": "10.40.100.12/24",
+                      "ipv6": "fd00:3540:100::12/64"
+                    }
+                  ]
+                },
+                {
+                  "name": "building",
+                  "vni": 40300,
+                  "subnet4": "10.40.200.0/24",
+                  "subnet6": "fd00:3540:200::/64",
+                  "endpoints": [
+                    {
+                      "name": "iot1",
+                      "floor": 1,
+                      "ipv4": "10.40.200.11/24",
+                      "ipv6": "fd00:3540:200::11/64"
+                    },
+                    {
+                      "name": "iot2",
+                      "floor": 2,
+                      "ipv4": "10.40.200.12/24",
+                      "ipv6": "fd00:3540:200::12/64"
+                    }
+                  ]
+                }
+              ],
+              "policy": {
+                "backend": "nft",
+                "permit_tcp": [
+                  80,
+                  5201
+                ],
+                "deny_tcp": [
+                  8080
+                ],
+                "allow_icmp": true
+              },
+              "monitoring": {
+                "interval": 2,
+                "failures": 3,
+                "cooldown": 60,
+                "max_attempts": 1,
+                "automatic": true
+              }
+            },
+            "intent_hash": "18eca4d7af994ba674660587b3d62b49ed444db7ad4a1a53f93af9ef61fa3411",
+            "override": {},
+            "path": "primary"
+          },
+          "completed_changes": [
+            {
+              "kind": "routes",
+              "namespace": "edge1"
+            },
+            {
+              "kind": "routes",
+              "namespace": "edge2"
+            }
+          ],
+          "verification": {
+            "state_faults": [],
+            "traffic": {
+              "startup-ipv4": true,
+              "startup-ipv4-reverse": true,
+              "startup-ipv6": true,
+              "startup-ipv6-reverse": true,
+              "research-ipv4": true,
+              "research-ipv4-reverse": true,
+              "research-ipv6": true,
+              "research-ipv6-reverse": true,
+              "building-ipv4": true,
+              "building-ipv4-reverse": true,
+              "building-ipv6": true,
+              "building-ipv6-reverse": true
+            },
+            "observed_routes": {
+              "edge1": {
+                "ipv4": {
+                  "destination": "10.40.0.12",
+                  "source": "10.40.0.11",
+                  "device": "l1",
+                  "gateway": "10.40.20.2",
+                  "path": "primary",
+                  "error": null
+                },
+                "ipv6": {
+                  "destination": "fd00:3540::12",
+                  "source": "fd00:3540::11",
+                  "device": "l1",
+                  "gateway": "fd00:3540:20:1::2",
+                  "path": "primary",
+                  "error": null
+                }
+              },
+              "edge2": {
+                "ipv4": {
+                  "destination": "10.40.0.11",
+                  "source": "10.40.0.12",
+                  "device": "l2",
+                  "gateway": "10.40.20.5",
+                  "path": "primary",
+                  "error": null
+                },
+                "ipv6": {
+                  "destination": "fd00:3540::11",
+                  "source": "fd00:3540::12",
+                  "device": "l2",
+                  "gateway": "fd00:3540:20:2::1",
+                  "path": "primary",
+                  "error": null
+                }
+              }
+            },
+            "health": {
+              "primary": {
+                "available": true,
+                "rtt_ms": 0.028
+              },
+              "backup": {
+                "available": true,
+                "rtt_ms": 0.023
+              }
+            },
+            "services": {
+              "st1->st2-ipv4": true,
+              "st1->st2-ipv6": true,
+              "rs1->rs2-ipv4": true,
+              "rs1->rs2-ipv6": true,
+              "rs2->rs1-ipv4": true,
+              "rs2->rs1-ipv6": true
+            },
+            "passed": true
+          },
+          "recovery": {},
+          "monitor_sample": null,
+          "updated_at": 1798306307.852513,
+          "selected_path": "primary",
+          "error": null,
+          "committed_at": 1798306307.8525112
+        }
+      },
+      "offline_interfaces": []
+    }
+  }
+}

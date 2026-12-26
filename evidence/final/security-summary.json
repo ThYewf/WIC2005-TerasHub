@@ -1,0 +1,62 @@
+{
+  "success": true,
+  "elapsed_s": 3.540227457000583,
+  "pytest_exit": 0,
+  "cases": {
+    "test_live_tunnel_guard": {
+      "drop_before": {
+        "packets": 236,
+        "bytes": 13286
+      },
+      "drop_after": {
+        "packets": 237,
+        "bytes": 13330
+      },
+      "protected_capture_empty": null
+    },
+    "test_live_forged_vtep_from_tenant_denied": {
+      "drop_before": {
+        "packets": 237,
+        "bytes": 13330
+      },
+      "drop_after": {
+        "packets": 238,
+        "bytes": 13408
+      },
+      "protected_capture_empty": true
+    }
+  },
+  "tenant_before": {
+    "startup-ipv4": true,
+    "startup-ipv4-reverse": true,
+    "startup-ipv6": true,
+    "startup-ipv6-reverse": true,
+    "research-ipv4": true,
+    "research-ipv4-reverse": true,
+    "research-ipv6": true,
+    "research-ipv6-reverse": true,
+    "building-ipv4": true,
+    "building-ipv4-reverse": true,
+    "building-ipv6": true,
+    "building-ipv6-reverse": true
+  },
+  "tenant_after": {
+    "startup-ipv4": true,
+    "startup-ipv4-reverse": true,
+    "startup-ipv6": true,
+    "startup-ipv6-reverse": true,
+    "research-ipv4": true,
+    "research-ipv4-reverse": true,
+    "research-ipv6": true,
+    "research-ipv6-reverse": true,
+    "building-ipv4": true,
+    "building-ipv4-reverse": true,
+    "building-ipv6": true,
+    "building-ipv6-reverse": true
+  },
+  "edge1_guard": "table inet th_tunnel {\n\tchain input {\n\t\ttype filter hook input priority -100; policy accept;\n\t\tiifname != { \"l1\", \"l3\", \"lo\" } counter packets 229 bytes 12978 drop\n\t\tudp dport 4789 iifname { \"l1\", \"l3\" } ip saddr 10.40.0.12 ip daddr 10.40.0.11 counter packets 1212162 bytes 136156254 accept\n\t\tudp dport 4789 counter packets 7 bytes 308 drop\n\t}\n\n\tchain forward {\n\t\ttype filter hook forward priority -100; policy drop;\n\t\tiifname { \"l1\", \"l3\" } oifname { \"l1\", \"l3\" } counter packets 0 bytes 0 accept\n\t}\n}\n",
+  "policy_unchanged": true,
+  "capture_pids_before": [],
+  "capture_pids_after": [],
+  "captures_cleaned_up": true
+}

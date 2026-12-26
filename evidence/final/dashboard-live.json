@@ -1,0 +1,976 @@
+{
+  "samples": {
+    "healthy_with_foreground_monitor": {
+      "time": 1798306193.5510967,
+      "state": "HEALTHY",
+      "controller": true,
+      "monitor_running": true,
+      "preferred": "primary",
+      "effective": "primary",
+      "accepted": "primary",
+      "paths": {
+        "primary": {
+          "available": true,
+          "rtt_ms": 0.034
+        },
+        "backup": {
+          "available": true,
+          "rtt_ms": 0.038
+        }
+      },
+      "routes": {
+        "edge1": {
+          "ipv4": {
+            "destination": "10.40.0.12",
+            "source": "10.40.0.11",
+            "device": "l1",
+            "gateway": "10.40.20.2",
+            "path": "primary",
+            "error": null
+          },
+          "ipv6": {
+            "destination": "fd00:3540::12",
+            "source": "fd00:3540::11",
+            "device": "l1",
+            "gateway": "fd00:3540:20:1::2",
+            "path": "primary",
+            "error": null
+          }
+        },
+        "edge2": {
+          "ipv4": {
+            "destination": "10.40.0.11",
+            "source": "10.40.0.12",
+            "device": "l2",
+            "gateway": "10.40.20.5",
+            "path": "primary",
+            "error": null
+          },
+          "ipv6": {
+            "destination": "fd00:3540::11",
+            "source": "fd00:3540::12",
+            "device": "l2",
+            "gateway": "fd00:3540:20:2::1",
+            "path": "primary",
+            "error": null
+          }
+        }
+      },
+      "counters": {
+        "l1": {
+          "rx": {
+            "bytes": 102020073,
+            "packets": 808140,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 57524494449,
+            "packets": 1699225,
+            "errors": 0,
+            "dropped": 306,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        },
+        "l3": {
+          "rx": {
+            "bytes": 274918,
+            "packets": 2049,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 307553,
+            "packets": 2311,
+            "errors": 0,
+            "dropped": 45,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        }
+      },
+      "unfinished": false,
+      "inconsistent": false,
+      "phase": "committed",
+      "target": null,
+      "last_poll": 1798306193.4312341,
+      "poll_age_s": 0.11986255645751953,
+      "poll_stale": false,
+      "failures": 0,
+      "threshold": 3,
+      "attempts": 0,
+      "max_attempts": 1,
+      "cooldown_s": 0,
+      "automatic": true,
+      "events": [
+        {
+          "time": 1798302386.989654,
+          "operation": "fault",
+          "detail": "core2/l3 up"
+        },
+        {
+          "time": 1798302398.1004,
+          "operation": "apply",
+          "detail": "verified backup"
+        },
+        {
+          "time": 1798302420.7664607,
+          "operation": "apply",
+          "detail": "verified backup"
+        },
+        {
+          "time": 1798302420.7666187,
+          "operation": "fault",
+          "detail": "core1/l1 up"
+        },
+        {
+          "time": 1798302423.2773614,
+          "operation": "apply",
+          "detail": "verified primary"
+        }
+      ],
+      "warnings": []
+    },
+    "degraded_primary": {
+      "time": 1798306197.6994097,
+      "state": "DEGRADED",
+      "controller": true,
+      "monitor_running": false,
+      "preferred": "primary",
+      "effective": "primary",
+      "accepted": "primary",
+      "paths": {
+        "primary": {
+          "available": false,
+          "rtt_ms": null
+        },
+        "backup": {
+          "available": true,
+          "rtt_ms": 0.058
+        }
+      },
+      "routes": {
+        "edge1": {
+          "ipv4": {
+            "destination": "10.40.0.12",
+            "source": "10.40.0.11",
+            "device": "l1",
+            "gateway": "10.40.20.2",
+            "path": "primary",
+            "error": null
+          },
+          "ipv6": {
+            "destination": "fd00:3540::12",
+            "source": "fd00:3540::11",
+            "device": "l1",
+            "gateway": "fd00:3540:20:1::2",
+            "path": "primary",
+            "error": null
+          }
+        },
+        "edge2": {
+          "ipv4": {
+            "destination": "10.40.0.11",
+            "source": "10.40.0.12",
+            "device": "l2",
+            "gateway": "10.40.20.5",
+            "path": "primary",
+            "error": null
+          },
+          "ipv6": {
+            "destination": "fd00:3540::11",
+            "source": "fd00:3540::12",
+            "device": "l2",
+            "gateway": "fd00:3540:20:2::1",
+            "path": "primary",
+            "error": null
+          }
+        }
+      },
+      "counters": {
+        "l1": {
+          "rx": {
+            "bytes": 102020367,
+            "packets": 808143,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 57524494743,
+            "packets": 1699228,
+            "errors": 0,
+            "dropped": 307,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        },
+        "l3": {
+          "rx": {
+            "bytes": 275310,
+            "packets": 2053,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 307945,
+            "packets": 2315,
+            "errors": 0,
+            "dropped": 45,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        }
+      },
+      "unfinished": false,
+      "inconsistent": false,
+      "phase": "committed",
+      "target": null,
+      "last_poll": 1798306195.4315932,
+      "poll_age_s": 2.2678165435791016,
+      "poll_stale": false,
+      "failures": 0,
+      "threshold": 3,
+      "attempts": 0,
+      "max_attempts": 1,
+      "cooldown_s": 0,
+      "automatic": true,
+      "events": [
+        {
+          "time": 1798302398.1004,
+          "operation": "apply",
+          "detail": "verified backup"
+        },
+        {
+          "time": 1798302420.7664607,
+          "operation": "apply",
+          "detail": "verified backup"
+        },
+        {
+          "time": 1798302420.7666187,
+          "operation": "fault",
+          "detail": "core1/l1 up"
+        },
+        {
+          "time": 1798302423.2773614,
+          "operation": "apply",
+          "detail": "verified primary"
+        },
+        {
+          "time": 1798306196.6568863,
+          "operation": "fault",
+          "detail": "core1/l1 down"
+        }
+      ],
+      "warnings": [
+        "Foreground monitor inactive. Dashboard never requests remediation."
+      ]
+    },
+    "interruption": {
+      "time": 1798306222.8479633,
+      "state": "INTERRUPTED",
+      "controller": false,
+      "monitor_running": false,
+      "preferred": "primary",
+      "effective": "primary",
+      "accepted": "primary",
+      "paths": {
+        "primary": {
+          "available": false,
+          "rtt_ms": null
+        },
+        "backup": {
+          "available": true,
+          "rtt_ms": 0.062
+        }
+      },
+      "routes": {
+        "edge1": {
+          "ipv4": {
+            "destination": "10.40.0.12",
+            "source": "10.40.0.11",
+            "device": "l3",
+            "gateway": "10.40.20.10",
+            "path": "backup",
+            "error": null
+          },
+          "ipv6": {
+            "destination": "fd00:3540::12",
+            "source": "fd00:3540::11",
+            "device": "l3",
+            "gateway": "fd00:3540:20:3::2",
+            "path": "backup",
+            "error": null
+          }
+        },
+        "edge2": {
+          "ipv4": {
+            "destination": "10.40.0.11",
+            "source": "10.40.0.12",
+            "device": "l2",
+            "gateway": "10.40.20.5",
+            "path": "primary",
+            "error": null
+          },
+          "ipv6": {
+            "destination": "fd00:3540::11",
+            "source": "fd00:3540::12",
+            "device": "l2",
+            "gateway": "fd00:3540:20:2::1",
+            "path": "primary",
+            "error": null
+          }
+        }
+      },
+      "counters": {
+        "l1": {
+          "rx": {
+            "bytes": 102035353,
+            "packets": 808247,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 57524508832,
+            "packets": 1699326,
+            "errors": 0,
+            "dropped": 318,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        },
+        "l3": {
+          "rx": {
+            "bytes": 276080,
+            "packets": 2062,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 311271,
+            "packets": 2342,
+            "errors": 0,
+            "dropped": 45,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        }
+      },
+      "unfinished": true,
+      "inconsistent": true,
+      "phase": "applying",
+      "target": "backup",
+      "last_poll": 1798306213.6609619,
+      "poll_age_s": 9.187001466751099,
+      "poll_stale": true,
+      "failures": 3,
+      "threshold": 3,
+      "attempts": 1,
+      "max_attempts": 1,
+      "cooldown_s": 50.8129985332489,
+      "automatic": true,
+      "events": [
+        {
+          "time": 1798306199.5219705,
+          "operation": "apply",
+          "detail": "verified primary"
+        },
+        {
+          "time": 1798306199.5221348,
+          "operation": "fault",
+          "detail": "core1/l1 up"
+        },
+        {
+          "time": 1798306207.8515894,
+          "operation": "fault",
+          "detail": "core1/l1 down"
+        },
+        {
+          "time": 1798306210.6917138,
+          "operation": "monitor",
+          "detail": "transient"
+        },
+        {
+          "time": 1798306212.6854646,
+          "operation": "monitor",
+          "detail": "transient"
+        }
+      ],
+      "warnings": [
+        "API unavailable. Local kernel and runtime observations are shown.",
+        "No recent authoritative monitor poll. Path probes above are dashboard observations.",
+        "Foreground monitor inactive. Dashboard never requests remediation."
+      ]
+    },
+    "check": {
+      "time": 1798306224.9643242,
+      "state": "INTERRUPTED",
+      "controller": true,
+      "monitor_running": false,
+      "preferred": "primary",
+      "effective": "primary",
+      "accepted": "primary",
+      "paths": {
+        "primary": {
+          "available": false,
+          "rtt_ms": null
+        },
+        "backup": {
+          "available": true,
+          "rtt_ms": 0.042
+        }
+      },
+      "routes": {
+        "edge1": {
+          "ipv4": {
+            "destination": "10.40.0.12",
+            "source": "10.40.0.11",
+            "device": "l3",
+            "gateway": "10.40.20.10",
+            "path": "backup",
+            "error": null
+          },
+          "ipv6": {
+            "destination": "fd00:3540::12",
+            "source": "fd00:3540::11",
+            "device": "l3",
+            "gateway": "fd00:3540:20:3::2",
+            "path": "backup",
+            "error": null
+          }
+        },
+        "edge2": {
+          "ipv4": {
+            "destination": "10.40.0.11",
+            "source": "10.40.0.12",
+            "device": "l2",
+            "gateway": "10.40.20.5",
+            "path": "primary",
+            "error": null
+          },
+          "ipv6": {
+            "destination": "fd00:3540::11",
+            "source": "fd00:3540::12",
+            "device": "l2",
+            "gateway": "fd00:3540:20:2::1",
+            "path": "primary",
+            "error": null
+          }
+        }
+      },
+      "counters": {
+        "l1": {
+          "rx": {
+            "bytes": 102035353,
+            "packets": 808247,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 57524508832,
+            "packets": 1699326,
+            "errors": 0,
+            "dropped": 320,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        },
+        "l3": {
+          "rx": {
+            "bytes": 276178,
+            "packets": 2063,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 311369,
+            "packets": 2343,
+            "errors": 0,
+            "dropped": 45,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        }
+      },
+      "unfinished": true,
+      "inconsistent": true,
+      "phase": "applying",
+      "target": "backup",
+      "last_poll": 1798306213.6609619,
+      "poll_age_s": 11.303362369537354,
+      "poll_stale": true,
+      "failures": 3,
+      "threshold": 3,
+      "attempts": 1,
+      "max_attempts": 1,
+      "cooldown_s": 48.69663763046265,
+      "automatic": true,
+      "events": [
+        {
+          "time": 1798306199.5219705,
+          "operation": "apply",
+          "detail": "verified primary"
+        },
+        {
+          "time": 1798306199.5221348,
+          "operation": "fault",
+          "detail": "core1/l1 up"
+        },
+        {
+          "time": 1798306207.8515894,
+          "operation": "fault",
+          "detail": "core1/l1 down"
+        },
+        {
+          "time": 1798306210.6917138,
+          "operation": "monitor",
+          "detail": "transient"
+        },
+        {
+          "time": 1798306212.6854646,
+          "operation": "monitor",
+          "detail": "transient"
+        }
+      ],
+      "warnings": [
+        "No recent authoritative monitor poll. Path probes above are dashboard observations.",
+        "Foreground monitor inactive. Dashboard never requests remediation."
+      ]
+    },
+    "wait": {
+      "time": 1798306229.2749324,
+      "state": "INTERRUPTED",
+      "controller": true,
+      "monitor_running": false,
+      "preferred": "primary",
+      "effective": "primary",
+      "accepted": "primary",
+      "paths": {
+        "primary": {
+          "available": false,
+          "rtt_ms": null
+        },
+        "backup": {
+          "available": false,
+          "rtt_ms": null
+        }
+      },
+      "routes": {
+        "edge1": {
+          "ipv4": {
+            "destination": "10.40.0.12",
+            "source": "10.40.0.11",
+            "device": "l3",
+            "gateway": "10.40.20.10",
+            "path": "backup",
+            "error": null
+          },
+          "ipv6": {
+            "destination": "fd00:3540::12",
+            "source": "fd00:3540::11",
+            "device": "l3",
+            "gateway": "fd00:3540:20:3::2",
+            "path": "backup",
+            "error": null
+          }
+        },
+        "edge2": {
+          "ipv4": {
+            "destination": "10.40.0.11",
+            "source": "10.40.0.12",
+            "device": "l2",
+            "gateway": "10.40.20.5",
+            "path": "primary",
+            "error": null
+          },
+          "ipv6": {
+            "destination": "fd00:3540::11",
+            "source": "fd00:3540::12",
+            "device": "l2",
+            "gateway": "fd00:3540:20:2::1",
+            "path": "primary",
+            "error": null
+          }
+        }
+      },
+      "counters": {
+        "l1": {
+          "rx": {
+            "bytes": 102035353,
+            "packets": 808247,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 57524508832,
+            "packets": 1699326,
+            "errors": 0,
+            "dropped": 323,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        },
+        "l3": {
+          "rx": {
+            "bytes": 276178,
+            "packets": 2063,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 311369,
+            "packets": 2343,
+            "errors": 0,
+            "dropped": 48,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        }
+      },
+      "unfinished": true,
+      "inconsistent": true,
+      "phase": "applying",
+      "target": "backup",
+      "last_poll": 1798306213.6609619,
+      "poll_age_s": 15.613970518112183,
+      "poll_stale": true,
+      "failures": 3,
+      "threshold": 3,
+      "attempts": 1,
+      "max_attempts": 1,
+      "cooldown_s": 44.38602948188782,
+      "automatic": true,
+      "events": [
+        {
+          "time": 1798306207.8515894,
+          "operation": "fault",
+          "detail": "core1/l1 down"
+        },
+        {
+          "time": 1798306210.6917138,
+          "operation": "monitor",
+          "detail": "transient"
+        },
+        {
+          "time": 1798306212.6854646,
+          "operation": "monitor",
+          "detail": "transient"
+        },
+        {
+          "time": 1798306225.1290057,
+          "operation": "fault",
+          "detail": "core2/l3 down"
+        },
+        {
+          "time": 1798306227.1925292,
+          "operation": "monitor",
+          "detail": "wait_no_healthy_path"
+        }
+      ],
+      "warnings": [
+        "No recent authoritative monitor poll. Path probes above are dashboard observations.",
+        "Foreground monitor inactive. Dashboard never requests remediation."
+      ]
+    },
+    "verified": {
+      "time": 1798306240.7920895,
+      "state": "RECOVERED",
+      "controller": true,
+      "monitor_running": false,
+      "preferred": "primary",
+      "effective": "backup",
+      "accepted": "backup",
+      "paths": {
+        "primary": {
+          "available": false,
+          "rtt_ms": null
+        },
+        "backup": {
+          "available": true,
+          "rtt_ms": 0.088
+        }
+      },
+      "routes": {
+        "edge1": {
+          "ipv4": {
+            "destination": "10.40.0.12",
+            "source": "10.40.0.11",
+            "device": "l3",
+            "gateway": "10.40.20.10",
+            "path": "backup",
+            "error": null
+          },
+          "ipv6": {
+            "destination": "fd00:3540::12",
+            "source": "fd00:3540::11",
+            "device": "l3",
+            "gateway": "fd00:3540:20:3::2",
+            "path": "backup",
+            "error": null
+          }
+        },
+        "edge2": {
+          "ipv4": {
+            "destination": "10.40.0.11",
+            "source": "10.40.0.12",
+            "device": "l4",
+            "gateway": "10.40.20.13",
+            "path": "backup",
+            "error": null
+          },
+          "ipv6": {
+            "destination": "fd00:3540::11",
+            "source": "fd00:3540::12",
+            "device": "l4",
+            "gateway": "fd00:3540:20:4::1",
+            "path": "backup",
+            "error": null
+          }
+        }
+      },
+      "counters": {
+        "l1": {
+          "rx": {
+            "bytes": 102035353,
+            "packets": 808247,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 57524508832,
+            "packets": 1699326,
+            "errors": 0,
+            "dropped": 330,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        },
+        "l3": {
+          "rx": {
+            "bytes": 294228,
+            "packets": 2191,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 329176,
+            "packets": 2471,
+            "errors": 0,
+            "dropped": 48,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        }
+      },
+      "unfinished": false,
+      "inconsistent": false,
+      "phase": "committed",
+      "target": null,
+      "last_poll": 1798306213.6609619,
+      "poll_age_s": 27.13112759590149,
+      "poll_stale": true,
+      "failures": 3,
+      "threshold": 3,
+      "attempts": 1,
+      "max_attempts": 1,
+      "cooldown_s": 32.86887240409851,
+      "automatic": true,
+      "events": [
+        {
+          "time": 1798306212.6854646,
+          "operation": "monitor",
+          "detail": "transient"
+        },
+        {
+          "time": 1798306225.1290057,
+          "operation": "fault",
+          "detail": "core2/l3 down"
+        },
+        {
+          "time": 1798306227.1925292,
+          "operation": "monitor",
+          "detail": "wait_no_healthy_path"
+        },
+        {
+          "time": 1798306229.4826026,
+          "operation": "fault",
+          "detail": "core2/l3 up"
+        },
+        {
+          "time": 1798306234.522991,
+          "operation": "apply",
+          "detail": "verified backup"
+        }
+      ],
+      "warnings": [
+        "No recent authoritative monitor poll. Path probes above are dashboard observations.",
+        "Foreground monitor inactive. Dashboard never requests remediation."
+      ]
+    },
+    "cleanup": {
+      "time": 1798306247.9447474,
+      "state": "HEALTHY",
+      "controller": true,
+      "monitor_running": false,
+      "preferred": "primary",
+      "effective": "primary",
+      "accepted": "primary",
+      "paths": {
+        "primary": {
+          "available": true,
+          "rtt_ms": 0.048
+        },
+        "backup": {
+          "available": true,
+          "rtt_ms": 0.025
+        }
+      },
+      "routes": {
+        "edge1": {
+          "ipv4": {
+            "destination": "10.40.0.12",
+            "source": "10.40.0.11",
+            "device": "l1",
+            "gateway": "10.40.20.2",
+            "path": "primary",
+            "error": null
+          },
+          "ipv6": {
+            "destination": "fd00:3540::12",
+            "source": "fd00:3540::11",
+            "device": "l1",
+            "gateway": "fd00:3540:20:1::2",
+            "path": "primary",
+            "error": null
+          }
+        },
+        "edge2": {
+          "ipv4": {
+            "destination": "10.40.0.11",
+            "source": "10.40.0.12",
+            "device": "l2",
+            "gateway": "10.40.20.5",
+            "path": "primary",
+            "error": null
+          },
+          "ipv6": {
+            "destination": "fd00:3540::11",
+            "source": "fd00:3540::12",
+            "device": "l2",
+            "gateway": "fd00:3540:20:2::1",
+            "path": "primary",
+            "error": null
+          }
+        }
+      },
+      "counters": {
+        "l1": {
+          "rx": {
+            "bytes": 102052179,
+            "packets": 808367,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 57524525001,
+            "packets": 1699442,
+            "errors": 0,
+            "dropped": 331,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        },
+        "l3": {
+          "rx": {
+            "bytes": 295470,
+            "packets": 2200,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 330418,
+            "packets": 2480,
+            "errors": 0,
+            "dropped": 48,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        }
+      },
+      "unfinished": false,
+      "inconsistent": false,
+      "phase": "committed",
+      "target": null,
+      "last_poll": null,
+      "poll_age_s": null,
+      "poll_stale": true,
+      "failures": 0,
+      "threshold": 3,
+      "attempts": 0,
+      "max_attempts": 1,
+      "cooldown_s": 25.716214418411255,
+      "automatic": true,
+      "events": [
+        {
+          "time": 1798306229.4826026,
+          "operation": "fault",
+          "detail": "core2/l3 up"
+        },
+        {
+          "time": 1798306234.522991,
+          "operation": "apply",
+          "detail": "verified backup"
+        },
+        {
+          "time": 1798306242.4657404,
+          "operation": "apply",
+          "detail": "verified backup"
+        },
+        {
+          "time": 1798306242.4659195,
+          "operation": "fault",
+          "detail": "core1/l1 up"
+        },
+        {
+          "time": 1798306245.1094408,
+          "operation": "apply",
+          "detail": "verified primary"
+        }
+      ],
+      "warnings": [
+        "No recent authoritative monitor poll. Path probes above are dashboard observations.",
+        "Foreground monitor inactive. Dashboard never requests remediation."
+      ]
+    }
+  },
+  "stop_preserved_controller_and_routes": true,
+  "curveball_evidence": "runtime/curveball-runs/run-25637re_/experiment.json"
+}

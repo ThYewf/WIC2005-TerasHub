@@ -1,0 +1,14 @@
+TERAS HUB  |  Tunnel guard demonstration
+Artifacts: runtime/security-demo/run-gvjadgwr
+Edge1 guard: inet th_tunnel. Access policy backend: nft.
+  iifname != { "l1", "l3", "lo" } counter drop
+  udp dport 4789 iifname { "l1", "l3" } ip saddr 10.40.0.12 ip daddr 10.40.0.11 counter accept
+  udp dport 4789 counter drop
+Running the two existing isolated regressions…
+Unapproved core VXLAN datagram: drop packets 236 → 237, bytes 13286 → 13330
+  Edge1 input guard recorded the drop. This case measures ingress counters.
+Forged VTEP from tenant: drop packets 237 → 238, bytes 13330 → 13408
+  Protected startup capture: no matching frame
+Legitimate tenant pings before 12/12, after 12/12
+Guard and access rules unchanged; test captures cleaned up
+PASS  (3.54s)

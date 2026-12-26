@@ -1,9 +1,9 @@
 .RECIPEPREFIX := >
 COMPOSE ?= docker compose -f compose.yaml -f compose.linux.yaml
 LAB = $(COMPOSE) exec -T lab
-TEST_EVIDENCE ?= evidence/curveball/acceptance
+TEST_EVIDENCE ?= runtime/acceptance
 
-.PHONY: setup start shell doctor up rebuild validate plan apply status routes policy telemetry audit test test-software benchmark monitor restore-primary recover curveball curveball-demo curveball-verbose curveball-start demo down stop logs
+.PHONY: setup start shell doctor up rebuild validate plan apply status routes policy telemetry audit test test-software benchmark monitor restore-primary recover curveball curveball-demo curveball-verbose curveball-start dashboard security-demo demo down stop logs
 setup:
 >$(COMPOSE) build
 start:
@@ -34,6 +34,10 @@ curveball-demo: curveball-start
 >@$(COMPOSE) exec lab python scripts/curveball.py --interactive
 curveball-verbose: curveball-start
 >@$(LAB) python scripts/curveball.py --verbose
+dashboard:
+>@$(COMPOSE) exec lab python -m terashub.dashboard
+security-demo: up
+>@$(LAB) python scripts/security-demo.py
 demo: test
 >$(LAB) python scripts/monitor-demo.py
 >$(LAB) python -m terashub telemetry

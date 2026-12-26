@@ -24,6 +24,8 @@ make curveball-demo     # presenter-controlled stages and a pause before cleanup
 make curveball-verbose  # full JSON for troubleshooting
 make benchmark          # five paired repetitions; allow a few minutes
 make monitor            # foreground automatic monitoring; Ctrl-C to stop
+make dashboard          # read-only live terminal view in a separate terminal
+make security-demo      # run the two focused tunnel-guard tests with a concise result
 make recover            # explicitly retry an unfinished transition after investigation
 make down               # scoped topology cleanup; API remains local
 make stop               # stop this dedicated container
@@ -64,7 +66,11 @@ make test
 
 Run `make curveball-demo` in an interactive terminal. Each stage has a 60-second prompt, including the pause for independent inspection before cleanup. Run `make curveball` for the same experiment without prompts, or `make curveball-verbose > curveball.json` for the full JSON. Each run saves a separate JSON file under `runtime/curveball-runs/`. See the [lecturer demonstration guide](docs/curveball-demo.md) for second-terminal commands and timing boundaries.
 
-The curveball exercise and measurements are in the [technical report](docs/curveball.md). A fresh `make test` writes evidence under `evidence/curveball/acceptance/`. Set `TEST_EVIDENCE` to another directory to keep separate runs.
+For live monitoring, run `make up`, then run `make monitor` and `make dashboard` in separate terminals. For the controlled interruption demonstration, stop the standalone monitor first and run `make curveball-demo` alongside the dashboard. The curveball already starts its own foreground monitor. Ctrl+C in the dashboard closes the display. See the [technical handover](docs/handover.md) for status meanings and evidence commands.
+
+Run `make security-demo` by itself on the dedicated lab. It runs the existing unauthorized VXLAN and forged VTEP tests and shows the live Edge1 guard, drop counters, protected tenant capture result and legitimate connectivity before and after. Each run writes a fresh directory under `runtime/security-demo/`.
+
+The curveball exercise and measurements are in the [technical report](docs/curveball.md). A fresh `make test` writes evidence under `runtime/acceptance/`. Set `TEST_EVIDENCE` to another directory to keep separate runs.
 
 ## Design, evidence and team ownership
 
