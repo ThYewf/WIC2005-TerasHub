@@ -19,7 +19,9 @@ make plan
 make apply              # identical intent: zero changes
 make status
 make demo               # acceptance tests, automatic monitor recovery, telemetry
-make curveball          # recreate a killed API writer, detect the split, verify recovery
+make curveball          # automatic experiment with a concise summary
+make curveball-demo     # presenter-controlled stages and a pause before cleanup
+make curveball-verbose  # full JSON for troubleshooting
 make benchmark          # five paired repetitions; allow a few minutes
 make monitor            # foreground automatic monitoring; Ctrl-C to stop
 make recover            # explicitly retry an unfinished transition after investigation
@@ -59,6 +61,8 @@ make test
 ```
 
 `make test-software` runs actual pyang/yanglint validation and deterministic monitoring cases without live network experiments. `make test` also tests the real network, services, captures, drift, failover and security controls. `make benchmark` stores actual repeated measurements under `evidence/benchmarks/`. `make demo` performs the live C1–C6 acceptance demonstration through this same pipeline, including deliberate scoped faults and a real foreground monitor process that automatically recovers from a primary-link failure. All command subprocesses have bounded timeouts; cleanup never uses global Docker pruning or `mn -c`.
+
+Run `make curveball-demo` in an interactive terminal. Each stage has a 60-second prompt, including the pause for independent inspection before cleanup. Run `make curveball` for the same experiment without prompts, or `make curveball-verbose > curveball.json` for the full JSON. Each run saves a separate JSON file under `runtime/curveball-runs/`. See the [lecturer demonstration guide](docs/curveball-demo.md) for second-terminal commands and timing boundaries.
 
 The curveball exercise and measurements are in the [technical report](docs/curveball.md). A fresh `make test` writes evidence under `evidence/curveball/acceptance/`. Set `TEST_EVIDENCE` to another directory to keep separate runs.
 

@@ -3,7 +3,7 @@ COMPOSE ?= docker compose -f compose.yaml -f compose.linux.yaml
 LAB = $(COMPOSE) exec -T lab
 TEST_EVIDENCE ?= evidence/curveball/acceptance
 
-.PHONY: setup start shell doctor up rebuild validate plan apply status routes policy telemetry audit test test-software benchmark monitor restore-primary recover curveball demo down stop logs
+.PHONY: setup start shell doctor up rebuild validate plan apply status routes policy telemetry audit test test-software benchmark monitor restore-primary recover curveball curveball-demo curveball-verbose curveball-start demo down stop logs
 setup:
 >$(COMPOSE) build
 start:
@@ -26,8 +26,14 @@ benchmark: up
 >$(LAB) python -m terashub.benchmark
 monitor: up
 >$(LAB) python -m terashub monitor
-curveball: up
->$(LAB) python scripts/curveball.py
+curveball-start:
+>@$(COMPOSE) up -d
+curveball: curveball-start
+>@$(LAB) python scripts/curveball.py
+curveball-demo: curveball-start
+>@$(COMPOSE) exec lab python scripts/curveball.py --interactive
+curveball-verbose: curveball-start
+>@$(LAB) python scripts/curveball.py --verbose
 demo: test
 >$(LAB) python scripts/monitor-demo.py
 >$(LAB) python -m terashub telemetry
