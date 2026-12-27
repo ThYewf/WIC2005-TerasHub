@@ -87,6 +87,6 @@ make stop
 
 Clean-container reproduction is documented in README. `make doctor` belongs on an empty dedicated lab, before topology startup.
 
-The original ownership plan assigned Member 1 to C1/C4 and integration, Member 2 to C2, Member 3 to C3 and Member 4 to C5/C6. These assignments do not record individual authorship.
+Component responsibilities and confirmed individual contributions are documented in the [README](../README.md#team-information-and-collaboration).
 
 The initial implementation milestones were `97b663a` and `0bcea8c` on `implementation/c1-c6-baseline`. Development evidence was preserved through `559e7f6`. The later submission baseline is tagged `baseline-v1.0` at `a68f8ed`.
