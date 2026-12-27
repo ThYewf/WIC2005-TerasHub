@@ -1,6 +1,8 @@
 # Technical handover
 
-The reference implementation is an AI-assisted baseline for the team to inspect and own. The AI-assisted curveball implementation and measured results are documented separately. Students supply their own participation accounts and reflections.
+This technical handover describes the Teras Hub implementation, operating procedures, component responsibilities and verification methods. Each team member is responsible for understanding their assigned components and the integrated system.
+
+See the [AI use declaration](../README.md#ai-use--level-3-open).
 
 ## Operating the lab
 
