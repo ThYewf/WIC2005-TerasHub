@@ -46,4 +46,8 @@ Always completing the switch ignores a possible backup failure during controller
 
 ## Submission and authorship
 
-Team must identify the allocated block owner and agreed collaboration arrangements. Each member reviews and presents the component they will own. The baseline and curveball implementation, tests, lab experiments and technical draft were AI-assisted. Complete the README AI-use declaration as work evolves. Submit the reviewed repository, PDF and working presentation link by 1 January 2027; each student separately supplies their own reflection and peer ratings.
+Team responsibilities, collaboration arrangements and individual contributions are documented in the project README.
+
+The project follows the permitted Level 3 (Open) AI-use policy. See the [AI use declaration](../README.md#ai-use--level-3-open) for details.
+
+All reported experimental results are based on actual executions of the implemented network.
