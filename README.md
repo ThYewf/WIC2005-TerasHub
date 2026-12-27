@@ -76,10 +76,37 @@ The single-VM lab shares a kernel and failure domain. VXLAN is unencrypted, ACLs
 
 Earlier live runs intermittently failed IPv6 verification for Building and Startup during curveball recovery. Nine subsequent targeted live runs passed without reproducing it. The cause remains unconfirmed and verification is unchanged. The [failed acceptance run](evidence/final/acceptance-first.txt) and [successful rerun](evidence/final/acceptance-rerun.txt) are retained.
 
-## Team information and submission
+## Team information and collaboration
 
-The team leader must confirm the named owner of the address blocks under the lowest-student-ID rule, the meeting schedule, the disagreement procedure, and each member's actual ownership and contributions. The technical draft is available for team review. The final report PDF, recorded presentation link, individual reflections and peer ratings remain team deliverables. [Submission checklist](docs/evidence-map.md#submission-items) · [Technical report draft](docs/report.md)
+### Address allocation
 
-## AI use
+- Group: Group 3
+- Address-block owner: NG ZI RUI
+- Student ID: 3540
+- IPv4 allocation: 10.40.0.0/16
+- IPv6 allocation: fd00:3540::/32
 
-OpenAI Codex assisted with design options, implementation, testing, lab experiments, evidence collection, drafting and the repository audit. The operator independently executed the live curveball demonstration and manually accepted the completed lab, dashboard and security demonstration. The evidence records actual executions. Each member must be able to explain the submitted work, confirm the decisions against the evidence and document their own contributions and reflection.
+### Team arrangements
+
+- Communication platform: WhatsApp
+- Progress coordination: GitHub and group discussions
+
+Technical decisions are discussed among team members and evaluated against project requirements, experimental evidence and implementation feasibility.
+
+Disagreements are resolved through discussion and comparison of the proposed alternatives. If consensus cannot be reached, the team leader coordinates the final decision based on the available evidence and project objectives.
+
+### Team responsibilities and contributions
+
+| Member | Responsibility | Actual contributions |
+|---|---|---|
+| THYE | C1, C4, integration | Project direction, environment, implementation, testing, curveball, integration |
+| NG | C2 | Network infrastructure, addressing, VXLAN design and verification |
+| LEE | C3 | Policy implementation comparison, benchmarking and evaluation |
+| TIEN | C5, C6 | Monitoring, recovery, security evaluation and demonstration |
+
+## AI use — Level 3 (Open)
+
+OpenAI ChatGPT and Codex CLI were used as collaborative assistance throughout the project, supporting technical research, design discussions, implementation, troubleshooting, testing and documentation.
+The project direction, design choices and implementation decisions were guided by the project requirements, technical evaluation and evidence from the running network.
+All reported measurements, experimental results, logs and packet captures were obtained from actual executions within our Teras Hub network environment. Live testing and verification were performed to assess the implemented functionality, including the lecturer's curveball scenario.
+The team takes responsibility for the submitted work, and each member is responsible for understanding and explaining the implementation, design decisions and experimental evidence.
