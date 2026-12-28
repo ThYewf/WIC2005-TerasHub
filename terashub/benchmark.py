@@ -23,10 +23,40 @@ def recommendation(report):
     for key,label in [('policy_add_api_ms','Add policy via API (ms)'),('policy_remove_api_ms','Remove policy via API (ms)')]:
         lines.append(f"| {label} | {r['nft'][key]:.1f} | {r['ovs'][key]:.1f} |")
     lines.append(f"| ACL entries including drop | {report['rule_counts']['nft']} | {report['rule_counts']['openflow']} |")
+
+    throughput_changes = []
+    rtt_ranges = []
+    for family in ('ipv4', 'ipv6'):
+        nft = r['nft'][family]
+        ovs = r['ovs'][family]
+        pct = 100 * (ovs['received_bps']['mean'] / nft['received_bps']['mean'] - 1)
+        label = family.replace('ipv', 'IPv')
+        throughput_changes.append(f'{pct:+.1f}% for {label}')
+        nft_rtt = nft['rtt_avg_ms']
+        ovs_rtt = ovs['rtt_avg_ms']
+        rtt_ranges.append(
+            f"{label} {nft_rtt['min']:.3f}–{nft_rtt['max']:.3f} vs. "
+            f"{ovs_rtt['min']:.3f}–{ovs_rtt['max']:.3f}"
+        )
+    add_delta = r['ovs']['policy_add_api_ms'] - r['nft']['policy_add_api_ms']
+    remove_delta = r['ovs']['policy_remove_api_ms'] - r['nft']['policy_remove_api_ms']
+
     lines.extend(['',
+        '## Reading the recorded results',
+        '',
+        f"Relative to nftables, mean OVS receiver throughput changed by {' and '.join(throughput_changes)} in this run. "
+        f"Observed RTT ranges in milliseconds (nftables vs. OVS) were {' and '.join(rtt_ranges)}. "
+        f'Mean OVS API times differed by {add_delta:+.1f} ms for adding policy and {remove_delta:+.1f} ms for removing it.',
+        '',
+        'Compare the [summary](summary.json) with the [per-trial data](raw.json) or the original iperf3 output '
+        'for trial 0 ([nftables IPv4](nft-0-ipv4-iperf.json) and [OVS IPv4](ovs-0-ipv4-iperf.json)). '
+        'In each iperf3 file, `end.sum_received.bits_per_second` is the receiver’s measurement.',
+        '',
+        '## Backend recommendation',
+        '',
         'Both backends pass the same live IPv4/IPv6 HTTP80/iperf5201 allow and HTTP8080/unlisted9090 deny checks. Unlisted UDP is also checked negatively by destination capture in the acceptance suite. Per-trial rule dumps retain actual hit/drop counters.',
         '',
-        'Recommend nftables as the small lab default for its compact scoped rules and set expressions. OVS remains available when explicit per-port match/action visibility or the measured forwarding performance is the priority. This recommendation trades implementation simplicity against the measured results; it does not assume nftables is faster. The team should review the table and raw distributions before adopting the recommendation.',
+        'Recommend nftables as the small lab default for its compact scoped rules and set expressions. OVS remains available when explicit per-port match/action visibility is the priority.',
         '',
         'Manageability: both use the same intent/API, atomic rule-set replacement and no controller daemon. nft uses two scoped chains and fewer entries. OVS uses fixed ofports, secure fail mode and OpenFlow 1.3 bundle replacement; separate direction, protocol, ICMP type and ACK/RST matches produce more entries. Backend replacement briefly disconnects st1. Both repair a detached access port through reconciliation.',
         '',
