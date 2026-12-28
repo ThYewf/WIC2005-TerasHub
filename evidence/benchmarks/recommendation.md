@@ -12,6 +12,14 @@
 | Remove policy via API (ms) | 1117.3 | 1109.4 |
 | ACL entries including drop | 12 | 45 |
 
+## Reading the recorded results
+
+OVS received about 7.5% more IPv4 throughput and 5.1% more IPv6 throughput than nftables in this run. Those percentages compare the means in [summary.json](summary.json), using nftables as the baseline. The observed RTT ranges overlap for both address families. Mean policy add time differs by less than 1 ms, and mean removal time differs by about 8 ms.
+
+To check a measurement against the source, open the [recorded trial data](raw.json) or compare the matching output files, such as [nftables IPv4 throughput, trial 0](nft-0-ipv4-iperf.json) and [OVS IPv4 throughput, trial 0](ovs-0-ipv4-iperf.json). In each iperf3 file, `end.sum_received.bits_per_second` is the receiver's measurement.
+
+## Backend recommendation
+
 Both backends pass the same live IPv4/IPv6 HTTP80/iperf5201 allow and HTTP8080/unlisted9090 deny checks. Unlisted UDP is also checked negatively by destination capture in the acceptance suite. Per-trial rule dumps retain actual hit/drop counters.
 
 Recommend nftables as the small lab default for its compact scoped rules and set expressions. OVS remains available when explicit per-port match/action visibility or the measured forwarding performance is the priority. This recommendation trades implementation simplicity against the measured results; it does not assume nftables is faster. The team should review the table and raw distributions before adopting the recommendation.
