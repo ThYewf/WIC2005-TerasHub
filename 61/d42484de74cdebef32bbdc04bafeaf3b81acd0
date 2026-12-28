@@ -1,0 +1,33 @@
+evidence/benchmarks/recommendation.md
+  s_136d4ba0747215::t_39f7ee88ccc6fb 17,19,25
+tests/test_benchmark.py
+  s_708c6db08d3268::t_38522e1a95e15d 12,15-17,23
+  s_708c6db08d3268::t_d4a7f60144a96e 1-11,13-14,18-22,24-29
+terashub/benchmark.py
+  s_708c6db08d3268::t_ff1a64ade9220c 41-42,48-49
+  s_708c6db08d3268::t_7b011dbf222127 26-40,43,45-47,50-56,59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2-bit.2+419f699",
+  "base_commit_sha": "61d42484de74cdebef32bbdc04bafeaf3b81acd0",
+  "prompts": {},
+  "sessions": {
+    "s_136d4ba0747215": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "01a2bd5a-f9a9-7342-8f57-ed32dca36f28",
+        "model": "unknown"
+      },
+      "human_author": "darrell.lee <darrell.lee@galactic-horizons.com>"
+    },
+    "s_708c6db08d3268": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bd5a-f9a9-7342-8f57-ed32dca36f28",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "darrell.lee <darrell.lee@galactic-horizons.com>"
+    }
+  }
+}
