@@ -59,7 +59,40 @@ Path, policy and monitoring changes can be applied live. Topology, address, VNI 
 
 ### Compare the two policy backends
 
-Five paired trials measured RTT, received TCP throughput and end-to-end API update time. OVS measured higher same-VM throughput in both families. RTT ranges overlapped and update times were close. nftables is the lab default for its smaller ruleset, with OVS available for OpenFlow visibility. The [benchmark recommendation](evidence/benchmarks/recommendation.md) includes the measured values, variability and trade-offs. Use `make benchmark` in a disposable checkout if you need to repeat it, because it refreshes files under `evidence/benchmarks/`.
+Five paired trials measured RTT, received TCP throughput and end-to-end API update time. OVS measured higher same-VM throughput in both families. RTT ranges overlapped and update times were close. nftables is the lab default for its smaller ruleset, with OVS available for OpenFlow visibility. The [benchmark recommendation](evidence/benchmarks/recommendation.md) includes the measured values, variability and trade-offs.
+
+To analyse the existing records without starting Docker or touching the network, run from the repository root:
+
+```sh
+python -m terashub.benchmark_report
+python -m terashub.benchmark_report --format json
+python -m terashub.benchmark_report --input /path/to/other/raw.json
+```
+
+The read-only tool matches the two backends by repetition, rejects incomplete or duplicate pairs, and reports per-backend statistics, paired differences, relative change and recorded HTTP check counts. It prints Markdown or JSON to stdout; it does not overwrite historical evidence. Use the JSON output for further analysis or redirect the Markdown output to a location outside the recorded evidence directory.
+
+For example, a positive throughput difference favours OVS, but a positive RTT or API duration difference means OVS took longer. These are descriptive comparisons within the recorded VM, not new measurements or proof of statistical significance. The HTTP flags alone do not replace live policy-parity checks.
+
+Run the new software-only checks independently with:
+
+```sh
+python -m unittest discover -s tests -p 'test_benchmark_report.py' -v
+```
+
+Before using a report for evaluation, cross-check the recorded ping summaries, iperf receiver results, ACL snapshots and aggregate statistics:
+
+```sh
+python -m terashub.benchmark_audit
+python -m terashub.benchmark_audit --format json
+python -m terashub.benchmark_audit --directory /path/to/other/benchmarks
+python -m unittest discover -s tests -p 'test_benchmark_audit.py' -v
+```
+
+The audit expects the original lab profile (20 pings and one two-second TCP stream per family) and the repository's benchmark filenames. It checks each record against the associated output, verifies receiver-rate arithmetic and destination consistency, compares snapshot rule counts and catch-all drops, and recomputes the saved statistics. Exit status 0 means internal consistency, 1 means a detected inconsistency, and 2 means the top-level input could not be read or validated. Recorded packet loss and HTTP failures appear separately as warnings and still require investigation.
+
+This is an offline consistency check, not new experimental evidence, provenance verification or a complete ACL semantics test.
+
+Use `make benchmark` in a disposable checkout only if you need to repeat the live experiment, because it refreshes files under `evidence/benchmarks/`.
 
 ### Monitor, recover and demonstrate
 
