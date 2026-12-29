@@ -1,25 +1,22 @@
-# Teras Hub threat assessment
+# Teras Hub Threat Assessment
 
-The trusted operator controls a dedicated privileged container. Tenants are separate emulated namespaces. The experiment tests isolation and network policy; it does not make privileged Docker a production security boundary.
+A trusted operator manages a dedicated privileged container, with tenants isolated in separate emulated namespaces. This experiment evaluates network isolation and policy enforcement; privileged Docker is not treated as a production security boundary.
 
-| Threat | Impact | Implemented control | Demonstration |
-|---|---|---|---|
-| Overlapping startup/research addresses leak between tenants | Wrong organisation receives private traffic | Separate bridges, namespaces and VNIs; no tenant L3 forwarding | Distinct HTTP identities at identical addresses; simultaneous positive/negative packet captures |
-| Tenant reaches building systems | CCTV/access-control compromise | No tenant gateway, separate building overlay; edge forward chain accepts transit-to-transit only | Force building routes on-link; IPv4 and IPv6 still fail |
-| Unapproved application port / IPv6 bypass | Unwanted service access | Equivalent scoped default-drop nft and OpenFlow ACLs; explicit IPv6 matches | HTTP80/iperf allowed; 8080 and unlisted9090 denied for both families and backends |
-| Management token absent or wrong | Unauthorised network changes | Bearer authentication, loopback binding, no Docker published ports | Real HTTP401/200 and listening socket evidence |
-| Leaked credential | Management takeover | Random token generated locally, mode0600, ignored runtime directory mode0700, no access logging | Check permissions locally without printing the token; test evidence contains no token |
-| Malformed or malicious intent | Misconfiguration, command injection | Real YANG validation, strict semantic checks, duplicate YAML rejection, bounded HTTP bodies, shell-free argv | Positive/negative validation tests; invalid API request changes neither kernel, accepted state nor audit |
-| Backup unavailable / repeated remediation | Worse outage, oscillation | Independently pinned probes, three failures, cooldown, persisted attempt limit, no auto failback | Live both-path failure, transient, successful recovery, failure-to-verify and attempt-limit tests; deterministic boundary tests |
-| Forged or unapproved VXLAN traffic | Tenant crossing through injected tunnel | Peer IPv4 source/destination AND transit ingress whitelist; other VXLAN input dropped | Unapproved core source drop counter; approved-source spoof from research tenant fails and startup capture stays empty |
-| Manual drift | Unexpected forwarding or policy | Kernel discovery, rule fingerprints, API reconciliation and traffic verification | Deliberately change route, endpoint IP, MTU and ACL; detect and repair |
+| Threat | Impact | Implemented Control | Demonstration |
+| :--- | :--- | :--- | :--- |
+| **Overlapping startup/research addresses leak between tenants** | Private traffic routed to the wrong organisation | Separate bridges, namespaces, and VNIs; no tenant Layer 3 forwarding | Distinct HTTP identities at identical IP addresses; simultaneous positive/negative packet captures |
+| **Tenant reaches building systems** | Compromise of CCTV and access-control networks | No tenant gateway; separate building overlay; edge forward chain permits transit-to-transit traffic only | Forcing building routes on-link fails for both IPv4 and IPv6 |
+| **Unapproved application port or IPv6 bypass** | Unauthorised service access | Equivalent scoped, default-drop `nftables` and OpenFlow ACLs with explicit IPv6 matches | HTTP (80) and `iperf` allowed; ports 8080 and unlisted 9090 denied across both IP families and backends |
+| **Missing or invalid management token** | Unauthorised network state changes | Bearer authentication, loopback binding, and no published Docker ports | Verified HTTP 401/200 responses and listening-socket output |
+| **Leaked management credential** | Full control-plane takeover | Locally generated random token (`mode 0600`) inside a git-ignored runtime directory (`mode 0700`); access logging disabled | Local permission checks without printing the token; captured test evidence contains no credentials |
+| **Malformed or malicious intent** | Misconfiguration or command injection | YANG schema validation, strict semantic checks, duplicate YAML key rejection, bounded HTTP request bodies, and shell-free `argv` execution | Positive/negative validation tests; rejected API requests leave kernel state, accepted intent, and audit logs unchanged |
+| **Backup unavailable or repeated remediation** | Prolonged outage or route oscillation | Independently pinned probes, three-failure threshold, cooldown window, persisted attempt limit, and no automatic failback | Live dual-path failure, transient flap, recovery, failed verification, attempt-limit, and deterministic boundary tests |
+| **Forged or unapproved VXLAN traffic** | Cross-tenant injection via rogue tunnel | Peer IPv4 source/destination *and* transit ingress allowlist; all other VXLAN input dropped | Drop counter increments on unapproved core source; spoofed approved-source traffic from the research tenant fails, leaving the startup capture empty |
+| **Manual configuration drift** | Unexpected forwarding or bypassed policy | Kernel discovery, rule fingerprinting, API reconciliation, and post-change traffic verification | Intentional modifications to routes, endpoint IPs, MTU, and ACLs are detected and repaired |
 
-## Scope and limitations
+## Scope and Limitations
 
-VXLAN provides no encryption. The tunnel source whitelist is not cryptographic peer authentication. ACLs are stateless; ACK/RST return rules do not validate a connection, and source MAC/IP anti-spoofing inside each tenant is not provided. The comparison switch protects the st1 path; the remaining endpoints deliberately have no per-application ACL. ICMP and necessary IPv6 ND/control messages remain permitted.
-
-The bearer token trusts any process that can read it, particularly root in the container or on the VM. This is acceptable for a local single-operator university lab. Do not publish port8040; an approved remote management design would require TLS, access scoping and privilege separation.
-
-The pipeline audits partial failures instead of claiming atomic rollback. Unknown structural interfaces require explicit rebuild. Supported address, route, MTU, attachment, forwarding and policy drift is repaired; arbitrary foreign nftables tables are not deleted automatically. A foreign drop table is deliberately used to prove that live verification fails honestly. Unexpected firewall rules need operator diagnosis.
-
-ICMP probes do not measure physical resilience; all components share the VM/kernel. Epoch-based persisted cooldown assumes a trustworthy host clock. Monitoring is one foreground process; stopping it stops automatic reaction. A process supervisor is a possible later improvement, not an assessment dependency.
+* **Overlay and ACL boundaries:** VXLAN traffic is unencrypted, and the tunnel source allowlist is not cryptographic peer authentication. ACLs are stateless—ACK/RST return rules do not validate active connections—and source MAC/IP anti-spoofing is not enforced within each tenant. The comparison switch restricts the `st1` path only; other endpoints intentionally omit per-application ACLs. ICMP and required IPv6 ND/control messages remain permitted.
+* **Management plane trust:** Any process able to read the bearer token (notably `root` inside the container or on the host VM) is trusted, which is acceptable for a local single-operator university lab. Port `8040` must not be published externally; remote management would require TLS, scoped access control, and privilege separation.
+* **Drift and failure handling:** The pipeline audits partial failures rather than guaranteeing atomic rollback. Unknown structural interfaces require an explicit rebuild. While supported address, route, MTU, attachment, forwarding, and policy drift is repaired automatically, foreign `nftables` tables are left untouched (a foreign drop table is intentionally used to prove live verification reports failure honestly). Unexpected firewall rules require manual operator diagnosis.
+* **Monitoring and fault domain:** Because all components share a single VM and kernel, ICMP probes do not reflect physical resilience. Epoch-based persisted cooldowns assume a trustworthy host clock. Monitoring runs as a single foreground process—stopping it halts automated remediation. Adding a process supervisor is left as a potential future improvement rather than a dependency of this assessment.
