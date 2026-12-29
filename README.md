@@ -79,6 +79,19 @@ Run the new software-only checks independently with:
 python -m unittest discover -s tests -p 'test_benchmark_report.py' -v
 ```
 
+Before using a report for evaluation, cross-check the recorded ping summaries, iperf receiver results, ACL snapshots and aggregate statistics:
+
+```sh
+python -m terashub.benchmark_audit
+python -m terashub.benchmark_audit --format json
+python -m terashub.benchmark_audit --directory /path/to/other/benchmarks
+python -m unittest discover -s tests -p 'test_benchmark_audit.py' -v
+```
+
+The audit expects the original lab profile (20 pings and one two-second TCP stream per family) and the repository's benchmark filenames. It checks each record against the associated output, verifies receiver-rate arithmetic and destination consistency, compares snapshot rule counts and catch-all drops, and recomputes the saved statistics. Exit status 0 means internal consistency, 1 means a detected inconsistency, and 2 means the top-level input could not be read or validated. Recorded packet loss and HTTP failures appear separately as warnings and still require investigation.
+
+This is an offline consistency check, not new experimental evidence, provenance verification or a complete ACL semantics test.
+
 Use `make benchmark` in a disposable checkout only if you need to repeat the live experiment, because it refreshes files under `evidence/benchmarks/`.
 
 ### Monitor, recover and demonstrate
