@@ -139,7 +139,8 @@ Disagreements are resolved through discussion and comparison of the proposed alt
 
 ## AI use — Level 3 (Open)
 
-OpenAI ChatGPT and Codex CLI were used as collaborative assistance throughout the project, supporting technical research, design discussions, implementation, troubleshooting, testing and documentation.
-The project direction, design choices and implementation decisions were guided by the project requirements, technical evaluation and evidence from the running network.
-All reported measurements, experimental results, logs and packet captures were obtained from actual executions within our Teras Hub network environment. Live testing and verification were performed to assess the implemented functionality, including the lecturer's curveball scenario.
-The team takes responsibility for the submitted work, and each member is responsible for understanding and explaining the implementation, design decisions and experimental evidence.
+## AI Use — Level 3 (Open)
+
+OpenAI ChatGPT, Codex CLI and Claude Code were used to assist with technical research, design discussions, code implementation, troubleshooting, testing and documentation throughout the project.
+Design and implementation decisions were made based on the project requirements, technical evaluation and evidence obtained from the running network. All reported measurements, experimental results, logs and packet captures were collected through actual executions of the Teras Hub laboratory environment.
+The team takes responsibility for the submitted work. Each member is responsible for understanding and explaining the implementation, technical decisions and experimental evidence.
